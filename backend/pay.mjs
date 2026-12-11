@@ -30,18 +30,23 @@ export const TIERS = {
 
 const FREE_LIMITS = TIERS.free.limits;
 
+export function stripeSecret(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "production") {
+    // Production always charges real buyers with the live keys.
+    return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
+  }
+  // Preview and dev take test payments only; the live keys never leave production.
+  return env.PAYMENT_TEST_SECRET_KEY || env.STRIPE_TEST_SECRET_KEY || null;
+}
+
 export function paymentKeysBound(env) {
-  return Boolean(env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_API_KEY);
+  return Boolean(stripeSecret(env) || env.PAYMENT_API_KEY);
 }
 
 function providerName(env) {
   if (env.PAYMENT_PROVIDER) return String(env.PAYMENT_PROVIDER);
   if (env.STRIPE_SECRET_KEY) return "stripe";
   return null;
-}
-
-function stripeSecret(env) {
-  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
 }
 
 function webhooksConnected(env) {
@@ -66,11 +71,33 @@ export async function handlePay(request, env, segments, method) {
 
   if (path === "status" && method === "GET") {
     const bound = paymentKeysBound(env);
+    const secret = stripeSecret(env);
+    const products = {};
+    if (bound && secret) {
+      // Only this site's own products (tagged with the project id), by tier.
+      try {
+        const query = `active:'true' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}'`;
+        const found = await fetch(
+          `https://api.stripe.com/v1/products/search?query=${encodeURIComponent(query)}&limit=100`,
+          { headers: { Authorization: `Bearer ${secret}` } },
+        );
+        if (found.ok) {
+          for (const product of (await found.json())?.data ?? []) {
+            const tier = product?.metadata?.shipsite_tier_id;
+            if (tier) products[String(tier)] = String(product.id);
+          }
+        } else {
+          console.error("stripe products search failed", found.status);
+        }
+      } catch {
+        // Status still answers, with an empty map, when the platform is unreachable.
+      }
+    }
     return json({
       keysBound: bound,
       mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      products: {},
+      products,
       webhooks: webhooksConnected(env),
     });
   }
@@ -165,8 +192,11 @@ export async function handlePay(request, env, segments, method) {
 async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
+  // Only this site's own prices match: tier id and project id together, so a
+  // price belonging to another site at the same amount is never charged.
+  const query = `active:'true' AND metadata['shipsite_tier_id']:'${planId}' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}'`;
   const found = await fetch(
-    `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}'&active=true&limit=1`,
+    `https://api.stripe.com/v1/prices/search?query=${encodeURIComponent(query)}&limit=1`,
     { headers: { Authorization: `Bearer ${secret}` } },
   );
   if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);

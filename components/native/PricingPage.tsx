@@ -1,8 +1,7 @@
 // Pricing: three plan cards side by side (the recommended one highlighted),
-// the allowance comparison table, the checkout note and the billing FAQ. This
-// site launches free-first: nothing is for sale yet, so the paid cards state
-// that instead of a buy control, and the page's one action is running a free
-// check.
+// the allowance comparison table, the checkout note and the billing FAQ. The
+// paid cards carry their checkout links: one per billing cycle, straight to
+// the Worker's Stripe checkout.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
@@ -58,6 +57,7 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
           {planGroups(section.items).map((group) => {
             const first = priceOf(group.bodies[0] ?? "");
             const featured = group.name === "Pro";
+            const tierId = group.name.toLowerCase();
             return (
               <article className={`plan-card${featured ? " plan-card--featured" : ""}`} key={group.name}>
                 {featured ? <p className="plan-flag">{strings.pricing.recommended}</p> : null}
@@ -80,11 +80,27 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
                   <a className="secondary-action plan-cta" href={freeHref}>
                     {freeLabel}
                   </a>
-                ) : (
-                  <p className="plan-soon">
-                    <strong>{strings.pricing.comingSoon}</strong>
-                    <span>{strings.pricing.comingSoonLine}</span>
-                  </p>
+                ) : group.name === "Free" ? null : (
+                  <div className="plan-buy">
+                    <a
+                      className="cta-button plan-cta"
+                      href={`/api/pay/checkout?plan=${tierId}`}
+                      data-shipsite-checkout
+                      data-product={tierId}
+                    >
+                      {strings.pricing.checkoutMonthly}
+                    </a>
+                    {group.bodies.length > 1 ? (
+                      <a
+                        className="secondary-action plan-cta"
+                        href={`/api/pay/checkout?plan=${tierId}-annual`}
+                        data-shipsite-checkout
+                        data-product={`${tierId}-annual`}
+                      >
+                        {strings.pricing.checkoutAnnual}
+                      </a>
+                    ) : null}
+                  </div>
                 )}
               </article>
             );
@@ -93,7 +109,7 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
         <div className="offer-trust">
           <p className="trust-line">
             <strong>Cancellation and refunds:</strong> paid plans can be cancelled before their renewal date, and
-            refunds follow the <a href="/refund/">refund policy</a>. Nothing is charged while checkout is closed.
+            refunds follow the <a href="/refund/">refund policy</a>.
           </p>
           <ResultsCount />
         </div>

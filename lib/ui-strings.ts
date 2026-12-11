@@ -116,8 +116,8 @@ const en = {
   },
   pricing: {
     recommended: "Recommended",
-    comingSoon: "Not open for purchase yet",
-    comingSoonLine: "Checkout opens here when subscriptions begin.",
+    checkoutMonthly: "Buy monthly",
+    checkoutAnnual: "Buy annual",
   },
   doc: {
     onThisPage: "On this page",

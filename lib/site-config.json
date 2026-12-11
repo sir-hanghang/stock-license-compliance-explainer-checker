@@ -913,9 +913,9 @@
       "Given a stock provider, license, editorial status, planned use and known conditions, match official rules and return a conditional proceed, replace or verify result with cited clauses and next steps."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1066,12 +1066,6 @@
   ],
   "footerNote": "Independent of the stock providers. A check is not permission from a rights holder.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-G5QY0LVPBJ",
     "plausible": {
