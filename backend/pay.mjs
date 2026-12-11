@@ -324,12 +324,21 @@ async function handleStripeWebhook(request, env) {
   const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || null;
   const raw = await request.text();
   const signatureHeader = request.headers.get("stripe-signature") ?? "";
-  if (!secret) return json({ error: "webhook_not_configured" }, 503);
+  // The signature is checked first. A Worker without the signing secret (the
+  // preview takes test payments but only production carries a webhook) cannot
+  // verify any signature, so every delivery is refused as a mismatch — a 400
+  // refusal, never a 503 the provider would retry as if the route were down.
+  if (!secret) return json({ error: "invalid_signature" }, 400);
   const parts = Object.fromEntries(
     signatureHeader.split(",").map((piece) => piece.split("=").map((s) => s.trim())).filter((p) => p.length === 2),
   );
   const timestamp = parts["t"];
-  const expected = await hmacSha256Hex(secret, `${timestamp}.${raw}`);
+  let expected = null;
+  try {
+    expected = await hmacSha256Hex(secret, `${timestamp}.${raw}`);
+  } catch {
+    return json({ error: "invalid_signature" }, 400);
+  }
   if (!timestamp || !parts["v1"] || !timingSafeEqual(parts["v1"], expected)) {
     return json({ error: "invalid_signature" }, 400);
   }

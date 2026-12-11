@@ -21,11 +21,13 @@ export async function handleApi(request, env) {
   } catch (error) {
     response = json({ error: "internal_error", message: String(error?.message ?? error) }, 500);
   }
-  // A visitor who opens a backend address by hand gets a page or a redirect,
-  // never raw JSON or an error body. The measurement endpoint's own answers
-  // (its 405 for a non-POST) stand: the platform's probes read them as JSON.
+  // The measurement endpoint's own answers (its 405 for a non-POST) stand: the
+  // platform's probes read them as JSON. The payment provider's webhook gets a
+  // status code too, never a redirect: Stripe reads any non-2xx as a failed
+  // delivery and retries, so a 302 here would turn a refusal into an outage.
   const eventsEndpoint = area === "_site" && rest[0] === "events";
-  if (response.status >= 400 && !eventsEndpoint && isBrowserNav(request)) {
+  const webhookEndpoint = area === "pay" && rest[0] === "webhook";
+  if (response.status >= 400 && !eventsEndpoint && !webhookEndpoint && isBrowserNav(request)) {
     const destination = area === "pay" ? "/pricing/" : "/";
     response = new Response(null, {
       status: 302,

@@ -126,6 +126,12 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
             <strong>Cancellation and refunds:</strong> paid plans can be cancelled before their renewal date, and
             refunds follow the <a href="/refund/">refund policy</a>.
           </p>
+          <p className="trust-line">
+            <a className="secondary-action portal-cta" href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage or cancel your plan
+            </a>{" "}
+            <span>opens your billing portal, where you can change your card or cancel a paid plan.</span>
+          </p>
           <ResultsCount />
         </div>
       </section>

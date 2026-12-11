@@ -95,7 +95,7 @@
     },
     {
       "question": "What happens if I cancel?",
-      "answer": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
+      "answer": "Cancel any time from your billing portal: use the **Manage or cancel your plan** button on this page, sign in, and cancel the subscription there. Cancellation stops renewal, not the current paid period."
     },
     {
       "question": "How do I request a refund?",
@@ -119,7 +119,7 @@
         "name": "What happens if I cancel?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
+          "text": "Cancel any time from your billing portal: use the Manage or cancel your plan button on the pricing page, sign in, and cancel the subscription there. Cancellation stops renewal, not the current paid period."
         }
       },
       {

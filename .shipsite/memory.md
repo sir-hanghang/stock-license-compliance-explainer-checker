@@ -17,7 +17,8 @@ _(none yet)_
 - 2026-12-11 · 保留原型的图库选项，但 Adobe Stock 与 iStock 必须能直接选择；只有核实适用条款的分支才能建议继续。 — why: 首页的广告与客户交接案例依赖可识别的图库和许可；选“其他”会丢失匹配依据。 (from run_7294e45f-396-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · QA keeps finding: site-outcome:payment-webhook: POST /api/pay/webhook answered 503 to a checkout.session.completed event with a wrong signature: that is the route failing, not a refusal (the provider would retry it). Che — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_83fb6ab6-1b2-infra-qa)
+- 2026-12-11 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_83fb6ab6-1b2-infra-qa)
 
 ## Lessons
 - 2026-12-11 · backend/api.mjs redirects any 4xx answer for browser navigation to a page; /api/_site/events must stay exempt so its JSON 405/4xx reaches the platform's probes. — why: The production finding "GET /api/_site/events redirects home" was caused by that catch-all rewrite covering the measurement endpoint; the fix keys off area "_site" + rest "events". (from run_f490e0ea-925)
