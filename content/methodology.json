@@ -1,11 +1,11 @@
 {
-  "title": "Stock Photo License Check Methodology | Stock License Compliance Explainer Checker",
-  "description": "How stock license checks work: the stock photo license rules this stock license compliance check method reads, which agreement version applies, and how each result is built.",
-  "h1": "How checks work",
-  "heroText": "Use the clause and conditions in your result to check the reasoning against the terms that apply to your purchase.",
+  "title": "How License Checks Work — Stock License Compliance Checker",
+  "description": "Where the rules come from, how a check matches your inputs to them, and how a rule gets corrected. Read this before you trust a result.",
+  "h1": "How license checks work",
+  "heroText": "Every result traces back to a published clause. This page shows where the rules come from and the order the checker matches them in, so you can judge each answer yourself.",
   "ctas": [
     {
-      "label": "Check a planned use",
+      "label": "Run a check",
       "href": "/",
       "primary": true
     }
@@ -13,129 +13,34 @@
   "sections": [
     {
       "id": "sources",
-      "title": "What the checker reads",
-      "body": "How stock license checks work here: the checker reads each provider's own published stock photo license rules — nothing else. It has no access to provider systems, purchase records or your account. The sources are the pages the providers publish for licensees:",
-      "items": [
-        {
-          "title": "Adobe Stock",
-          "body": "Adobe's [license information page](https://stock.adobe.com/license-terms), whose summary points to the full membership terms, reviewed December 11, 2026."
-        },
-        {
-          "title": "iStock / Getty Images",
-          "body": "The [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement), whose published version is July 2026, reviewed December 11, 2026."
-        },
-        {
-          "title": "Unsplash, Pexels, Pixabay",
-          "body": "Each provider's own license page. Their grants are shorter than the paid agreements and turn mostly on what the licenses do not cover, reviewed December 11, 2026."
-        }
-      ]
-    },
-    {
-      "id": "version",
-      "title": "Which agreement version applies",
-      "body": "A result rests on the terms that governed your purchase, not on the newest text a provider publishes. The review date printed with a source is when it was last read; it is not the date those terms began to apply to you.",
-      "items": [
-        {
-          "title": "Check what you accepted",
-          "body": "Compare the cited clause with the terms that governed your purchase before relying on a result. A provider can publish a new version between your order and your check."
-        },
-        {
-          "title": "Older orders and negotiated agreements",
-          "body": "For an order made under an earlier version, or under a separately negotiated agreement, confirm the governing version with the provider. The checker cannot see which version an order was made under."
-        }
-      ]
-    },
-    {
-      "id": "result",
-      "title": "How a result is built",
-      "body": "The stock license compliance check method runs in your browser: the facts you give are matched against the published rules, one restriction at a time, and each answer carries the clause it rests on. Nothing is uploaded, and the match is a set of conditions, not a model or a lookup of someone else's case.",
-      "items": [
-        {
-          "title": "Match the facts",
-          "body": "Each fact you choose — provider, license, editorial status, use, rights — is tested against the rules' conditions. A restriction applies when the facts you supply meet its conditions."
-        },
-        {
-          "title": "Cite the clause",
-          "body": "Every restriction and every condition cites the clause and the source it comes from, with the review date, so you can check the reasoning against the terms."
-        },
-        {
-          "title": "Build the extract",
-          "body": "The result assembles into a summary you can copy or download, with the conditions that apply, what is still missing and the citations."
-        }
-      ]
+      "title": "Where the rules come from",
+      "body": "The rules come from the providers' own published pages: [Adobe Stock's license information and terms](https://stock.adobe.com/license-terms) and the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Each rule in the checker names its provider, the clause it rests on, and the date it was last checked against the official text. No rule is written from a secondhand summary."
     },
     {
       "id": "matching",
-      "title": "Conditional proceed, replace, verify",
-      "body": "Every check ends in one of three verdicts:",
-      "items": [
-        {
-          "title": "Replace",
-          "body": "The facts supplied match a restriction for this use. A missing answer elsewhere does not cancel an established restriction."
-        },
-        {
-          "title": "Verify",
-          "body": "A necessary fact or applicable rule is unresolved. Follow the next step before relying on the result; unknown is never treated as permission."
-        },
-        {
-          "title": "Proceed",
-          "body": "The matching rule supports the use on the stated facts. Check that those facts describe the actual delivery, then [check a stock photo use](/)."
-        }
-      ]
+      "title": "How a check matches",
+      "body": "The checker reads your inputs in a fixed order: provider first, then license, then the editorial marker, then the planned use and its conditions. A missing input is marked as pending — it never defaults to allowed. When the inputs do not settle the question, the result says which document or confirmation is missing instead of picking a side. Uses the rules do not cover are handed back to the order's own license agreement."
     },
     {
-      "id": "limits",
-      "title": "Limits: no account access, no permission",
-      "body": "The checker's role ends where your provider account begins:",
-      "items": [
-        {
-          "title": "No account access",
-          "body": "The checker does not sign in to a provider, read your purchases or authenticate a license. It works only from what you tell it and what the providers publish."
-        },
-        {
-          "title": "No permission",
-          "body": "A proceed result is a reading of published terms, not a grant. Only the provider, or its licensor, grants permission to use an image, and only the terms that governed your purchase bind you."
-        },
-        {
-          "title": "Unknown stays unknown",
-          "body": "Where a fact is unresolved the result says verify; it never fills a gap with an assumption."
-        }
-      ]
-    },
-    {
-      "id": "revisions",
-      "title": "Reviews every 30 days",
-      "body": "Every cited source is reviewed every 30 days, and rechecked sooner when a provider changes its terms or a credible correction arrives. The review date printed on a result is that source's latest review; a result carrying an older date says so, so you know to re-check before relying on it.",
-      "items": [
-        {
-          "title": "What a review covers",
-          "body": "A review re-reads each cited page, checks every clause reference and updates the review date; a rule that has changed changes the verdicts it produces."
-        }
-      ]
-    },
-    {
-      "id": "corrections",
-      "title": "Report a correction",
-      "body": "If a result misreads a clause, misses a restriction or cites the wrong version, that is a bug in the rules, and reports fix them:",
-      "items": [
-        {
-          "title": "Report a mismatch",
-          "body": "[Send a correction](/contact/) with the provider, the disputed result and the clause or version you think applies. Leave out private order details and client material."
-        },
-        {
-          "title": "What happens next",
-          "body": "The report is checked against the provider's published terms. A confirmed correction goes into the rules, and the source's review date is updated."
-        }
-      ]
+      "id": "updates",
+      "title": "Keeping the rules current",
+      "body": "License terms change, so each rule carries its check date and is re-reviewed on a regular cadence. If a result cites a clause that has moved or reads differently on the provider's page, [send a correction](/contact/) and it gets re-checked against the official text before the rule is updated."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How checks work",
-    "author": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How license checks work",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/methodology/",
+        "description": "Where the license rules come from, how a check matches inputs to them, and how rules are kept current and corrected.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker",
+          "url": "https://stocklicensecomplianceexplainerchecker.com/"
+        }
+      }
+    ]
   }
 }

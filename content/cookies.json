@@ -1,25 +1,33 @@
 {
-  "title": "Cookie Policy — Stock License Compliance Explainer Checker",
-  "description": "Cookie Policy for Stock License Compliance Explainer Checker: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Stock License Compliance Explainer Checker. Practices change only after this page is updated.",
+  "title": "Cookie Notice — Stock License Compliance Checker",
+  "description": "Which cookies Stock License Compliance Explainer Checker sets, what each is for, and how to control them in your browser.",
+  "h1": "Cookie Notice",
+  "heroText": "Short version: the site sets no advertising cookies. What it sets is listed below.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "A signed-in paid plan needs a session cookie to stay signed in and to apply the plan's records, seats and export limits. Without it, the site still works as the free checker."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "measurement",
+      "title": "Measurement",
+      "body": "A basic, privacy-respecting count of page views may be kept without identifying visitors. No advertising or cross-site tracking cookies are set, and no browsing data is sold to third parties."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Your browser can block or delete cookies at any time; blocking the essential one signs the plan out. Questions go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-11"
+    "@type": "Article",
+    "headline": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
   }
 }

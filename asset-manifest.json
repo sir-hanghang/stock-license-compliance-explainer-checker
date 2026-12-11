@@ -1,9 +1,4 @@
 {
-  "available": [
-    "/images/entities/checks-per-month.svg",
-    "/images/entities/saved-checks-per-month.svg",
-    "/images/entities/exports-per-month.svg",
-    "/images/entities/seats.svg"
-  ],
+  "available": [],
   "missing": []
 }

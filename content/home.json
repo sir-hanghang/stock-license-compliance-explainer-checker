@@ -1,11 +1,16 @@
 {
-  "title": "Stock License Compliance Explainer Checker | Free Photo Check",
-  "description": "Stock License Compliance Explainer Checker: check a planned use of an Adobe Stock or iStock image for free and get the relevant clause and next step.",
-  "h1": "Stock License Compliance Explainer Checker",
-  "heroText": "Use Stock License Compliance Explainer Checker to check one existing Adobe Stock or iStock still image before you publish or deliver it. Get a conditional proceed, replace, or verify result with the relevant provider clause and a next step.",
+  "title": "Stock License Compliance Explainer + Checker — Free License Check",
+  "description": "Check whether your Adobe Stock or iStock image license covers the use you plan. Free, runs in your browser, and cites the official license terms behind every result.",
+  "h1": "Stock License Compliance Explainer + Checker",
+  "heroText": "Before a campaign ships, know what your license actually allows. Pick your provider, enter the license on the image, describe the use, and get a proceed, replace or verify answer with the official clause behind it. The check is free and runs in your browser — see [how the check works](/methodology/), or [save your checks for client handoff](/pricing/).",
   "ctas": [
     {
-      "label": "How checks work",
+      "label": "Save your checks for clients",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Read the methodology",
       "href": "/methodology/",
       "primary": false
     }
@@ -13,65 +18,61 @@
   "sections": [
     {
       "id": "checker",
-      "title": "Check your planned use",
-      "body": "Free: 25 checks per month in this browser, with no sign-in or image upload. See the [privacy policy](/privacy/) for how your information is handled.",
-      "items": [
-        {
-          "title": "Find your license",
-          "body": "Look up the asset in your purchase record or license history. Use what the record says rather than assuming the license tier from the subscription name."
-        },
-        {
-          "title": "Describe this delivery",
-          "body": "Note the license, any editorial label, where the image will appear, and who will use it. Leave uncertain details unknown rather than relying on what happened with a different image."
-        }
-      ]
+      "title": "What the checker asks",
+      "body": "It asks four things you already know: the stock provider, the license name on the image, whether it is marked editorial use only, and the planned use — social media ads, a client website, merchandise for resale. You get one of three calls — proceed, replace the image, or verify a condition first — each with the cited clause, its source and the next step. Anything you could not confirm is flagged as still to check, never read as allowed."
     },
     {
       "id": "examples",
-      "title": "Two checks before delivery",
-      "body": "An ad placement and a client handoff raise different questions. Use these examples to identify the fact that can change your next step.",
+      "title": "Three checks, three outcomes",
+      "body": "",
       "items": [
         {
-          "title": "Adobe Stock: paid campaign",
-          "body": "For social media ads, replace a photo marked editorial use only if you do not have the permissions for commercial use. An extended license alone does not allow commercial use under [Adobe Stock’s Editorial Use rules](https://stock.adobe.com/license-terms), reviewed December 11, 2026."
+          "title": "Social media ads on a Standard license — proceed",
+          "body": "Adobe's published license information lets a standard license post to a website or social media site with no view limit, and allows email or mobile advertising while expected viewers stay under 500,000 — that figure is the copy limit to watch. [Adobe Stock license terms](https://stock.adobe.com/license-terms)"
         },
         {
-          "title": "Permission for the campaign",
-          "body": "If the campaign needs that exact photo, Adobe calls for prior written consent from the copyright holder and any other necessary permissions."
+          "title": "Editorial use only in a campaign — replace",
+          "body": "An image marked editorial use only cannot back commercial use, and buying a higher license tier does not lift that restriction. The answer is to replace the image or clear it with the provider first. [Adobe Stock license terms](https://stock.adobe.com/license-terms)"
         },
         {
-          "title": "iStock: client website",
-          "body": "Under [iStock’s license agreement, section 4](https://www.istockphoto.com/legal/license-agreement), reviewed December 11, 2026, a client can use the image under your purchase if you bought on their behalf, had authority to bind them, and meet the other applicable conditions."
-        },
-        {
-          "title": "Missing client authority",
-          "body": "If you cannot establish that authority, verify it before delivery. An instruction to design the site is not, by itself, evidence that you could accept the provider’s terms on the client’s behalf."
+          "title": "iStock image for a client website — verify",
+          "body": "iStock rights are non-transferable, except when you buy on behalf of an employer or client you can legally bind. The checker lists exactly what to confirm before you deliver, and what to do if you cannot. [iStock license agreement](https://www.istockphoto.com/legal/license-agreement)"
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What this result covers",
-      "body": "A check applies to the use described, not to every format a client might request later. It is not legal advice or permission from the provider; see the [terms of use](/terms/).",
+      "title": "What a check cannot do",
+      "body": "A result is a reading of published terms, not legal advice, and your order's own license agreement governs if it differs. Three boundaries matter most:",
       "items": [
         {
-          "title": "Source files",
-          "body": "A finished design and a stand-alone file are different deliverables. [Adobe Stock’s standard license summary](https://stock.adobe.com/license-terms), reviewed December 11, 2026, prohibits distributing the asset on its own."
+          "title": "Older orders",
+          "body": "Licenses change. If you cannot tell which version your purchase falls under, the checker tells you which document to pull from your license history rather than guessing."
         },
         {
-          "title": "Print runs",
-          "body": "Check copy limits before sending a design to print. The Adobe Stock summary distinguishes reproduction counts from views of ordinary website posts; do not use web traffic to estimate a print run."
+          "title": "Sharing the file itself",
+          "body": "Passing the stand-alone file to a contractor or printer follows its own rules in each provider's terms. The checker says when that step needs its own confirmation."
         },
         {
-          "title": "Project records",
-          "body": "Need to keep the basis for a handoff? See [plans for saving project records](/pricing/)."
+          "title": "Outside coverage",
+          "body": "Checks cover static images from Adobe Stock and iStock. Video, audio and other providers come back with a pointer to that provider's terms instead of a guess. Found something wrong? [Send a correction](/contact/)."
         }
       ]
     },
     {
-      "id": "check-next",
-      "title": "Ready to check your photo?",
-      "body": "[Run a license check](/#checker)."
+      "id": "about-tool",
+      "title": "Who is behind it",
+      "body": "Stock License Compliance Explainer Checker is an independent site, run by its owner and not affiliated with Adobe or iStock. Inputs stay in your browser — [what happens to your data](/privacy/) — and [who reviews the rules](/about/) is on the about page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do I find which license my image has?",
+      "answer": "On the download page or receipt from your purchase, or in the license certificate that came with the file. If you cannot find it, run the check anyway: the result separates what is known from the document you still need to pull up."
+    },
+    {
+      "question": "What does the paid plan add?",
+      "answer": "The check itself stays free. A Studio plan keeps a record of each check, alerts you when the terms behind it change, and exports a PDF you can hand to a client. Full plan details are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
@@ -80,12 +81,13 @@
       {
         "@type": "SoftwareApplication",
         "name": "Stock License Compliance Explainer Checker",
-        "url": "https://site.example/",
-        "applicationCategory": "UtilitiesApplication",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web browser",
+        "description": "Checks whether an Adobe Stock or iStock image license covers a planned use and returns a proceed, replace or verify result with cited clauses.",
         "offers": {
           "@type": "Offer",
-          "price": 0,
+          "price": "0",
           "priceCurrency": "USD"
         }
       }

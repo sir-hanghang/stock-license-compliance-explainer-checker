@@ -1,135 +1,101 @@
 {
-  "title": "Stock License Compliance Explainer Checker | Pricing",
-  "description": "Compare Free, Pro and Studio for stock license checks, saved records, exports and seats.",
+  "title": "Pricing — Stock License Compliance Explainer Checker",
+  "description": "Plans for Stock License Compliance Explainer Checker: a free checker, saved license records with Studio, and team seats with Team. Monthly or annual billing.",
   "h1": "Pricing",
-  "heroText": "Check an occasional placement for free, or choose a paid plan if you need records for ongoing client work.",
+  "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: freelancers on Studio, studios and agencies on Team.",
   "ctas": [
     {
-      "label": "Run a free check",
-      "href": "/",
+      "label": "Start Studio for $6",
+      "href": "/pricing/",
       "primary": true,
-      "product": "free"
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Team",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team",
+      "provider": "stripe"
+    },
+    {
+      "label": "Studio annual — $120",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Team annual — $240",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices in US dollars. Yearly billing saves 16.7% compared with paying monthly for twelve months.",
+      "body": "",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Check a planned use and review the cited clauses and next steps."
-        },
-        {
-          "title": "Pro",
-          "body": "$19 a month. Recommended for independent designers who save and export checks for project records."
-        },
-        {
-          "title": "Pro",
-          "body": "$15.83 a month equivalent, billed $190 yearly. For independent designers who need project records throughout the year."
+          "body": "Use the full checker on the home page. No account, no saved records."
         },
         {
           "title": "Studio",
-          "body": "$39 a month. Give colleagues their own seats for recurring reviews, with saved checks and exports."
+          "body": "For a freelancer keeping one client list tidy: 50 saved license records, recheck alerts, 50 PDF exports a month. $12 a month."
         },
         {
-          "title": "Studio",
-          "body": "$32.50 a month equivalent, billed $390 yearly. For teams with year-round review work."
+          "title": "Studio annual",
+          "body": "The same 50 records and 50 PDF exports, billed once a year. $120 a year — $10 a month, save 17%."
+        },
+        {
+          "title": "Team",
+          "body": "For a studio sharing one library: 200 saved license records, 5 member seats, recheck alerts, 200 PDF exports a month. $24 a month."
+        },
+        {
+          "title": "Team annual",
+          "body": "The same 200 records, 5 seats and 200 exports, billed once a year. $240 a year — $20 a month, save 17%."
         }
       ]
     },
     {
-      "id": "comparison",
-      "title": "Compare allowances",
-      "body": "Paid allowances are the same on either billing schedule.",
-      "table": {
-        "caption": "Paid plan allowances",
-        "columns": [
-          "Allowance",
-          "Pro",
-          "Studio"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Checks per month",
-              "100",
-              "500"
-            ]
-          },
-          {
-            "cells": [
-              "Saved checks per month",
-              "100",
-              "500"
-            ]
-          },
-          {
-            "cells": [
-              "Exports per month",
-              "100",
-              "500"
-            ]
-          },
-          {
-            "cells": [
-              "Seats",
-              "1",
-              "3"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "checkout-note",
-      "title": "Checkout",
-      "body": "Paid plans are not open for purchase yet. Free checks run today without an account, and checkout opens here when subscriptions begin."
+      "id": "studio-intro",
+      "title": "First month offer",
+      "body": "New customers get Studio for $6 for their first month, then $12 a month. It applies once, to the first subscription only."
     }
   ],
   "faq": [
     {
-      "question": "When is payment due?",
-      "answer": "Your first payment is due at checkout. After that, billing follows the period you select."
+      "question": "Can I cancel any time?",
+      "answer": "Yes. Cancelling stops the next renewal and keeps your plan to the end of the period already paid for. The first-month offer is charged once and does not recur at that price."
     },
     {
-      "question": "What happens if I cancel?",
-      "answer": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
+      "question": "What happens to my saved records when I cancel?",
+      "answer": "They stay readable until the paid period ends. After that, the plan returns to the free checker, which does not store records."
     },
     {
-      "question": "How do I request a refund?",
-      "answer": "Follow the [refund policy](/refund/) for charges you believe are incorrect or for paid access that was not delivered."
+      "question": "Do you offer refunds?",
+      "answer": "Refund requests are reviewed case by case. Write through the contact form with the plan, the charge date and the email on your Stripe receipt; the refunds page sets out the terms."
+    },
+    {
+      "question": "Can I switch between monthly and annual billing?",
+      "answer": "Yes. Start annual or move to it at any renewal; the annual price is charged once a year and the records and limits are the same on both."
+    },
+    {
+      "question": "Is commercial use of my images affected by a plan here?",
+      "answer": "No. Plans on this site cover the checker only. What you may do with a licensed image, including commercial use, is decided by the stock provider's own license."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "When is payment due?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your first payment is due at checkout. After that, billing follows the period you select."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if I cancel?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I request a refund?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Follow the refund policy for charges you believe are incorrect or for paid access that was not delivered."
-        }
-      }
-    ]
+    "mainEntity": []
   }
 }

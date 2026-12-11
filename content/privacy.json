@@ -1,45 +1,38 @@
 {
-  "title": "Privacy Policy — Stock License Compliance Explainer Checker",
-  "description": "Privacy Policy for Stock License Compliance Explainer Checker: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy — Stock License Compliance Checker",
+  "description": "How Stock License Compliance Explainer Checker handles the details you enter in the checker and the contact form, and what Stripe receives on payment.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Stock License Compliance Explainer Checker. Practices change only after this page is updated.",
+  "heroText": "This site collects as little as the job allows. Here is exactly what is handled, where, and for how long.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "checker-inputs",
+      "title": "What the checker handles",
+      "body": "The details you enter in the checker — provider, license, editorial status, planned use and conditions — are used to produce your result. No account is needed to run a check, and no image file is uploaded: the checker works from the details you type, not from your files."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "Messages sent through the contact form are kept by the site's own backend for the owner to read and answer. Include only what is needed for your message; for a correction, that is the inputs and the result you expected. Ask in a message and a stored message is deleted. Reach the form at [Contact & Corrections](/contact/), and read what the site does not do on [the about page](/about/)."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are billed through Stripe. Payment card details go to Stripe, not to this site; this site receives the subscription status needed to apply your plan's limits. Stripe's own privacy policy covers its handling."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "tracking",
+      "title": "Tracking and cookies",
+      "body": "The site runs no advertising trackers. Cookie use is limited to what keeps a signed-in plan working and basic, privacy-respecting measurement, described in the cookie notice."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-11"
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
   }
 }

@@ -1,44 +1,44 @@
 {
-  "title": "Stock License Compliance Explainer Checker | Contact",
-  "description": "Use the contact form to report a licensing rule error or ask about a subscription or your data.",
-  "h1": "Contact the stock license checker",
-  "heroText": "Write to the site owner through the form. Include a reply address and leave out passwords, payment card numbers and original stock files.",
+  "title": "Contact & Corrections — Stock License Checker",
+  "description": "Write to Stock License Compliance Explainer Checker about a result that looks wrong, a missing provider, a billing question or a privacy request.",
+  "h1": "Contact & Corrections",
+  "heroText": "The message form below reaches the site's owner directly. Whatever you write, include the details listed for your kind of message so it can be acted on.",
   "ctas": [],
   "sections": [
     {
-      "id": "messages",
-      "title": "What to include",
-      "body": "Use these details to help identify the check, charge or data involved.",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the kind of message that fits and include what it asks for. Messages are read and answered in the order they arrive.",
       "items": [
         {
-          "title": "Incorrect result",
-          "body": "Include the provider, license, intended use, result you received and what you expected. Add the clause link if you have it."
+          "title": "A result that looks wrong",
+          "body": "Include the provider, license, editorial status and planned use you entered, the result you got, and the result you expected. Corrections are checked against the published terms before the checker is changed."
         },
         {
-          "title": "Missing use case",
-          "body": "Describe the intended publication or handoff and the question you could not check."
+          "title": "A missing provider or license type",
+          "body": "Name the provider, the license name as it appears in their agreement, and a link to the page that states it."
         },
         {
-          "title": "Billing question",
-          "body": "Include the plan, charge date and order reference if available. For refund requests, see the [refund policy](/refund/)."
+          "title": "A paid plan or billing question",
+          "body": "Include the plan, the date of the charge and the email on the Stripe receipt. Cancellation and refund terms are on the refunds page."
         },
         {
-          "title": "Privacy request",
-          "body": "Describe the data and what you want done with it. See the [privacy policy](/privacy/) for identity verification."
+          "title": "A privacy or deletion request",
+          "body": "Say what was submitted through the form and when. Data handling is described in the privacy policy."
         }
       ]
     },
     {
-      "id": "provider-help",
-      "title": "Provider account issues",
-      "body": "Ask your stock provider about missing purchases, unavailable downloads or permission for a specific asset."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The site cannot buy or retrieve a license for you, verify a specific file's license history in a provider account, or advise on a dispute or claim already in progress. For those, contact the provider's own support or a lawyer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact the stock license checker",
-    "author": {
+    "headline": "Contact & Corrections",
+    "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"
     }
