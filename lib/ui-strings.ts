@@ -101,6 +101,27 @@ const en = {
     limitButton: "Get Pro — $19/month",
     limitTerms: "100 checks a month. Cancel anytime.",
   },
+  contact: {
+    formLabel: "Send a message to the operator",
+    messageLabel: "Your message",
+    messagePlaceholder: "Describe the check, the charge or the data involved.",
+    emailLabel: "Reply address",
+    emailPlaceholder: "you@example.com",
+    submit: "Send message",
+    sending: "Sending…",
+    ok: "Message received. It is stored, and the operator will reply to your address.",
+    errorInvalid: "Check the reply address and the message, then send again.",
+    errorRate: "This form has been used several times recently. Try again in a little while.",
+    errorNetwork: "The message could not be sent. Check your connection and try again.",
+  },
+  pricing: {
+    recommended: "Recommended",
+    comingSoon: "Not open for purchase yet",
+    comingSoonLine: "Checkout opens here when subscriptions begin.",
+  },
+  doc: {
+    onThisPage: "On this page",
+  },
 };
 
 export type UiStrings = typeof en;

@@ -170,11 +170,10 @@ function Field({ id, value, label, hint, onChange }: {
 export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   const [values, setValues] = useState<Record<FieldId, string>>(DEFAULTS);
   const [used, setUsed] = useState(0);
-  const [phase, setPhase] = useState<"idle" | "checking" | "done" | "limit">("idle");
+  const [phase, setPhase] = useState<"idle" | "done" | "limit">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [copied, setCopied] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
-  const timer = useRef<number | null>(null);
 
   // The paywall cards sell only when the payment platform is connected
   // (GET /api/pay/status). While it is not (the free-first launch), no
@@ -182,7 +181,6 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   const [payReady, setPayReady] = useState(false);
   useEffect(() => {
     setUsed(readUsed());
-    return () => { if (timer.current) window.clearTimeout(timer.current); };
   }, []);
   useEffect(() => {
     let cancelled = false;
@@ -228,26 +226,27 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
         : s.tool.verdictReplace
     : "";
 
+  // The tool contract reads data-state on this root: idle before a run,
+  // success once the extract is shown, error when the free month is spent
+  // and the check refuses.
+  const stateWord = phase === "done" ? "success" : phase === "limit" ? "error" : "idle";
+
   function run() {
-    if (phase === "checking") return;
     if (used >= FREE_LIMIT) {
       setPhase("limit");
       return;
     }
-    setPhase("checking");
-    timer.current = window.setTimeout(() => {
-      try {
-        setResult(checkLicense(input));
-      } catch {
-        setResult(null);
-      }
-      setUsed((current) => {
-        const next = Math.min(FREE_LIMIT, current + 1);
-        saveUsed(next);
-        return next;
-      });
-      setPhase("done");
-    }, 450);
+    try {
+      setResult(checkLicense(input));
+    } catch {
+      setResult(null);
+    }
+    setUsed((current) => {
+      const next = Math.min(FREE_LIMIT, current + 1);
+      saveUsed(next);
+      return next;
+    });
+    setPhase("done");
   }
 
   useEffect(() => {
@@ -274,7 +273,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   );
 
   return (
-    <div className="tool" role="region" data-capability="check-license" data-operation="tool-spec" data-state={phase} aria-label={s.tool.regionLabel}>
+    <div className="tool" role="region" data-capability="check-license" data-operation="tool-spec" data-state={stateWord} aria-label={s.tool.regionLabel}>
       <form
         className="tool-form"
         aria-label={s.tool.formLabel}
@@ -289,10 +288,8 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
           type="submit"
           className="primary-action"
           data-jtbd-action="check"
-          aria-busy={phase === "checking"}
-          onClick={run}
         >
-          {phase === "checking" ? s.tool.primaryWorking : s.tool.primaryReady}
+          {s.tool.primaryReady}
         </button>
         <p className="free-counter">{used} {s.tool.freeOf}</p>
         {phase === "limit" ? (
@@ -317,10 +314,11 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
         <div
           ref={resultRef}
           className="extract"
+          data-result
           role="region"
           aria-label={s.tool.resultLabel}
           data-tool-output={resultText}
-          data-state="done"
+          data-state="success"
         >
           <p className={`verdict verdict-${result.verdict}`}>{verdictWord}</p>
           <h3 className="extract-headline">{result.headline}</h3>

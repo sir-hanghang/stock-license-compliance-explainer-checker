@@ -1,160 +1,109 @@
 "use client";
 
-// The site's chrome: header (brand, nav, account, phone menu) and footer
-// (brand note, link groups, smallprint). Config comes in as props from the
-// page; every word the chrome writes itself comes from lib/ui-strings.ts.
+// The site's shared chrome: header strip and footer. The header renders
+// config.nav as the visible strip (one row on desktop, a menu drawer on a
+// phone), paints config.brandLogo, and marks the current page with
+// aria-current. The footer renders config.footerGroups so every policy and
+// support page stays linkable. This site launches free-first: no sign-in and
+// no checkout control live in the chrome.
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
-import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type NavLink = { label?: string; href: string };
-type FooterGroup = { heading?: string; links?: NavLink[] };
-type BrandLogo = string | { src?: string; alt?: string } | undefined;
+type ChromeProps = {
+  config: SiteConfig;
+  /** Set by a page that knows its route server-side; usePathname otherwise. */
+  currentPath?: string;
+};
 
-function navOf(config: SiteConfig): NavLink[] {
-  const raw = (config as unknown as { nav?: NavLink[] }).nav;
-  return Array.isArray(raw) ? raw : [];
-}
-function groupsOf(config: SiteConfig): FooterGroup[] {
-  const raw = (config as unknown as { footerGroups?: FooterGroup[] }).footerGroups;
-  return Array.isArray(raw) ? raw : [];
-}
-function logoSrc(config: SiteConfig): string | undefined {
-  const logo = (config as unknown as { brandLogo?: BrandLogo }).brandLogo;
-  if (!logo) return undefined;
-  return typeof logo === "string" ? logo : logo.src;
-}
-export function planName(planId: string): string {
-  if (planId === "free") return "Free";
-  if (planId.startsWith("pro")) return "Pro";
-  if (planId.startsWith("studio")) return "Studio";
-  return planId.charAt(0).toUpperCase() + planId.slice(1);
+function isCurrent(path: string, href: string): boolean {
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(href);
 }
 
-function isActive(pathname: string | null, href: string): boolean {
-  if (!pathname) return false;
-  const here = pathname.endsWith("/") && pathname !== "/" ? pathname : `${pathname}/`;
-  const there = href.endsWith("/") && href !== "/" ? href : `${href}/`;
-  if (href.startsWith("/#")) return false;
-  return here === there || (href !== "/" && here.startsWith(there));
-}
-
-export function SiteHeader({ config }: { config: SiteConfig }) {
-  const strings = uiStringsFor(config.language);
+export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  // The sign-in control renders only when Google credentials are connected
-  // (GET /api/auth/config). Until then the site launches free-first: no
-  // sign-in control anywhere, not even a disabled "coming soon" one.
-  const [signInReady, setSignInReady] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/auth/config", { headers: { accept: "application/json" } })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { sign_in_ready?: boolean } | null) => {
-        if (!cancelled && data?.sign_in_ready) setSignInReady(true);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  const nav = navOf(config);
-  const logo = logoSrc(config);
-  const brandName = (config as unknown as { brandName?: string }).brandName ?? config.title;
-  const links = nav.map((item) => {
-    const current = isActive(pathname, item.href);
-    return (
-      <a key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
-        {item.label ?? item.href}
-      </a>
-    );
-  });
+  const path = currentPath ?? pathname ?? "/";
+  const strings = uiStringsFor(config.language);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="site-header">
-      <a className="skip-link" href="#main">{strings.chrome.skip}</a>
+      <a className="skip-link" href="#main">
+        {strings.chrome.skip}
+      </a>
       <div className="header-inner">
-        <a className="brand" href="/" aria-label={brandName}>
-          {logo ? <img src={logo} alt="" width={34} height={34} /> : null}
-          <span className="brand-name">{brandName}</span>
+        <a className="brand" href="/" aria-label={config.brandName}>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} className="brand-logo" alt="" width={34} height={34} />
+          ) : null}
+          <span className="brand-name">{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={strings.chrome.navPrimary}>
-          {links}
+          {config.nav.map((link) => (
+            <a key={link.href} href={link.href} aria-current={isCurrent(path, link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))}
         </nav>
-        <span className="header-spacer" />
-        {signInReady ? (
-          <AccountArea className="header-account" planName={planName} pricingHref="/pricing/" />
-        ) : null}
         <button
           type="button"
           className="menu-button"
-          aria-expanded={open}
+          aria-expanded={menuOpen}
           aria-controls="site-menu"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          <svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none">
-            {open ? (
-              <path d="M2 2l14 10M16 2L2 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            ) : (
-              <path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            )}
-          </svg>
-          {open ? strings.chrome.menuClose : strings.chrome.menuOpen}
+          {menuOpen ? strings.chrome.menuClose : strings.chrome.menuOpen}
         </button>
       </div>
-      {open ? (
-        <div id="site-menu" className="mobile-menu">
-          {nav.map((item) => (
+      {menuOpen ? (
+        <nav id="site-menu" className="mobile-menu" aria-label={strings.chrome.navPrimary}>
+          {config.nav.map((link) => (
             <a
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              key={link.href}
+              href={link.href}
+              aria-current={isCurrent(path, link.href) ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
             >
-              {item.label ?? item.href}
+              {link.label}
             </a>
           ))}
-          {signInReady ? (
-            <AccountArea layout="list" planName={planName} pricingHref="/pricing/" />
-          ) : null}
-        </div>
+        </nav>
       ) : null}
     </header>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({ config }: ChromeProps) {
   const strings = uiStringsFor(config.language);
-  const logo = logoSrc(config);
-  const brandName = (config as unknown as { brandName?: string }).brandName ?? config.title;
-  const footerNote = (config as unknown as { footerNote?: string }).footerNote ?? strings.chrome.footerNote;
+  const note = config.footerNote ?? strings.chrome.footerNote;
+  const groups = config.footerGroups ?? [];
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          {logo ? <img src={logo} alt="" width={34} height={34} /> : null}
-          <span className="brand-name">{brandName}</span>
-          <p className="footer-note">{footerNote}</p>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} className="brand-logo" alt="" width={34} height={34} />
+          ) : null}
+          <span className="brand-name">{config.brandName}</span>
         </div>
-        {groupsOf(config).map((group, index) => (
-          <nav className="footer-group" key={group.heading ?? index} aria-label={group.heading}>
-            <h2>{group.heading}</h2>
+        {groups.map((group) => (
+          <section className="footer-group" key={group.title}>
+            <h2>{group.title}</h2>
             <ul>
-              {(group.links ?? []).map((link) => (
+              {group.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label ?? link.href}</a>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </section>
         ))}
       </div>
-      <p className="footer-smallprint">© {new Date().getFullYear()} {brandName}</p>
+      <p className="footer-smallprint">{note}</p>
     </footer>
   );
 }
-
-export default SiteHeader;

@@ -7,36 +7,8 @@
     {
       "label": "Run a free check",
       "href": "/",
-      "primary": false,
+      "primary": true,
       "product": "free"
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly"
-    },
-    {
-      "label": "Get Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly"
     }
   ],
   "sections": [
@@ -113,7 +85,7 @@
     {
       "id": "checkout-note",
       "title": "Checkout",
-      "body": "Secure checkout."
+      "body": "Paid plans are not open for purchase yet. Free checks run today without an account, and checkout opens here when subscriptions begin."
     }
   ],
   "faq": [
