@@ -68,26 +68,60 @@ export function currentPlanFor(env, userSub) {
     : Promise.resolve(null);
 }
 
-// The products this project's checkouts charge with, one per tier, found by
-// the same metadata the checkout itself searches on (shipsite_project_id).
+// This project's own products, found by the metadata the Worker tags them
+// with (shipsite_project_id). Stripe's price search cannot see product
+// metadata, so tier → product is searched on the product itself.
 async function productsForProject(env, secret) {
   const project = String(env.SHIPSITE_PROJECT_ID ?? "");
   if (!secret || !project) return {};
   try {
     const found = await fetch(
-      `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_project_id']:'${encodeURIComponent(project)}'&active=true&limit=100`,
+      `https://api.stripe.com/v1/products/search?query=metadata['shipsite_project_id']:'${encodeURIComponent(project)}'&limit=100`,
       { headers: { Authorization: `Bearer ${secret}` } },
     );
     if (!found.ok) return {};
-    const prices = await found.json();
+    const data = await found.json();
     const products = {};
-    for (const price of prices?.data ?? []) {
-      const tier = price?.metadata?.shipsite_tier_id;
-      if (tier && !products[tier]) products[tier] = price.product;
+    for (const product of data?.data ?? []) {
+      const tier = product?.metadata?.shipsite_tier_id;
+      if (tier && product.active !== false && !products[tier]) products[tier] = product.id;
     }
     return products;
   } catch {
     return {};
+  }
+}
+
+// The product one tier's checkout charges, by the same metadata.
+async function productForTier(env, secret, planId) {
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "");
+  if (!secret || !project || !planId) return null;
+  try {
+    const found = await fetch(
+      `https://api.stripe.com/v1/products/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}' AND metadata['shipsite_project_id']:'${encodeURIComponent(project)}'&limit=1`,
+      { headers: { Authorization: `Bearer ${secret}` } },
+    );
+    if (!found.ok) return null;
+    const data = await found.json();
+    const product = data?.data?.[0];
+    return product && product.active !== false ? product : null;
+  } catch {
+    return null;
+  }
+}
+
+// The product's active price — the amount the page states, one per product.
+async function activePriceFor(env, secret, productId) {
+  try {
+    const found = await fetch(
+      `https://api.stripe.com/v1/prices?product=${encodeURIComponent(productId)}&active=true&limit=10`,
+      { headers: { Authorization: `Bearer ${secret}` } },
+    );
+    if (!found.ok) return null;
+    const data = await found.json();
+    return data?.data?.[0] ?? null;
+  } catch {
+    return null;
   }
 }
 
@@ -202,14 +236,10 @@ async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
   // Scoped to this project's metadata so a checkout can never charge
-    // another site's price with the same tier id.
-    const found = await fetch(
-      `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}' AND metadata['shipsite_project_id']:'${encodeURIComponent(String(env.SHIPSITE_PROJECT_ID ?? ""))}'&active=true&limit=1`,
-      { headers: { Authorization: `Bearer ${secret}` } },
-    );
-  if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);
-  const prices = await found.json();
-  const price = prices?.data?.[0];
+  // another site's product with the same tier id.
+  const product = await productForTier(env, secret, planId);
+  if (!product) return json({ error: "products_not_configured", plan: planId }, 503);
+  const price = await activePriceFor(env, secret, product.id);
   if (!price) return json({ error: "products_not_configured", plan: planId }, 503);
   // The funnel keys the checkout was opened with: read from the query, kept
   // plain, passed into the provider's metadata, and recorded with
