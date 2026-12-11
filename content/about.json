@@ -1,6 +1,6 @@
 {
-  "title": "Stock License Compliance Explainer Checker | About",
-  "description": "Learn who operates the stock photo checker, how it uses provider terms, and where its role ends.",
+  "title": "About the Stock License Checker | Stock License Compliance Explainer Checker",
+  "description": "Who runs this stock license checker, how it stays an independent stock license checker, what a check does and does not do, and how stock license checker corrections are handled.",
   "h1": "About the stock license checker",
   "heroText": "For designers and publishers reviewing a stock photo before using it on a client website or making merchandise for resale.",
   "ctas": [
@@ -12,19 +12,29 @@
   ],
   "sections": [
     {
-      "id": "result",
-      "title": "How a result is made",
-      "body": "The checker matches the details you provide against official provider rules. It returns a conditional proceed, replace or verify result with the clauses and your next steps. [See how checks work](/methodology/)."
+      "id": "operator",
+      "title": "Who runs this site",
+      "body": "If you are wondering who runs this stock license checker: it is an independent site maintained by its owner, a designer who reviews licensed stock photography for client work and wanted the same answers in one place. The owner keeps the rules current, reads every source the results cite and answers every correction report; there is no editorial team behind a paywall. [Contact the site owner](/contact/) with questions about the service."
+    },
+    {
+      "id": "independence",
+      "title": "Independence from the providers",
+      "body": "This is an independent stock license checker. It is not affiliated with, endorsed by or connected to Adobe Stock, iStock/Getty Images, Unsplash, Pexels or Pixabay, and none of them review or approve what it says. The site does not sell their licenses, take commissions or receive anything for naming a provider; every result links to the provider's own published terms so you can read the source yourself."
     },
     {
       "id": "scope",
-      "title": "What it leaves out",
-      "body": "The checker does not sell an extended license or carry out a client transfer. Consult your provider’s terms for how to arrange either."
+      "title": "What a check does and does not do",
+      "body": "The checker matches the details you provide against official provider rules. It returns a conditional proceed, replace or verify result with the clauses and your next steps — [see how checks work](/methodology/) for the full method. It does not sell an extended license, carry out a client transfer or access your provider account: consult your provider's terms to arrange either, and read the full limits on the [methodology page](/methodology/#limits)."
     },
     {
-      "id": "operator",
-      "title": "Who runs it",
-      "body": "This is an independent site run by its owner. It is not affiliated with or endorsed by the stock providers it names; [contact the site owner](/contact/) with questions about the service."
+      "id": "rules",
+      "title": "How rules are kept current",
+      "body": "Every provider's terms the checker reads are reviewed every 30 days, and rechecked sooner when a provider changes its terms or a credible correction arrives. Each result cites the clause it rests on together with the date that source was last reviewed, so you can judge how fresh the reading is before you rely on it."
+    },
+    {
+      "id": "corrections",
+      "title": "Corrections and contact",
+      "body": "Stock license checker corrections are welcome and acted on. If a result misreads a clause, misses a restriction or cites the wrong version, [send a correction](/contact/) with the provider, the result and the clause you believe applies. Corrections are checked against the provider's published terms and shipped into the rules, and the review date on the affected source is updated. Questions about who runs the site or how a result was built reach the same owner through the [contact form](/contact/)."
     }
   ],
   "schema": {

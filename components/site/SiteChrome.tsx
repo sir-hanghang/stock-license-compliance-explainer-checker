@@ -23,6 +23,8 @@ function isCurrent(path: string, href: string): boolean {
   return path === href || path.startsWith(href);
 }
 
+import { SiteEvents } from "../SiteEvents";
+
 export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
@@ -31,6 +33,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
 
   return (
     <header className="site-header">
+      <SiteEvents />
       <a className="skip-link" href="#main">
         {strings.chrome.skip}
       </a>

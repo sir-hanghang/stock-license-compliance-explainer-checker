@@ -8,6 +8,17 @@ const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const MAX_PER_HOUR = 240;
 
+// Fresh databases may receive a visit before their first migration runs.
+const ready = new WeakMap();
+export async function eventStore(db) {
+  if (!ready.has(db)) ready.set(db, db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS rate_limits (id TEXT PRIMARY KEY, period TEXT NOT NULL, count INTEGER NOT NULL, updated_at TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT, path TEXT, props TEXT, occurred_at TEXT, sid TEXT)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events (occurred_at)'),
+  ]).catch(error => { ready.delete(db); throw error; }));
+  await ready.get(db);
+}
+
 export async function handleEvents(request, env, method) {
   if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let body;
@@ -19,6 +30,7 @@ export async function handleEvents(request, env, method) {
   const name = typeof body?.name === "string" ? body.name : "";
   if (!NAME_RE.test(name)) return json({ error: "invalid_event", name: name.slice(0, 60) }, 400);
   if (FORBIDDEN.has(name)) return json({ error: "forbidden_event", name }, 400);
+  await eventStore(env.DB);
   const sent = await bumpCounter(env, `events:${visitorKey(request)}`, hourKey());
   if (sent > MAX_PER_HOUR) return json({ error: "rate_limited" }, 429);
   const id = `evt_${randomHex(8)}`;

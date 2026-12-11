@@ -1065,15 +1065,13 @@
     }
   ],
   "footerNote": "Independent of the stock providers. A check is not permission from a rights holder.",
+  "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-G5QY0LVPBJ",
     "plausible": {

@@ -6,6 +6,7 @@
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
+import { ResultsCount } from "./ResultsCount";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -88,6 +89,13 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
               </article>
             );
           })}
+        </div>
+        <div className="offer-trust">
+          <p className="trust-line">
+            <strong>Cancellation and refunds:</strong> paid plans can be cancelled before their renewal date, and
+            refunds follow the <a href="/refund/">refund policy</a>. Nothing is charged while checkout is closed.
+          </p>
+          <ResultsCount />
         </div>
       </section>
     );

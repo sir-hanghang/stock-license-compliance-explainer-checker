@@ -170,7 +170,7 @@ function Field({ id, value, label, hint, onChange }: {
 export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   const [values, setValues] = useState<Record<FieldId, string>>(DEFAULTS);
   const [used, setUsed] = useState(0);
-  const [phase, setPhase] = useState<"idle" | "done" | "limit">("idle");
+  const [phase, setPhase] = useState<"idle" | "working" | "done" | "limit" | "failed">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [copied, setCopied] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -229,25 +229,42 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   // The tool contract reads data-state on this root: idle before a run,
   // success once the extract is shown, error when the free month is spent
   // and the check refuses.
-  const stateWord = phase === "done" ? "success" : phase === "limit" ? "error" : "idle";
+  const stateWord = phase === "done" ? "success" : (phase === "limit" || phase === "failed") ? "error" : phase === "working" ? "working" : "idle";
 
   function run() {
     if (used >= FREE_LIMIT) {
       setPhase("limit");
       return;
     }
-    try {
-      setResult(checkLicense(input));
-    } catch {
-      setResult(null);
-    }
-    setUsed((current) => {
-      const next = Math.min(FREE_LIMIT, current + 1);
-      saveUsed(next);
-      return next;
-    });
-    setPhase("done");
+    // The run passes through the working stage so the measurement kit sees
+    // task_start (tool used) and task_complete (result produced): the funnel
+    // steps a visitor takes. The match itself runs in this browser and is
+    // fast, so the stage is brief.
+    setPhase("working");
   }
+
+  // Finishes the run started above: match the described use against the
+  // providers' rules, count the check, then show the extract.
+  useEffect(() => {
+    if (phase !== "working") return;
+    const timer = window.setTimeout(() => {
+      try {
+        setResult(checkLicense(input));
+      } catch {
+        setResult(null);
+        setPhase("failed");
+        return;
+      }
+      setUsed((current) => {
+        const next = Math.min(FREE_LIMIT, current + 1);
+        saveUsed(next);
+        return next;
+      });
+      setPhase("done");
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   useEffect(() => {
     if (phase === "done") resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -273,7 +290,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
   );
 
   return (
-    <div className="tool" role="region" data-capability="check-license" data-operation="tool-spec" data-state={stateWord} aria-label={s.tool.regionLabel}>
+    <div className="tool ss-tool" role="region" data-capability="check-license" data-operation="tool-spec" data-state={stateWord} data-error={phase === "limit" ? "free_limit" : phase === "failed" ? "check_failed" : undefined} aria-label={s.tool.regionLabel}>
       <form
         className="tool-form"
         aria-label={s.tool.formLabel}
@@ -292,6 +309,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
           {s.tool.primaryReady}
         </button>
         <p className="free-counter">{used} {s.tool.freeOf}</p>
+        {phase === "failed" && <p role="alert">No result was produced. Please try the check again.</p>}
         {phase === "limit" ? (
           <div className="limit-wrap">
             {limitOffer ? (

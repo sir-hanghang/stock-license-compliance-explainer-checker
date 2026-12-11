@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · Analytics tags live only in components/Analytics.tsx (production build only, reads siteConfig.analyticsTags — never hard-code an id); the Worker's CSP already allows the measurement hosts, so no CSP edit is needed for a  — why: Shipsite keeps analyticsTags current in lib/site-config.json; a code-side id or CSP change would break that and was the cause of the "GA4 not loaded" finding. (from run_81a84bee-981)
 - 2026-12-11 · Tool state markers must use the kit's data-state vocabulary (idle/working/success/result/error, components/Layout.tsx ToolFrame); "done" or "limit" read as not-success and fail the tool-sample probe. — why: check-license samples failed as "expected success, observed working" until LicenseChecker's phase values were mapped to the contract vocabulary. (from run_98c8bfdd-ab5)
