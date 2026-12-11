@@ -2,7 +2,7 @@
 // product events in shipsite_events; money events sent from the browser are
 // refused and stored nowhere.
 
-import { json, nowIso, randomHex, bumpCounter, hourKey, visitorKey } from "./util.mjs";
+import { json, nowIso, randomHex, sha256Hex, bumpCounter, hourKey, visitorKey } from "./util.mjs";
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
@@ -17,6 +17,22 @@ export async function eventStore(db) {
     db.prepare('CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events (occurred_at)'),
   ]).catch(error => { ready.delete(db); throw error; }));
   await ready.get(db);
+}
+
+/**
+ * One money event (checkout_started, purchase, ...) the Worker writes itself,
+ * never from a browser: those names are refused above. The id is evs_ + 16
+ * lowercase hex derived from the name and the checkout's or order's id, so a
+ * replayed checkout or webhook writes the row once.
+ */
+export async function recordServerEvent(env, name, key, path, props, sid = null) {
+  if (!env.DB) return;
+  await eventStore(env.DB);
+  const hash = await sha256Hex(`${name}:${key}`);
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING")
+    .bind(`evs_${hash.slice(0, 16)}`, name, path.slice(0, 200), JSON.stringify(props ?? {}), nowIso(), sid)
+    .run();
 }
 
 export async function handleEvents(request, env, method) {

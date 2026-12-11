@@ -22,8 +22,10 @@ export async function handleApi(request, env) {
     response = json({ error: "internal_error", message: String(error?.message ?? error) }, 500);
   }
   // A visitor who opens a backend address by hand gets a page or a redirect,
-  // never raw JSON or an error body.
-  if (response.status >= 400 && isBrowserNav(request)) {
+  // never raw JSON or an error body. The measurement endpoint's own answers
+  // (its 405 for a non-POST) stand: the platform's probes read them as JSON.
+  const eventsEndpoint = area === "_site" && rest[0] === "events";
+  if (response.status >= 400 && !eventsEndpoint && isBrowserNav(request)) {
     const destination = area === "pay" ? "/pricing/" : "/";
     response = new Response(null, {
       status: 302,

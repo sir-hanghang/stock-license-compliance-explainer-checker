@@ -11,6 +11,7 @@ import {
   redirect,
   nowIso,
   randomHex,
+  getCookie,
   isBrowserNav,
   isCrawler,
   requireSession,
@@ -19,6 +20,7 @@ import {
   nextResetDate,
 } from "./util.mjs";
 import { baseTier } from "./auth.mjs";
+import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
   free: { limits: { usage_per_month: 25, saved_checks_per_month: 0, exports_per_month: 0 } },
@@ -173,6 +175,20 @@ async function startStripeCheckout(request, env, session, planId, url) {
   const prices = await found.json();
   const price = prices?.data?.[0];
   if (!price) return json({ error: "products_not_configured", plan: planId }, 503);
+  // The funnel keys the checkout was opened with: read from the query, kept
+  // plain, passed into the provider's metadata, and recorded with
+  // checkout_started once the provider's checkout actually exists.
+  const sid = getCookie(request, "shipsite_sid");
+  const props = { plan_id: planId };
+  if (request.headers.get("x-shipsite-probe")) props.probe = 1;
+  const metadata = sid ? { shipsite_sid: sid } : {};
+  for (const key of ["offer_id", "variant", "moment", "ref"]) {
+    const value = url.searchParams.get(key);
+    if (value && /^[\w.:@+-]{1,80}$/.test(value)) {
+      props[key] = value;
+      metadata[`shipsite_${key}`] = value;
+    }
+  }
   const body = new URLSearchParams({
     mode: "subscription",
     "line_items[0][price]": price.id,
@@ -186,6 +202,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
     "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
+  for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
   const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {
@@ -206,6 +223,9 @@ async function startStripeCheckout(request, env, session, planId, url) {
       .bind(randomHex(12), planId, session.user_sub, checkout.id, nowIso(), nowIso())
       .run();
   }
+  // Money events are the Worker's own rows (never a browser's POST): written
+  // here, once per checkout session, only after the provider made the checkout.
+  await recordServerEvent(env, "checkout_started", checkout.id, "/api/pay/checkout", props, sid);
   return redirect(checkout.url, 303);
 }
 
@@ -281,6 +301,20 @@ async function handleStripeWebhook(request, env) {
             now,
           )
           .run();
+        // Payment confirmed: purchase, once per order (the id is derived from
+        // the checkout session's id), with the funnel keys back from the
+        // metadata and test:true while the Worker runs in test mode.
+        const props = {
+          plan: tier,
+          amount_usd: typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
+        };
+        for (const key of ["offer_id", "variant", "moment", "ref"]) {
+          const value = object?.metadata?.[`shipsite_${key}`];
+          if (value) props[key] = String(value);
+        }
+        if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
+        await recordServerEvent(env, "purchase", String(object?.id ?? ""), "/api/pay/webhook", props,
+          object?.metadata?.shipsite_sid ? String(object.metadata.shipsite_sid) : null);
       }
     } else if (type === "customer.subscription.deleted") {
       const sessionId = object?.metadata?.checkout_session ? String(object.metadata.checkout_session) : null;
