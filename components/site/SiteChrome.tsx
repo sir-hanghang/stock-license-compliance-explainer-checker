@@ -4,8 +4,9 @@
 // config.nav as the visible strip (one row on desktop, a menu drawer on a
 // phone), paints config.brandLogo, and marks the current page with
 // aria-current. The footer renders config.footerGroups so every policy and
-// support page stays linkable. This site launches free-first: no sign-in and
-// no checkout control live in the chrome.
+// support page stays linkable. The header hosts the Sign in with Google
+// control (AccountArea); the checkout controls live on the pricing page's
+// plan cards.
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -24,6 +25,7 @@ function isCurrent(path: string, href: string): boolean {
 }
 
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
@@ -51,6 +53,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
             </a>
           ))}
         </nav>
+        <AccountArea />
         <button
           type="button"
           className="menu-button"
@@ -73,6 +76,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               {link.label}
             </a>
           ))}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>

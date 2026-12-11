@@ -32,8 +32,11 @@ export const TIERS = {
 
 const FREE_LIMITS = TIERS.free.limits;
 
+// The Worker picks its key by the environment it runs in, never by which key
+// it finds: the preview always charges with the owner's PAYMENT_TEST_* key in
+// Stripe's test mode, production always with the live PAYMENT_* key.
 export function paymentKeysBound(env) {
-  return Boolean(env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_API_KEY);
+  return Boolean(stripeSecret(env));
 }
 
 function providerName(env) {
@@ -43,7 +46,10 @@ function providerName(env) {
 }
 
 function stripeSecret(env) {
-  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
+  if (env.SHIPSITE_ENVIRONMENT === "production") {
+    return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_API_KEY || null;
+  }
+  return env.PAYMENT_TEST_SECRET_KEY || null;
 }
 
 function webhooksConnected(env) {
@@ -62,17 +68,45 @@ export function currentPlanFor(env, userSub) {
     : Promise.resolve(null);
 }
 
+// The products this project's checkouts charge with, one per tier, found by
+// the same metadata the checkout itself searches on (shipsite_project_id).
+async function productsForProject(env, secret) {
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "");
+  if (!secret || !project) return {};
+  try {
+    const found = await fetch(
+      `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_project_id']:'${encodeURIComponent(project)}'&active=true&limit=100`,
+      { headers: { Authorization: `Bearer ${secret}` } },
+    );
+    if (!found.ok) return {};
+    const prices = await found.json();
+    const products = {};
+    for (const price of prices?.data ?? []) {
+      const tier = price?.metadata?.shipsite_tier_id;
+      if (tier && !products[tier]) products[tier] = price.product;
+    }
+    return products;
+  } catch {
+    return {};
+  }
+}
+
 export async function handlePay(request, env, segments, method) {
   const path = segments.join("/");
   const url = new URL(request.url);
 
   if (path === "status" && method === "GET") {
     const bound = paymentKeysBound(env);
+    // The mode is read from the key checkout actually charges with, not from
+    // the environment's name.
+    const secret = stripeSecret(env);
+    const mode = secret && /^(sk|rk)_live_/.test(secret) ? "live" : "test";
+    const products = bound ? await productsForProject(env, secret) : {};
     return json({
       keysBound: bound,
-      mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+      mode,
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      products: {},
+      products,
       webhooks: webhooksConnected(env),
     });
   }
@@ -167,10 +201,12 @@ export async function handlePay(request, env, segments, method) {
 async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
-  const found = await fetch(
-    `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}'&active=true&limit=1`,
-    { headers: { Authorization: `Bearer ${secret}` } },
-  );
+  // Scoped to this project's metadata so a checkout can never charge
+    // another site's price with the same tier id.
+    const found = await fetch(
+      `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}' AND metadata['shipsite_project_id']:'${encodeURIComponent(String(env.SHIPSITE_PROJECT_ID ?? ""))}'&active=true&limit=1`,
+      { headers: { Authorization: `Bearer ${secret}` } },
+    );
   if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);
   const prices = await found.json();
   const price = prices?.data?.[0];

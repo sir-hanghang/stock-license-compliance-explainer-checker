@@ -85,7 +85,7 @@
     {
       "id": "checkout-note",
       "title": "Checkout",
-      "body": "Paid plans are not open for purchase yet. Free checks run today without an account, and checkout opens here when subscriptions begin."
+      "body": "Paid plans are open for purchase. Choose a plan above: sign in with Google first if you are not signed in, then pay by card. Free checks run today without an account."
     }
   ],
   "faq": [

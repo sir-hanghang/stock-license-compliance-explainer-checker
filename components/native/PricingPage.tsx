@@ -1,8 +1,7 @@
 // Pricing: three plan cards side by side (the recommended one highlighted),
-// the allowance comparison table, the checkout note and the billing FAQ. This
-// site launches free-first: nothing is for sale yet, so the paid cards state
-// that instead of a buy control, and the page's one action is running a free
-// check.
+// the allowance comparison table, the checkout note and the billing FAQ. Each
+// purchasable tier (monthly and annual alike) carries its own checkout link,
+// charged at exactly the price the card states.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
@@ -44,6 +43,24 @@ function priceOf(body: string): { figure: string; unit: string; rest: string } {
   return { figure, unit, rest: tail };
 }
 
+// The tiers for sale on this page, keyed by plan-card name. Checkout charges
+// exactly what the card's copy states: the monthly body's tier first, then the
+// annual body's (the pricing contract's tier ids; no intro offer).
+const SALE_TIERS: Record<string, { id: string; label: string }[]> = {
+  Pro: [
+    { id: "pro", label: "Buy Pro monthly" },
+    { id: "pro-annual", label: "Buy Pro yearly" },
+  ],
+  Studio: [
+    { id: "studio", label: "Buy Studio monthly" },
+    { id: "studio-annual", label: "Buy Studio yearly" },
+  ],
+};
+
+function saleTiersFor(name: string): { id: string; label: string }[] {
+  return SALE_TIERS[name] ?? [];
+}
+
 function renderSection(section: PageSection, freeHref: string | undefined, freeLabel: string | undefined, strings: UiStrings) {
   if (section.id === "plans") {
     return (
@@ -80,6 +97,20 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
                   <a className="secondary-action plan-cta" href={freeHref}>
                     {freeLabel}
                   </a>
+                ) : saleTiersFor(group.name).length ? (
+                  <div className="plan-ctas">
+                    {saleTiersFor(group.name).map((tier, index) => (
+                      <a
+                        key={tier.id}
+                        className={index === 0 ? "cta-button plan-cta" : "secondary-action plan-cta"}
+                        href={`/api/pay/checkout?plan=${tier.id}`}
+                        data-shipsite-checkout
+                        data-product={tier.id}
+                      >
+                        {tier.label}
+                      </a>
+                    ))}
+                  </div>
                 ) : (
                   <p className="plan-soon">
                     <strong>{strings.pricing.comingSoon}</strong>
@@ -93,7 +124,7 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
         <div className="offer-trust">
           <p className="trust-line">
             <strong>Cancellation and refunds:</strong> paid plans can be cancelled before their renewal date, and
-            refunds follow the <a href="/refund/">refund policy</a>. Nothing is charged while checkout is closed.
+            refunds follow the <a href="/refund/">refund policy</a>.
           </p>
           <ResultsCount />
         </div>

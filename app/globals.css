@@ -714,6 +714,7 @@ a:hover { color: var(--accent-strong); }
 .plan-soon { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); display: grid; gap: 2px; }
 .plan-soon strong { color: var(--text); }
 .plan-cta { justify-self: start; margin-top: 6px; }
+.plan-ctas { display: grid; gap: 8px; align-content: start; }
 .table-scroll { overflow-x: auto; max-width: 640px; }
 .compare-table { border-collapse: collapse; width: 100%; }
 .compare-table caption { text-align: left; font-size: 14px; color: var(--text-muted); padding-bottom: 10px; }
