@@ -14,6 +14,7 @@ import {
   cookieHeader,
   isBrowserNav,
   sanitizeReturn,
+  requireSession,
 } from "./util.mjs";
 
 const SESSION_COOKIE = "shipsite_session";

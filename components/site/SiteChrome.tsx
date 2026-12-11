@@ -22,13 +22,14 @@ function isCurrent(path: string, href: string): boolean {
   return path === href || path.startsWith(href);
 }
 
-import { AccountArea } from "@/components/AccountArea";
+import { AccountArea, useAccount } from "@/components/AccountArea";
 import { SiteEvents } from "../SiteEvents";
 
 export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
   const strings = uiStringsFor(config.language);
+  const account = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -74,7 +75,11 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               {link.label}
             </a>
           ))}
-          <AccountArea layout="list" />
+          {/* Signed out, the header's Sign in (always visible) is the one
+              account control, so it never appears twice (P5). Signed in, the
+              drawer repeats the account actions at a comfortable touch
+              target. */}
+          {account.status === "signed-in" ? <AccountArea layout="list" /> : null}
         </nav>
       ) : null}
     </header>

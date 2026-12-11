@@ -36,18 +36,25 @@ export const TIERS = {
 
 const FREE_LIMITS = TIERS.free.limits;
 
+// The key the checkout charges with is picked by the environment the Worker
+// runs in, never by which key it happens to find: the preview Worker charges
+// test payments with the PAYMENT_TEST_* key, production charges real buyers
+// with the live PAYMENT_* key only.
+export function stripeSecret(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") {
+    return env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
+  }
+  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || null;
+}
+
 export function paymentKeysBound(env) {
-  return Boolean(env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_API_KEY);
+  return Boolean(stripeSecret(env) || env.PAYMENT_API_KEY);
 }
 
 function providerName(env) {
   if (env.PAYMENT_PROVIDER) return String(env.PAYMENT_PROVIDER);
-  if (env.STRIPE_SECRET_KEY) return "stripe";
+  if (stripeSecret(env)) return "stripe";
   return null;
-}
-
-function stripeSecret(env) {
-  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
 }
 
 function webhooksConnected(env) {
@@ -85,10 +92,17 @@ export async function handlePay(request, env, segments, method) {
     const products = {};
     if (bound && secret) {
       try {
-        const found = await fetch(
-          `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_project_id']:'${encodeURIComponent(String(env.SHIPSITE_PROJECT_ID ?? ""))}'&active=true&limit=20`,
-          { headers: { Authorization: `Bearer ${secret}` } },
-        );
+        // Stripe's search endpoint takes the query and limit only:
+        // `active` as a URL parameter is an unknown-parameter 400 that
+        // silently left products empty, so the active filter lives in the
+        // query text itself.
+        const search = new URLSearchParams({
+          query: `metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}' AND active:'true'`,
+          limit: "20",
+        });
+        const found = await fetch(`https://api.stripe.com/v1/prices/search?${search}`, {
+          headers: { Authorization: `Bearer ${secret}` },
+        });
         if (found.ok) {
           const data = await found.json();
           for (const price of data.data ?? []) {
@@ -199,13 +213,30 @@ export async function handlePay(request, env, segments, method) {
   return json({ error: "not_found" }, 404);
 }
 
+async function resolvePromoCodeId(secret, code) {
+  const query = new URLSearchParams({ code, active: "true", limit: "1" });
+  const res = await fetch(`https://api.stripe.com/v1/promotion_codes?${query}`, {
+    headers: { Authorization: `Bearer ${secret}` },
+  });
+  if (!res.ok) return null;
+  const list = await res.json();
+  return list?.data?.[0]?.id ?? null;
+}
+
 async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
-  const found = await fetch(
-    `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}'&active=true&limit=1`,
-    { headers: { Authorization: `Bearer ${secret}` } },
-  );
+  // The price is searched by this project's and the tier's own tags, active
+  // inside the query: the search endpoint refuses `active` as a URL
+  // parameter (unknown-parameter 400), which is what kept checkout from ever
+  // reaching Stripe's hosted page (QA: commerce:site-payment-redirect).
+  const search = new URLSearchParams({
+    query: `metadata['shipsite_tier_id']:'${planId}' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}' AND active:'true'`,
+    limit: "1",
+  });
+  const found = await fetch(`https://api.stripe.com/v1/prices/search?${search}`, {
+    headers: { Authorization: `Bearer ${secret}` },
+  });
   if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);
   const prices = await found.json();
   const price = prices?.data?.[0];
@@ -251,8 +282,23 @@ async function startStripeCheckout(request, env, session, planId, url) {
           .first()
       : null;
     if (!prior) {
-      body.set("discounts[0][coupon]", introCoupon);
-      body.set("metadata[shipsite_intro]", "1");
+      // Stripe's checkout takes a promotion code by its id (promo_…), never by
+      // its code string ("No such promotion code: 'FIRST6'" was what kept the
+      // session from ever being created), so a plain code name is resolved to
+      // its id first. A missing or expired intro never fails the checkout: it
+      // is simply left out and the buyer pays the full price.
+      if (/^coupon_/.test(introCoupon)) {
+        body.set("discounts[0][coupon]", introCoupon);
+        body.set("metadata[shipsite_intro]", "1");
+      } else {
+        const promoId = /^promo_/.test(introCoupon)
+          ? introCoupon
+          : await resolvePromoCodeId(secret, introCoupon);
+        if (promoId) {
+          body.set("discounts[0][promotion_code]", promoId);
+          body.set("metadata[shipsite_intro]", "1");
+        }
+      }
     }
   }
   const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {

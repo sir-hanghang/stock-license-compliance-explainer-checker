@@ -253,10 +253,19 @@ a:hover { color: var(--accent-strong); }
 .mobile-menu a:hover { background: rgba(244, 246, 241, 0.08); }
 .mobile-menu a[aria-current="page"] { color: #7ce0b4; background: rgba(51, 184, 126, 0.16); }
 @media (max-width: 860px) {
-  .site-nav, .desktop-account { display: none; }
+  /* The nav folds into the drawer, but the account control stays in the
+     header row at every width: the sign-in is always one tap away, drawer
+     open or closed. */
+  .site-nav { display: none; }
+  .desktop-account { margin-inline-start: auto; }
   .menu-button { display: inline-flex; }
   .header-inner { gap: 14px; }
-  .brand-name { font-size: 17px; max-width: 200px; }
+  .brand-name { font-size: 16px; max-width: 150px; }
+}
+@media (max-width: 480px) {
+  /* Phone widths: the wordmark yields so brand, account and menu share one
+     row without horizontal overflow. */
+  .brand-name { display: none; }
 }
 
 /* ---- Page title band ---- */
