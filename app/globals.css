@@ -150,7 +150,7 @@ a:hover { color: var(--accent-strong); }
   background: var(--surface);
 }
 .header-inner {
-  max-width: 1120px;
+  max-width: min(1120px, calc(100% - 2 * var(--ss-gutter)));
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -237,9 +237,6 @@ a:hover { color: var(--accent-strong); }
   .menu-button { display: inline-flex; }
   .header-inner { gap: 14px; }
   .brand-name { font-size: 17px; max-width: 200px; }
-  /* On phones the header and footer join the page's own gutter (the feature
-     line's), so every block on the page reads from one content edge. */
-  .header-inner, .footer-inner, .footer-smallprint { padding-inline: calc(var(--ss-gutter) + 24px); }
 }
 
 /* ---- Page title band ---- */
@@ -263,6 +260,11 @@ a:hover { color: var(--accent-strong); }
 /* The tone-step band reads edge to edge: full-bleed, like the kit's .ss-band,
    so its paint never offsets the page's one content edge. */
 :where(main) > .band-alt { grid-column: full; }
+/* The band's paint is full-bleed, but its text keeps the sections' column:
+   the container inside a full-bleed band constrains itself by the same
+   gutters the feature line leaves, so the band shares the page's one
+   content edge at every width. */
+.section.band-alt > .container { max-width: min(1120px, calc(100% - 2 * var(--ss-gutter))); }
 
 .prose { max-width: 68ch; }
 .prose p + p { margin-top: 12px; }
@@ -548,7 +550,7 @@ a:hover { color: var(--accent-strong); }
   color: #dfece7;
 }
 .footer-inner {
-  max-width: 1120px;
+  max-width: min(1120px, calc(100% - 2 * var(--ss-gutter)));
   margin: 0 auto;
   padding: 44px 24px 28px;
   display: grid;
@@ -576,7 +578,7 @@ a:hover { color: var(--accent-strong); }
 }
 .footer-group a:hover { color: #ffffff; text-decoration: underline; }
 .footer-smallprint {
-  max-width: 1120px;
+  max-width: min(1120px, calc(100% - 2 * var(--ss-gutter)));
   margin: 0 auto;
   padding: 0 24px 28px;
   font-size: 13.5px;

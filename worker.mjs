@@ -166,6 +166,14 @@ export default {
     // answered by the router, never by the asset layer. /api paths take no
     // trailing-slash redirect and no HTML headers.
     if (requestPath === "/api" || requestPath.startsWith("/api/")) return handleApi(request, env);
+    // The IndexNow key the owner connected lives in the Worker's secret
+    // store, so the key file is served at run time and never sits in the
+    // public source tree.
+    if (requestPath === "/indexnow-key.txt") {
+      const key = env.INDEXNOW_KEY;
+      if (!key) return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      return new Response(`${key}\n`, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
