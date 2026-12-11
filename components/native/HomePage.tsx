@@ -1,84 +1,150 @@
-// The home page: the check-license tool first — the h1 above it, the intro
-// and the checker section's notes below it — then the worked examples, the
-// limits, and the way back to the tool. Every word comes from
-// content/home.json (frozen copy), rendered in the array's order.
+// Home: the permit desk. One compact serif title line, then the pale
+// permit-card tool — inputs on the left half, the verdict landing on the right
+// half — and below it the page's approved sections in their array order: what
+// the checker asks, three worked outcomes with their verdict words leading,
+// the boundaries beside them, who is behind it, the collapsed questions, and
+// one action back to the tool.
+
+import type { ReactNode } from "react";
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import LicenseChecker from "./LicenseChecker";
-import Markdown from "./Markdown";
+import { Markdown } from "./Markdown";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
-import { uiStringsFor } from "../../lib/ui-strings";
 
-function SectionItems({ items }: { items?: { title: string; body: string }[] }) {
-  const list = items ?? [];
-  return (
-    <div className="items-grid">
-      {list.map((item, index) => (
-        <div className="item" key={index}>
-          <h3>{item.title}</h3>
-          <Markdown text={item.body} />
-        </div>
-      ))}
-    </div>
-  );
+const CALL_WORDS: Record<string, string> = { proceed: "Proceed", verify: "Verify", replace: "Replace" };
+
+/** The verdict word leads each example card: "… — proceed" splits into the
+ * card's subject and its call, both as the copy wrote them. */
+function callOf(title: string): { rest: string; call: string | null } {
+  const at = title.lastIndexOf("—");
+  if (at > 0) {
+    const call = title.slice(at + 1).trim().toLowerCase();
+    if (call in CALL_WORDS) return { rest: title.slice(0, at).trim(), call };
+  }
+  return { rest: title, call: null };
 }
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const sections: PageSection[] = Array.isArray(content.sections) ? content.sections : [];
-  const checker = sections.find((section) => section.id === "checker");
-  const rest = checker ? sections.filter((section) => section !== checker) : sections;
+  const s = strings.home;
+  const sections: PageSection[] = content.sections ?? [];
+  const nodes: ReactNode[] = [];
+  const paired = new Set<string>();
+
+  sections.forEach((section, index) => {
+    if (paired.has(section.id)) return;
+    if (section.id === "examples") {
+      const next = sections[index + 1];
+      const limits = next && next.id === "limits" ? next : null;
+      if (limits) paired.add(limits.id);
+      nodes.push(
+        <div className="duo" key="examples-limits">
+          <div className="duo-examples" id="examples">
+            <h2>{section.title}</h2>
+            {section.body ? (
+              <div className="prose on-ground">
+                <Markdown text={section.body} />
+              </div>
+            ) : null}
+            <div className="outcome-grid">
+              {(section.items ?? []).map((item) => {
+                const { rest, call } = callOf(item.title);
+                return (
+                  <article className="outcome-card" key={item.title}>
+                    {call ? <p className={`stamp-mini stamp-mini--${call}`}>{CALL_WORDS[call]}</p> : null}
+                    <h3>{rest}</h3>
+                    <div className="prose-sm">
+                      <Markdown text={item.body} />
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+          {limits ? (
+            <aside className="duo-limits" id="limits">
+              <h2>{limits.title}</h2>
+              <div className="prose on-ground">
+                <Markdown text={limits.body} />
+              </div>
+              <ul className="quiet-list">
+                {(limits.items ?? []).map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <div className="prose-sm">
+                      <Markdown text={item.body} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
+        </div>,
+      );
+      return;
+    }
+    nodes.push(
+      <section className="doc-section on-ground" id={section.id === "checker" ? "checker-explainer" : section.id} key={section.id}>
+        <div className="section-head">
+          <h2>{section.title}</h2>
+          <div className="prose">
+            <Markdown text={section.body} />
+          </div>
+        </div>
+      </section>,
+    );
+  });
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container">
-          <div className="title-band">
-            <h1>{content.h1}</h1>
-          </div>
+        <div className="container title-band home-title">
+          <h1>{content.h1}</h1>
         </div>
-
-        <section id="checker" className="tool-section" aria-label={strings.tool.regionLabel}>
+        <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
           <div className="container">
             <LicenseChecker strings={strings} />
-            <div className="tool-follow">
-              <Markdown className="lede tool-intro" text={content.heroText ?? ""} />
-              <p className="cta-line">
-                {(content.ctas ?? []).map((cta) => (
-                  <a key={cta.href} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
-              </p>
-            </div>
-            {checker ? (
-              <div className="checker-notes">
-                <h2>{checker.title}</h2>
-                <Markdown className="prose" text={checker.body ?? ""} />
-                {checker.items?.length ? <SectionItems items={checker.items} /> : null}
-              </div>
-            ) : null}
           </div>
         </section>
-
-        {rest.map((section, index) => {
-          const closing = section.id === "check-next";
-          return (
-            <section
-              key={section.id ?? index}
-              id={section.id ?? undefined}
-              className={closing ? "section closing" : index % 2 === 0 ? "section band-alt" : "section"}
-            >
-              <div className="container">
-                <h2>{section.title}</h2>
-                <Markdown className="prose" text={section.body ?? ""} />
-                {section.items?.length ? <SectionItems items={section.items} /> : null}
+        <div className="container tool-follow">
+          <Markdown text={content.heroText ?? ""} className="lede" />
+          {content.ctas?.length ? (
+            <p className="cta-line">
+              {content.ctas.map((cta) => (
+                <a key={cta.href} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
+        </div>
+        <div className="container home-body">{nodes}</div>
+        {content.faq?.length ? (
+          <section className="band-alt faq-band" aria-label={s.faqHeading}>
+            <div className="container">
+              <h2>{s.faqHeading}</h2>
+              <div className="faq-list">
+                {content.faq.map((entry) => (
+                  <details className="faq-item" key={entry.question}>
+                    <summary>{entry.question}</summary>
+                    <div className="prose">
+                      <Markdown text={entry.answer} />
+                    </div>
+                  </details>
+                ))}
               </div>
-            </section>
-          );
-        })}
+            </div>
+          </section>
+        ) : null}
+        <div className="container closing">
+          <p className="closing-line">
+            <a href="#checker">{s.backToTool}</a>
+          </p>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

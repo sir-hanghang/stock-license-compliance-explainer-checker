@@ -1,165 +1,122 @@
 "use client";
 
-// The check-license tool. The visitor describes a planned use with nine
-// selects; the engine in lib/license-rules.ts matches it against the
-// providers' official license terms in this browser, and the extract below
-// carries the decision with the clause it rests on. The free count
-// (25 checks a month) lives in localStorage; saving a project record is the
-// paid moment and uses the site's standard paywall cards.
+// The checker: the pale permit card on the dark ground. Inputs on the left
+// half; the verdict lands on the right half as the design drew it — stamp
+// first, then the headline, the clauses it rests on, what to confirm next and
+// the date the rules were reviewed. Everything runs in this browser; the five
+// answers never leave the page.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+
+import { OfferCard, type PaywallOffer } from "../Paywall";
 import {
   checkLicense,
-  RULE_REVIEWED,
   type CheckInput,
   type CheckResult,
 } from "../../lib/license-rules";
-import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
 import type { UiStrings } from "../../lib/ui-strings";
 
-const FREE_LIMIT = 25;
-const PAID_LIMIT = 100;
-const STORE_KEY = "slcc.free-checks";
+// The frozen tool spec (tool-specs.json): four selects plus an optional notes
+// textarea. The defaults are the first acceptance sample's answers.
+const PROVIDER_OPTIONS = [
+  { value: "adobe-stock", label: "Adobe Stock" },
+  { value: "istock", label: "Getty Images / iStock" },
+  { value: "shutterstock", label: "Shutterstock" },
+  { value: "alamy", label: "Alamy" },
+  { value: "dreamstime", label: "Dreamstime" },
+  { value: "unsplash", label: "Unsplash" },
+  { value: "pexels", label: "Pexels" },
+];
+const LICENSE_OPTIONS = [
+  { value: "standard", label: "Standard / royalty-free" },
+  { value: "enhanced", label: "Enhanced / extended" },
+  { value: "editorial-only", label: "Editorial-only" },
+  { value: "free", label: "Free license (Unsplash/Pexels style)" },
+  { value: "subscription", label: "Subscription (standard)" },
+];
+const EDITORIAL_OPTIONS = [
+  { value: "no", label: "No" },
+  { value: "yes", label: "Yes" },
+];
+const USE_OPTIONS = [
+  { value: "blog", label: "Blog / editorial article" },
+  { value: "social-media", label: "Social media post" },
+  { value: "company-website", label: "Company website / marketing" },
+  { value: "digital-ads", label: "Paid advertising (digital)" },
+  { value: "print-ads", label: "Print advertising" },
+  { value: "merchandise", label: "Merchandise / product for resale" },
+  { value: "logo-use", label: "Logo or trademark use" },
+  { value: "template-resale", label: "Template for resale" },
+];
 
-type FieldId =
-  | "provider" | "license" | "editorial" | "use" | "rights"
-  | "modification" | "competition" | "authority" | "version";
+const SELECT_FIELDS = ["provider", "license", "editorial", "planned-use"] as const;
+type SelectField = (typeof SELECT_FIELDS)[number];
 
-type Option = { value: string; label: string };
-
-const CORE_FIELDS: FieldId[] = ["provider", "license", "editorial", "use", "rights"];
-const MORE_FIELDS: FieldId[] = ["modification", "competition", "authority", "version"];
-
-const DEFAULTS: Record<FieldId, string> = {
-  provider: "adobe",
-  license: "extended",
-  editorial: "yes",
-  use: "ad",
-  rights: "absent",
-  modification: "unknown",
-  competition: "unknown",
-  authority: "unknown",
-  version: "confirmed",
+const OPTIONS: Record<SelectField, { value: string; label: string }[]> = {
+  provider: PROVIDER_OPTIONS,
+  license: LICENSE_OPTIONS,
+  editorial: EDITORIAL_OPTIONS,
+  "planned-use": USE_OPTIONS,
 };
 
-const OPTIONS: Record<FieldId, Option[]> = {
-  provider: [
-    { value: "adobe", label: "Adobe Stock" },
-    { value: "istock", label: "iStock / Getty Images" },
-    { value: "unsplash", label: "Unsplash" },
-    { value: "pexels", label: "Pexels" },
-    { value: "pixabay", label: "Pixabay" },
-    { value: "other", label: "Another provider" },
-  ],
-  license: [
-    { value: "standard", label: "Standard license" },
-    { value: "extended", label: "Extended license" },
-  ],
-  editorial: [
-    { value: "yes", label: "Editorial use only" },
-    { value: "no", label: "Commercial" },
-  ],
-  use: [
-    { value: "ad", label: "Print or digital ad campaign" },
-    { value: "sale", label: "Sell the image, video, or a product featuring it" },
-    { value: "stock", label: "Redistribute through a stock or wallpaper service" },
-    { value: "logo", label: "Logo, trademark, or brand mark" },
-    { value: "client", label: "Client work — deliver the image to a client" },
-    { value: "personal", label: "Personal project" },
-  ],
-  rights: [
-    { value: "unknown", label: "Not sure" },
-    { value: "covered", label: "Model or property releases confirmed" },
-    { value: "absent", label: "No releases — editorial image or no release note" },
-    { value: "none", label: "No identifiable people or private property" },
-  ],
-  modification: [
-    { value: "unknown", label: "Not sure yet" },
-    { value: "none", label: "Use the image as delivered" },
-    { value: "light", label: "Light edits — crop, color, overlay text" },
-    { value: "heavy", label: "Heavy edits — composited into new artwork" },
-  ],
-  competition: [
-    { value: "unknown", label: "Not sure" },
-    { value: "no", label: "Nothing stock-related" },
-    { value: "similar", label: "A stock-like or media service" },
-  ],
-  authority: [
-    { value: "unknown", label: "Not established" },
-    { value: "yes", label: "Bought on the client's behalf, with authority" },
-    { value: "no", label: "Bought on my own account" },
-  ],
-  version: [
-    { value: "confirmed", label: "Confirmed — read the current agreement" },
-    { value: "unknown", label: "Not checked" },
-    { value: "stale", label: "Read from an older agreement" },
-  ],
+const DEFAULTS: Record<SelectField, string> & { notes: string } = {
+  provider: "adobe-stock",
+  license: "standard",
+  editorial: "no",
+  "planned-use": "social-media",
+  notes: "",
 };
 
-function monthKey(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${now.getMonth() + 1}`;
-}
-function readUsed(): number {
-  try {
-    const raw = JSON.parse(window.localStorage.getItem(STORE_KEY) ?? "null") as { month?: string; used?: number } | null;
-    if (raw && raw.month === monthKey()) return Math.max(0, Math.min(FREE_LIMIT, Number(raw.used) || 0));
-  } catch { /* no storage */ }
-  return 0;
-}
-function saveUsed(used: number): void {
-  try {
-    window.localStorage.setItem(STORE_KEY, JSON.stringify({ month: monthKey(), used }));
-  } catch { /* no storage */ }
-}
-function nextReset(): string {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-}
-function isoReset(): string {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + 1, 1).toISOString().slice(0, 10);
+function verdictWordFor(result: CheckResult, s: UiStrings): string {
+  return result.verdict === "proceed"
+    ? s.tool.verdictProceed
+    : result.verdict === "verify"
+      ? s.tool.verdictVerify
+      : result.verdict === "replace"
+        ? s.tool.verdictReplace
+        : s.tool.verdictUncovered;
 }
 
-function buildResultText(result: CheckResult, strings: UiStrings): string {
-  const lines: string[] = [result.headline];
+// data-tool-output carries the whole readable verdict — the stamp word first
+// (the acceptance samples match on it), then the headline, the conditions,
+// what to confirm, the cited clauses and the date the rules were reviewed.
+// It is also the copied and downloaded summary.
+function buildResultText(result: CheckResult, s: UiStrings): string {
+  const lines: string[] = [verdictWordFor(result, s), "", result.headline];
   if (result.conditions?.length) {
-    lines.push("", strings.tool.conditionsHeading);
+    lines.push("", s.tool.conditionsHeading);
     result.conditions.forEach((condition, index) => lines.push(`${index + 1}. ${condition.text}`));
   }
   if (result.missing?.length) {
-    lines.push("", strings.tool.missingHeading);
+    lines.push("", s.tool.missingHeading);
     result.missing.forEach((line) => lines.push(`- ${line}`));
   }
   if (result.citations?.length) {
-    lines.push("", strings.tool.citationsHeading);
+    lines.push("", s.tool.citationsHeading);
     result.citations.forEach((c) => lines.push(`- ${c.label}: ${c.clause} (${c.url})`));
   }
-  lines.push("", strings.tool.reviewedLine.replace("{date}", RULE_REVIEWED));
-  if (result.stale) lines.push(strings.tool.staleLine.replace("{date}", RULE_REVIEWED));
+  lines.push("", s.tool.reviewedLine.replace("{date}", result.reviewed));
   return lines.join("\n");
 }
 
-function Field({ id, value, label, hint, onChange }: {
-  id: FieldId;
+function Field({ id, value, label, options, onChange }: {
+  id: SelectField;
   value: string;
   label: string;
-  hint?: string;
-  onChange: (id: FieldId, value: string) => void;
+  options: { value: string; label: string }[];
+  onChange: (id: SelectField, value: string) => void;
 }) {
   const selectId = `check-${id}`;
   return (
     <div className="field">
       <label htmlFor={selectId}>{label}</label>
-      {hint ? <p className="field-hint" id={`${selectId}-hint`}>{hint}</p> : null}
       <select
         id={selectId}
         data-tool-input={id}
         value={value}
-        aria-describedby={hint ? `${selectId}-hint` : undefined}
         onChange={(event) => onChange(id, event.target.value)}
       >
-        {OPTIONS[id].map((option) => (
+        {options.map((option) => (
           <option key={option.value} value={option.value}>{option.label}</option>
         ))}
       </select>
@@ -168,20 +125,18 @@ function Field({ id, value, label, hint, onChange }: {
 }
 
 export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
-  const [values, setValues] = useState<Record<FieldId, string>>(DEFAULTS);
-  const [used, setUsed] = useState(0);
-  const [phase, setPhase] = useState<"idle" | "working" | "done" | "limit" | "failed">("idle");
+  const [values, setValues] = useState(DEFAULTS);
+  const [phase, setPhase] = useState<"idle" | "working" | "done" | "failed">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
   const resultRef = useRef<HTMLDivElement | null>(null);
 
-  // The paywall cards sell only when the payment platform is connected
-  // (GET /api/pay/status). While it is not (the free-first launch), no
-  // checkout control renders anywhere; the free limit shows its reset note.
+  // The paywall card sells only when the payment platform is connected
+  // (GET /api/pay/status reports keysBound). Until then the free check stays
+  // the whole product and no checkout control renders anywhere.
   const [payReady, setPayReady] = useState(false);
-  useEffect(() => {
-    setUsed(readUsed());
-  }, []);
   useEffect(() => {
     let cancelled = false;
     fetch("/api/pay/status", { headers: { accept: "application/json" } })
@@ -193,82 +148,65 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
     return () => { cancelled = true; };
   }, []);
 
-  const input = values as unknown as CheckInput;
-  const resultText = useMemo(
-    () => (result ? buildResultText(result, s) : ""),
-    [result, s],
-  );
+  const working = phase === "working";
+  const ready = values["planned-use"] !== "";
+  const resultText = useMemo(() => (result ? buildResultText(result, s) : ""), [result, s]);
   const downloadHref = useMemo(() => {
     if (!resultText || typeof document === "undefined") return undefined;
     return URL.createObjectURL(new Blob([resultText], { type: "text/markdown" }));
   }, [resultText]);
 
-  const offer: PaywallOffer | null = payReady ? {
-    id: "result-save-record",
-    tierId: "pro",
-    button: s.tool.offerButton,
-    terms: s.tool.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
-  } : null;
-  const limitOffer: PaywallOffer | null = payReady ? {
-    id: "limit-pro",
-    tierId: "pro",
-    button: s.tool.limitButton,
-    terms: s.tool.limitTerms,
-    href: "/api/pay/checkout?plan=pro",
-  } : null;
+  const offer: PaywallOffer | null = payReady
+    ? {
+        id: "result-studio-record",
+        tierId: "studio",
+        button: s.tool.offerButton,
+        terms: s.tool.offerTerms,
+        href: "/api/pay/checkout?plan=studio",
+      }
+    : null;
 
-  const verdictWord = result
-    ? result.verdict === "proceed"
-      ? s.tool.verdictProceed
-      : result.verdict === "verify"
-        ? s.tool.verdictVerify
-        : s.tool.verdictReplace
-    : "";
+  const verdictWord = result ? verdictWordFor(result, s) : "";
 
-  // The tool contract reads data-state on this root: idle before a run,
-  // success once the extract is shown, error when the free month is spent
-  // and the check refuses.
-  const stateWord = phase === "done" ? "success" : (phase === "limit" || phase === "failed") ? "error" : phase === "working" ? "working" : "idle";
+  const stateWord = phase === "done" ? "success" : phase === "failed" ? "error" : phase;
 
-  function run() {
-    if (used >= FREE_LIMIT) {
-      setPhase("limit");
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (working) return;
+    if (!ready) {
+      document.getElementById("check-planned-use")?.focus();
       return;
     }
-    // The run passes through the working stage so the measurement kit sees
-    // task_start (tool used) and task_complete (result produced): the funnel
-    // steps a visitor takes. The match itself runs in this browser and is
-    // fast, so the stage is brief.
     setPhase("working");
   }
 
-  // Finishes the run started above: match the described use against the
-  // providers' rules, count the check, then show the extract.
+  // The match itself is instant and runs in this browser; the working stage
+  // shows itself just long enough to read.
   useEffect(() => {
     if (phase !== "working") return;
     const timer = window.setTimeout(() => {
       try {
-        setResult(checkLicense(input));
+        setResult(checkLicense(valuesRef.current as unknown as CheckInput));
       } catch {
         setResult(null);
         setPhase("failed");
         return;
       }
-      setUsed((current) => {
-        const next = Math.min(FREE_LIMIT, current + 1);
-        saveUsed(next);
-        return next;
-      });
       setPhase("done");
-    }, 0);
+    }, 500);
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
   useEffect(() => {
     if (phase === "done") resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [phase]);
+
+  function reset() {
+    setValues(DEFAULTS);
+    setResult(null);
+    setPhase("idle");
+    setCopied(false);
+  }
 
   function copySummary() {
     if (!resultText) return;
@@ -278,131 +216,130 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
     }).catch(() => { /* clipboard unavailable */ });
   }
 
-  const renderField = (id: FieldId) => (
-    <Field
-      key={id}
-      id={id}
-      value={values[id]}
-      label={s.tool.fields[id]}
-      hint={s.tool.fieldHints[id as keyof UiStrings["tool"]["fieldHints"]]}
-      onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
-    />
-  );
-
   return (
-    <div className="tool ss-tool" role="region" data-capability="check-license" data-operation="tool-spec" data-state={stateWord} data-error={phase === "limit" ? "free_limit" : phase === "failed" ? "check_failed" : undefined} aria-label={s.tool.regionLabel}>
-      <form
-        className="tool-form"
-        aria-label={s.tool.formLabel}
-        onSubmit={(event) => { event.preventDefault(); run(); }}
-      >
-        <div className="fields-grid">{CORE_FIELDS.map(renderField)}</div>
-        <details className="more-options">
-          <summary>{s.tool.moreOptions}</summary>
-          <div className="fields-grid">{MORE_FIELDS.map(renderField)}</div>
+    <div
+      className="tool permit"
+      role="region"
+      data-capability="license-check"
+      data-operation="license-check"
+      data-state={stateWord}
+      data-error={phase === "failed" ? "check_failed" : undefined}
+      aria-label={s.tool.regionLabel}
+    >
+      <form className="permit-form" aria-label={s.tool.formLabel} onSubmit={submit}>
+        {SELECT_FIELDS.map((id) => (
+          <Field
+            key={id}
+            id={id}
+            value={values[id]}
+            label={s.tool.fields[id]}
+            options={OPTIONS[id]}
+            onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
+          />
+        ))}
+        <details className="notes-fold">
+          <summary>{s.tool.notesToggle}</summary>
+          <textarea
+            id="check-notes"
+            data-tool-input="notes"
+            rows={3}
+            value={values.notes}
+            placeholder={s.tool.notesPlaceholder}
+            onChange={(event) => setValues((current) => ({ ...current, notes: event.target.value }))}
+          />
         </details>
         <button
           type="submit"
-          className="primary-action"
+          className={`primary-action${ready && !working ? "" : " is-not-ready"}`}
+          aria-disabled={!ready || working || undefined}
+          aria-busy={working || undefined}
           data-jtbd-action="check"
         >
-          {s.tool.primaryReady}
+          {working ? s.tool.primaryWorking : ready ? s.tool.primaryReady : s.tool.primaryNotReady}
         </button>
-        <p className="free-counter">{used} {s.tool.freeOf}</p>
-        {phase === "failed" && <p role="alert">No result was produced. Please try the check again.</p>}
-        {phase === "limit" ? (
-          <div className="limit-wrap">
-            {limitOffer ? (
-            <LimitCard
-              offer={limitOffer}
-              title={s.tool.limitTitle}
-              limit={{ free: FREE_LIMIT, paid: PAID_LIMIT, unit: s.tool.limitUnit }}
-              freeLabel={s.tool.limitFreeLabel}
-              paidLabel={s.tool.limitPaidLabel}
-              workaround={s.tool.limitWorkaround}
-            />
-            ) : null}
-            <p className="free-counter">
-              {s.tool.freeResetNote} <time dateTime={isoReset()}>{nextReset()}</time>
-            </p>
-          </div>
-        ) : null}
+        <p className="free-line">{s.tool.freeLine}</p>
+        <p className="reset-line">
+          <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
+        </p>
+        {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
-      {result && phase === "done" ? (
-        <div
-          ref={resultRef}
-          className="extract"
-          data-result
-          role="region"
-          aria-label={s.tool.resultLabel}
-          data-tool-output={resultText}
-          data-state="success"
-        >
-          <p className={`verdict verdict-${result.verdict}`}>{verdictWord}</p>
-          <h3 className="extract-headline">{result.headline}</h3>
-          {result.conditions?.length ? (
-            <>
-              <h4>{s.tool.conditionsHeading}</h4>
-              <ol className="conditions">
-                {result.conditions.map((condition, index) => (
-                  <li key={index}>{condition.text}</li>
-                ))}
-              </ol>
-            </>
-          ) : null}
-          {result.missing?.length ? (
-            <>
-              <h4>{s.tool.missingHeading}</h4>
-              <ul className="missing-list">
-                {result.missing.map((line, index) => (
-                  <li key={index}>{line}</li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {result.citations?.length ? (
-            <>
-              <h4>{s.tool.citationsHeading}</h4>
-              <ol className="citations">
-                {result.citations.map((citation, index) => (
-                  <li key={index}>
-                    <a href={citation.url}>{citation.label}</a>
-                    <blockquote className="clause">{citation.clause}</blockquote>
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : null}
-          <p className="reviewed-line">{s.tool.reviewedLine.replace("{date}", RULE_REVIEWED)}</p>
-          {result.stale ? (
-            <p className="stale-line">{s.tool.staleLine.replace("{date}", RULE_REVIEWED)}</p>
-          ) : null}
-          <div className="result-actions">
-            <button
-              type="button"
-              className="secondary-action"
-              onClick={copySummary}
-              aria-label={s.tool.copyLabel}
-            >
-              {copied ? s.tool.copied : s.tool.copy}
-            </button>
-            {downloadHref ? (
-              <a className="download-link" href={downloadHref} download="license-check-summary.md">
-                {s.tool.download}
-              </a>
+      <div className="permit-result" aria-live="polite">
+        {phase === "done" && result ? (
+          <div
+            ref={resultRef}
+            className="verdict-block"
+            data-tool-output={resultText}
+            data-state="success"
+            role="region"
+            aria-label={s.tool.resultLabel}
+          >
+            <p className={`verdict verdict-${result.verdict}`}>{verdictWord}</p>
+            <h3 className="extract-headline">{result.headline}</h3>
+            {result.conditions?.length ? (
+              <>
+                <h4>{s.tool.conditionsHeading}</h4>
+                <ol className="conditions">
+                  {result.conditions.map((condition, index) => (
+                    <li key={index}>{condition.text}</li>
+                  ))}
+                </ol>
+              </>
+            ) : null}
+            {result.missing?.length ? (
+              <>
+                <h4>{s.tool.missingHeading}</h4>
+                <ul className="missing-list">
+                  {result.missing.map((line, index) => (
+                    <li key={index}>{line}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            {result.citations?.length ? (
+              <>
+                <h4>{s.tool.citationsHeading}</h4>
+                <ol className="citations">
+                  {result.citations.map((citation, index) => (
+                    <li key={index}>
+                      <a href={citation.url} target="_blank" rel="noreferrer">{citation.label}</a>
+                      <blockquote className="clause">{citation.clause}</blockquote>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : null}
+            <p className="reviewed-line">{s.tool.reviewedLine.replace("{date}", result.reviewed)}</p>
+            <div className="result-actions">
+              <button
+                type="button"
+                className="quiet-action"
+                onClick={copySummary}
+                aria-label={s.tool.copyLabel}
+              >
+                {copied ? s.tool.copied : s.tool.copy}
+              </button>
+              {downloadHref ? (
+                <a className="download-link" href={downloadHref} download="license-check-summary.md">
+                  {s.tool.download}
+                </a>
+              ) : null}
+            </div>
+            {offer ? (
+              <OfferCard
+                moment="result"
+                offer={offer}
+                title={s.tool.offerTitle}
+                bullets={s.tool.offerBullets}
+                workaround={s.tool.offerSecondary}
+              />
             ) : null}
           </div>
-          {offer ? (
-          <OfferCard
-            moment="result"
-            offer={offer}
-            title={s.tool.offerTitle}
-            bullets={s.tool.offerBullets}
-            workaround={s.tool.offerSecondary}
-          />
-          ) : null}
-        </div>
-      ) : null}
+        ) : working ? (
+          <p className="result-waiting" role="status">{s.tool.primaryWorking}</p>
+        ) : (
+          <p className="result-empty">{s.tool.resultEmpty}</p>
+        )}
+      </div>
     </div>
   );
 }

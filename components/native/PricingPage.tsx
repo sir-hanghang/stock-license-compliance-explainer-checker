@@ -1,8 +1,8 @@
-// Pricing: three plan cards side by side (the recommended one highlighted),
-// the allowance comparison table, the checkout note and the billing FAQ. This
-// site launches free-first: nothing is for sale yet, so the paid cards state
-// that instead of a buy control, and the page's one action is running a free
-// check.
+// Pricing: Free / Studio / Team side by side on the permit desk — pale cards
+// on the dark ground, the recommended tier (Studio) marked by the accent band
+// and the only filled button, a monthly/annual billing toggle showing the
+// matching set of prices, and every paid button going straight to its own
+// checkout. The intro section and the billing FAQ follow in the copy's order.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
@@ -12,135 +12,86 @@ import type { UiStrings } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageContent, PageSection } from "../../lib/content";
 
-type PlanGroup = { name: string; bodies: string[] };
+// content/pricing.json names the yearly products "studio-yearly" and
+// "team-yearly"; the pricing contract's tier ids — the ones the Worker sells
+// and checkout charges — are the -annual twins.
+const TIER_OF_PRODUCT: Record<string, string> = {
+  studio: "studio",
+  team: "team",
+  "studio-yearly": "studio-annual",
+  "team-yearly": "team-annual",
+};
 
-function planGroups(items: { title: string; body: string }[] | undefined): PlanGroup[] {
-  const groups: PlanGroup[] = [];
-  for (const item of items ?? []) {
-    const last = groups[groups.length - 1];
-    if (last && last.name === item.title) {
-      last.bodies.push(item.body);
-    } else {
-      groups.push({ name: item.title, bodies: [item.body] });
-    }
-  }
-  return groups;
+// The contract's price_display: the headline figure is what the buyer pays on
+// the selected billing — the intro price for Studio monthly with the regular
+// price struck beside it, the monthly equivalent for the annual twins.
+type PriceDisplay = { figure: string; period: string; struck?: string; note?: string; saving?: string };
+const DISPLAY: Record<string, PriceDisplay> = {
+  studio: { figure: "$6", period: "first month", struck: "$12", note: "then $12/mo", saving: "Save $6 on your first month." },
+  "studio-annual": { figure: "$10", period: "a month", note: "billed $120 yearly · save 17%", saving: "Save $24 a year compared to monthly." },
+  team: { figure: "$24", period: "a month", saving: "Annual saves $48 a year." },
+  "team-annual": { figure: "$20", period: "a month", note: "billed $240 yearly · save 17%", saving: "Save $48 a year compared to monthly." },
+};
+
+type PlanItem = { title: string; body: string };
+type Cta = { label?: string; product?: string };
+
+function checkoutHref(tier: string, moment: string, offer?: string): string {
+  const params = new URLSearchParams({ plan: tier, moment });
+  if (offer) params.set("offer_id", offer);
+  return `/api/pay/checkout?${params.toString()}`;
 }
 
-// The copy states each price in prose ("$19 a month. Recommended for…").
-// Typeset the figure and the unit from that sentence; the words stay as
-// written and appear once.
-function priceOf(body: string): { figure: string; unit: string; rest: string } {
-  const match = body.match(/^(\$[\d.]+)/);
-  const figure = match ? match[1] : "";
-  let tail = body.slice(figure.length).trim();
-  let unit = "";
-  if (tail.startsWith("a month")) {
-    unit = "a month";
-    tail = tail.slice("a month".length).replace(/^[.\s]+/, "");
-  } else if (tail.startsWith(".")) {
-    tail = tail.slice(1).trim();
-  }
-  return { figure, unit, rest: tail };
+function PlanCard({
+  item, display, ctaLabel, tier, moment, offer, filled, recommended, freeCta, strings,
+}: {
+  item: PlanItem;
+  display?: PriceDisplay;
+  ctaLabel?: string;
+  tier?: string;
+  moment?: string;
+  offer?: string;
+  filled?: boolean;
+  recommended?: boolean;
+  freeCta?: string;
+  strings: UiStrings;
+}) {
+  return (
+    <article className={`plan-card${recommended ? " plan-card--featured" : ""}`}>
+      {recommended ? <p className="plan-flag">{strings.pricing.recommended}</p> : null}
+      <h3>{item.title}</h3>
+      {display ? (
+        <p className="plan-price">
+          <span className="plan-figure">{display.figure}</span>
+          <span className="plan-unit">{display.period}</span>
+          {display.struck ? <s className="plan-struck">{display.struck}</s> : null}
+        </p>
+      ) : null}
+      {display?.note ? <p className="plan-note">{display.note}</p> : null}
+      <div className="prose plan-rest">
+        <Markdown text={item.body} />
+      </div>
+      {tier && ctaLabel ? (
+        <a
+          className={`plan-cta${filled ? " plan-cta--filled" : " plan-cta--outline"}`}
+          href={checkoutHref(tier, moment ?? "pricing-card", offer)}
+          data-shipsite-checkout
+          data-product={tier}
+        >
+          {ctaLabel}
+        </a>
+      ) : (
+        <a className="plan-cta plan-cta--quiet" href="/#checker">
+          {freeCta ?? strings.pricing.freeCta}
+        </a>
+      )}
+      {display?.saving ? <p className="plan-saving">{display.saving}</p> : null}
+    </article>
+  );
 }
 
-function renderSection(section: PageSection, freeHref: string | undefined, freeLabel: string | undefined, strings: UiStrings) {
-  if (section.id === "plans") {
-    return (
-      <section id={section.id} className="doc-section" key={section.id}>
-        <div className="section-head">
-          <h2>{section.title}</h2>
-          <div className="prose">
-            <Markdown text={section.body} />
-          </div>
-        </div>
-        <div className="plans-grid">
-          {planGroups(section.items).map((group) => {
-            const first = priceOf(group.bodies[0] ?? "");
-            const featured = group.name === "Pro";
-            return (
-              <article className={`plan-card${featured ? " plan-card--featured" : ""}`} key={group.name}>
-                {featured ? <p className="plan-flag">{strings.pricing.recommended}</p> : null}
-                <h3>{group.name}</h3>
-                <p className="plan-price">
-                  <span className="plan-figure">{first.figure}</span>
-                  {first.unit ? <span className="plan-unit">{first.unit}</span> : null}
-                </p>
-                {first.rest ? (
-                  <div className="prose plan-rest">
-                    <Markdown text={first.rest} />
-                  </div>
-                ) : null}
-                {group.bodies.slice(1).map((body) => (
-                  <p className="plan-cycle" key={body.slice(0, 24)}>
-                    <Markdown text={body} />
-                  </p>
-                ))}
-                {group.name === "Free" && freeHref ? (
-                  <a className="secondary-action plan-cta" href={freeHref}>
-                    {freeLabel}
-                  </a>
-                ) : (
-                  <p className="plan-soon">
-                    <strong>{strings.pricing.comingSoon}</strong>
-                    <span>{strings.pricing.comingSoonLine}</span>
-                  </p>
-                )}
-              </article>
-            );
-          })}
-        </div>
-        <div className="offer-trust">
-          <p className="trust-line">
-            <strong>Cancellation and refunds:</strong> paid plans can be cancelled before their renewal date, and
-            refunds follow the <a href="/refund/">refund policy</a>. Nothing is charged while checkout is closed.
-          </p>
-          <ResultsCount />
-        </div>
-      </section>
-    );
-  }
-  if (section.id === "comparison" && section.table) {
-    return (
-      <section id={section.id} className="doc-section" key={section.id}>
-        <div className="section-head">
-          <h2>{section.title}</h2>
-          <div className="prose">
-            <Markdown text={section.body} />
-          </div>
-        </div>
-        <div className="table-scroll">
-          <table className="compare-table">
-            <caption>{section.table.caption}</caption>
-            <thead>
-              <tr>
-                {section.table.columns.map((column) => (
-                  <th scope="col" key={column}>
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row, index) => (
-                <tr key={index}>
-                  {row.cells.map((cell, cellIndex) =>
-                    cellIndex === 0 ? (
-                      <th scope="row" key={cellIndex}>
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={cellIndex}>{cell}</td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    );
-  }
+function renderSection(section: PageSection, strings: UiStrings) {
+  if (section.id === "plans") return null;
   return (
     <section id={section.id} className="doc-section notice-band" key={section.id}>
       <div className="section-head">
@@ -155,8 +106,20 @@ function renderSection(section: PageSection, freeHref: string | undefined, freeL
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const freeCta = content.ctas?.[0];
   const pageContent: PageContent = content;
+  const sections = pageContent.sections ?? [];
+  const plans = sections.find((section) => section.id === "plans");
+  const items = (plans?.items ?? []) as PlanItem[];
+  const byTitle = new Map(items.map((item) => [item.title, item]));
+  const ctas = (content.ctas ?? []) as Cta[];
+  const ctaByProduct = new Map(ctas.map((cta) => [cta.product ?? "", cta.label ?? ""]));
+  const free = byTitle.get("Free");
+  const studio = byTitle.get("Studio");
+  const studioAnnual = byTitle.get("Studio annual");
+  const team = byTitle.get("Team");
+  const teamAnnual = byTitle.get("Team annual");
+  const lead = ctas[0];
+  const secondary = ctas[1];
 
   return (
     <>
@@ -168,27 +131,129 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </div>
           <div className="section-head lede-band pricing-lede">
             <Markdown text={content.heroText} className="lede" />
-            {freeCta ? (
-              <a className="cta-button" href={freeCta.href}>
-                {freeCta.label}
+            {lead ? (
+              <a
+                className="cta-button"
+                href={checkoutHref(TIER_OF_PRODUCT[lead.product ?? ""] ?? "studio", "pricing-lead", "studio-intro")}
+                data-shipsite-checkout
+                data-product={TIER_OF_PRODUCT[lead.product ?? ""] ?? "studio"}
+              >
+                {lead.label}
+              </a>
+            ) : null}
+            {secondary ? (
+              <a
+                className="cta-ghost"
+                href={checkoutHref(TIER_OF_PRODUCT[secondary.product ?? ""] ?? "team", "pricing-lead")}
+                data-shipsite-checkout
+                data-product={TIER_OF_PRODUCT[secondary.product ?? ""] ?? "team"}
+              >
+                {secondary.label}
               </a>
             ) : null}
           </div>
-          {(pageContent.sections ?? []).map((section) =>
-            renderSection(section, freeCta?.href, freeCta?.label, strings),
-          )}
+          {free && studio && studioAnnual && team && teamAnnual ? (
+            <section id="plans" className="doc-section pricing-board">
+              <div className="section-head">
+                <h2>{plans?.title}</h2>
+                {plans?.body ? (
+                  <div className="prose">
+                    <Markdown text={plans.body} />
+                  </div>
+                ) : null}
+              </div>
+              <div className="pricing-shell">
+                <input type="radio" id="billing-monthly" name="billing" defaultChecked className="billing-radio" />
+                <input type="radio" id="billing-annual" name="billing" className="billing-radio" />
+                <div className="billing-toggle">
+                  <label htmlFor="billing-monthly" className="billing-option">
+                    {strings.pricing.toggleMonthly}
+                  </label>
+                  <label htmlFor="billing-annual" className="billing-option">
+                    {strings.pricing.toggleAnnual}
+                    <span className="billing-save">{strings.pricing.toggleSave}</span>
+                  </label>
+                </div>
+                <div className="plans-grid pricing-cols">
+                  <div className="plan-column plan-column--free">
+                    <PlanCard item={free} freeCta={strings.pricing.freeCta} strings={strings} />
+                  </div>
+                  <div className="plan-column plan-column--studio">
+                    <div className="plan-set plan-set--monthly">
+                      <PlanCard
+                        item={studio}
+                        display={DISPLAY.studio}
+                        ctaLabel={ctaByProduct.get("studio")}
+                        tier="studio"
+                        offer="studio-intro"
+                        filled
+                        recommended
+                        strings={strings}
+                      />
+                    </div>
+                    <div className="plan-set plan-set--annual">
+                      <PlanCard
+                        item={studioAnnual}
+                        display={DISPLAY["studio-annual"]}
+                        ctaLabel={ctaByProduct.get("studio-yearly")}
+                        tier="studio-annual"
+                        filled
+                        strings={strings}
+                      />
+                    </div>
+                  </div>
+                  <div className="plan-column plan-column--team">
+                    <div className="plan-set plan-set--monthly">
+                      <PlanCard
+                        item={team}
+                        display={DISPLAY.team}
+                        ctaLabel={ctaByProduct.get("team")}
+                        tier="team"
+                        strings={strings}
+                      />
+                    </div>
+                    <div className="plan-set plan-set--annual">
+                      <PlanCard
+                        item={teamAnnual}
+                        display={DISPLAY["team-annual"]}
+                        ctaLabel={ctaByProduct.get("team-yearly")}
+                        tier="team-annual"
+                        strings={strings}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="offer-trust">
+                <p className="trust-line">
+                  {strings.pricing.trustLead}
+                  <a href="/refund/">{strings.pricing.refundLink}</a>
+                  {strings.pricing.trustTail}
+                </p>
+                <div className="manage-plan">
+                  <p className="manage-title">{strings.pricing.manageTitle}</p>
+                  <a className="manage-link" href="/api/pay/portal" data-shipsite-billing-portal>
+                    {strings.pricing.manageLabel}
+                  </a>
+                  <p className="manage-line">{strings.pricing.manageLine}</p>
+                </div>
+                <ResultsCount />
+              </div>
+            </section>
+          ) : null}
+          {sections.map((section) => renderSection(section, strings))}
           {content.faq?.length ? (
             <section className="doc-section faq-block" aria-label="Billing questions">
-              <dl className="faq-list">
+              <div className="faq-list">
                 {content.faq.map((entry) => (
-                  <div className="faq-entry" key={entry.question}>
-                    <dt>{entry.question}</dt>
-                    <dd>
+                  <details className="faq-entry" key={entry.question}>
+                    <summary>{entry.question}</summary>
+                    <div className="faq-answer">
                       <Markdown text={entry.answer} />
-                    </dd>
-                  </div>
+                    </div>
+                  </details>
                 ))}
-              </dl>
+              </div>
             </section>
           ) : null}
         </div>

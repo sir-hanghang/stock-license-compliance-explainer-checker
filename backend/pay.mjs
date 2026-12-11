@@ -23,11 +23,15 @@ import { baseTier } from "./auth.mjs";
 import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
-  free: { limits: { usage_per_month: 25, saved_checks_per_month: 0, exports_per_month: 0 } },
-  pro: { limits: { usage_per_month: 100, saved_checks_per_month: 100, exports_per_month: 100 }, seats: 1 },
-  "pro-annual": { limits: { usage_per_month: 100, saved_checks_per_month: 100, exports_per_month: 100 }, seats: 1 },
-  studio: { limits: { usage_per_month: 500, saved_checks_per_month: 500, exports_per_month: 500 }, seats: 3 },
-  "studio-annual": { limits: { usage_per_month: 500, saved_checks_per_month: 500, exports_per_month: 500 }, seats: 3 },
+  // The pricing contract (plan pricing.md): Free runs the full check with no
+  // account and no records; Studio keeps 50 records with recheck alerts and 50
+  // PDF exports a month; Team keeps 200 records across 5 member seats. The
+  // annual twins carry the same entitlements for one yearly payment.
+  free: { limits: { saved_records: 0, pdf_exports_per_month: 0 } },
+  studio: { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
+  "studio-annual": { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
+  team: { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
+  "team-annual": { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
 };
 
 const FREE_LIMITS = TIERS.free.limits;
@@ -68,11 +72,39 @@ export async function handlePay(request, env, segments, method) {
 
   if (path === "status" && method === "GET") {
     const bound = paymentKeysBound(env);
+    const secret = stripeSecret(env);
+    // The mode is read from the key the checkout charges with: sk_live_ or
+    // rk_live_ is live, anything else test, none null.
+    const mode = !secret
+      ? null
+      : secret.startsWith("sk_live_") || secret.startsWith("rk_live_")
+        ? "live"
+        : "test";
+    // The tier ids checkout charges with, resolved from the provider's own
+    // price metadata for this project.
+    const products = {};
+    if (bound && secret) {
+      try {
+        const found = await fetch(
+          `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_project_id']:'${encodeURIComponent(String(env.SHIPSITE_PROJECT_ID ?? ""))}'&active=true&limit=20`,
+          { headers: { Authorization: `Bearer ${secret}` } },
+        );
+        if (found.ok) {
+          const data = await found.json();
+          for (const price of data.data ?? []) {
+            const tier = price?.metadata?.shipsite_tier_id;
+            if (tier && price?.id) products[String(tier)] = String(price.id);
+          }
+        }
+      } catch {
+        // The provider is unreachable: products stay empty rather than failing status.
+      }
+    }
     return json({
       keysBound: bound,
-      mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+      mode,
       project: env.SHIPSITE_PROJECT_ID ?? null,
-      products: {},
+      products,
       webhooks: webhooksConnected(env),
     });
   }
@@ -142,7 +174,10 @@ export async function handlePay(request, env, segments, method) {
   }
 
   if (path === "webhook" && method === "POST") {
-    if (!paymentKeysBound(env)) return json({ error: "payments_not_connected" }, 503);
+    // The signature verdict comes first, whatever the key state: a wrong
+    // signature is a 400 the provider stops retrying on, never a 503 that
+    // reads as an outage on this route (a QA repeat finding). With no signing
+    // secret every POST is refused with the same 400 inside the handler.
     return handleStripeWebhook(request, env);
   }
 
@@ -203,6 +238,23 @@ async function startStripeCheckout(request, env, session, planId, url) {
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
+  // The contract's Studio intro: the first month at $6, for first-time
+  // customers only. The coupon on the payment platform carries Stripe's
+  // first-time restriction itself; the Worker applies it only when this buyer
+  // has no complete order yet, so a returning subscriber never sees it again.
+  const introCoupon = env.PAYMENT_INTRO_COUPON ? String(env.PAYMENT_INTRO_COUPON) : "";
+  if (introCoupon && planId === "studio") {
+    const prior = env.DB
+      ? await env.DB
+          .prepare("SELECT 1 AS ok FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' LIMIT 1")
+          .bind(session.user_sub)
+          .first()
+      : null;
+    if (!prior) {
+      body.set("discounts[0][coupon]", introCoupon);
+      body.set("metadata[shipsite_intro]", "1");
+    }
+  }
   const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {
@@ -258,7 +310,10 @@ async function handleStripeWebhook(request, env) {
   const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || null;
   const raw = await request.text();
   const signatureHeader = request.headers.get("stripe-signature") ?? "";
-  if (!secret) return json({ error: "webhook_not_configured" }, 503);
+  // Without the signing secret no signature can be verified, so every POST is
+  // refused here exactly as a wrong signature is: a 400 the provider stops
+  // retrying, never a 503 that reads as an outage on this route.
+  if (!secret) return json({ error: "invalid_signature" }, 400);
   const parts = Object.fromEntries(
     signatureHeader.split(",").map((piece) => piece.split("=").map((s) => s.trim())).filter((p) => p.length === 2),
   );

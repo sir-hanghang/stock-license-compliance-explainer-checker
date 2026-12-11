@@ -1,33 +1,25 @@
 {
-  "title": "Refund & Cancellation Policy — Stock License Checker",
-  "description": "How to cancel a plan on Stock License Compliance Explainer Checker and how refund requests are handled.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "You can cancel a plan at any time. This page states what cancelling does and how a refund request is handled.",
+  "title": "Refund Policy — Stock License Compliance Explainer Checker",
+  "description": "Refund Policy for Stock License Compliance Explainer Checker: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Stock License Compliance Explainer Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancel any time from your account. Cancelling stops the next renewal immediately; the plan stays active to the end of the period already paid for, and the first-month offer is charged once and never recurs at that price."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Refund requests are reviewed case by case. Write through [the contact form](/contact/) with the plan, the charge date and the email on your Stripe receipt. A duplicate charge or a charge made in error is refunded in full; a plan used during the period is normally not refunded, since the records, alerts and exports were available."
-    },
-    {
-      "id": "questions",
-      "title": "Questions",
-      "body": "A billing question that this page and the pricing FAQ do not answer goes through the contact form. Billing and cancellation terms are also stated in [the terms of use](/terms/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund & Cancellation Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-11"
   }
 }
