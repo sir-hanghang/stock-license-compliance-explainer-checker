@@ -208,12 +208,51 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
     setCopied(false);
   }
 
+  // The example check: one control that fills every input with a real, common
+  // scenario (an iStock standard-license image printed on merchandise) and
+  // runs it, so a first-time visitor sees a verdict land before composing
+  // their own case.
+  function loadExample() {
+    if (working) return;
+    setValues({
+      provider: "istock",
+      license: "standard",
+      editorial: "no",
+      "planned-use": "merchandise",
+      notes: s.tool.exampleNotes,
+    });
+    setPhase("working");
+  }
+
   function copySummary() {
     if (!resultText) return;
-    navigator.clipboard?.writeText(resultText).then(() => {
+    const markCopied = () => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-    }).catch(() => { /* clipboard unavailable */ });
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(resultText).then(markCopied).catch(() => copyFallback());
+    } else {
+      copyFallback();
+    }
+  }
+
+  // Older browsers and insecure contexts have no async clipboard API: copy
+  // through a temporary textarea instead so the answer still lands.
+  function copyFallback() {
+    const area = document.createElement("textarea");
+    area.value = resultText;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    document.body.removeChild(area);
+    if (copied) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
   }
 
   return (
@@ -261,10 +300,17 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
         <p className="reset-line">
           <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
         </p>
+        <p className="example-line">
+          <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
+            {s.tool.exampleLabel}
+          </button>
+        </p>
+        <p className="example-credit" data-shipsite-example-credit>{s.tool.exampleCredit}</p>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
       <div className="permit-result" aria-live="polite">
         {phase === "done" && result ? (
+          <>
           <div
             ref={resultRef}
             className="verdict-block"
@@ -324,16 +370,17 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
                 </a>
               ) : null}
             </div>
-            {offer ? (
-              <OfferCard
-                moment="result"
-                offer={offer}
-                title={s.tool.offerTitle}
-                bullets={s.tool.offerBullets}
-                workaround={s.tool.offerSecondary}
-              />
-            ) : null}
           </div>
+          {offer ? (
+            <OfferCard
+              moment="result"
+              offer={offer}
+              title={s.tool.offerTitle}
+              bullets={s.tool.offerBullets}
+              workaround={s.tool.offerSecondary}
+            />
+          ) : null}
+          </>
         ) : working ? (
           <p className="result-waiting" role="status">{s.tool.primaryWorking}</p>
         ) : (

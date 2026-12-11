@@ -89,8 +89,9 @@ export function checkLicense(input: CheckInput): CheckResult {
   }
 
   let result: CheckResult;
-  if (input.editorial === "yes") {
-    // The editorial mark outranks every tier answer.
+  if (input.editorial === "yes" || input.license === "editorial-only") {
+    // The editorial mark outranks every tier answer, and so does an
+    // editorial-only license: neither can back a commercial use, whatever tier.
     result = finish(editorialBranch(input, provider.name, provider.doc, provider.url));
   } else if (input.provider === "adobe-stock") {
     result = finish(adobeBranch(input));

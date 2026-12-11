@@ -155,11 +155,14 @@ a:hover { color: var(--accent-strong); }
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  /* One content edge at every width: the kit's gutters bound every container
+     exactly as they bound the header and footer, so the header strip, the
+     title band, the sections and the footer share one edge on a phone too. */
+  max-width: min(1120px, calc(100% - 2 * var(--ss-gutter)));
   margin: 0 auto;
   padding-inline: 24px;
 }
-.container.narrow { max-width: 780px; }
+.container.narrow { max-width: min(780px, calc(100% - 2 * var(--ss-gutter))); }
 
 /* ---- Header ---- */
 .site-header {
@@ -257,7 +260,7 @@ a:hover { color: var(--accent-strong); }
 }
 
 /* ---- Page title band ---- */
-.title-band { padding: 40px 0 8px; }
+.title-band { padding: 28px 0 8px; }
 .title-band h1 {
   font-size: clamp(30px, 4vw, 44px);
   letter-spacing: -0.015em;
@@ -356,8 +359,8 @@ a:hover { color: var(--accent-strong); }
 .field select {
   appearance: none;
   width: 100%;
-  min-height: 48px;
-  padding: 10px 40px 10px 14px;
+  min-height: 44px;
+  padding: 8px 36px 8px 12px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
@@ -405,7 +408,7 @@ a:hover { color: var(--accent-strong); }
   display: block;
   width: 100%;
   min-height: 54px;
-  margin-top: 22px;
+  margin-top: 14px;
   padding: 14px 24px;
   background: var(--accent);
   color: var(--on-accent);
@@ -468,11 +471,11 @@ a:hover { color: var(--accent-strong); }
 .verdict {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.15;
-  padding: 8px 22px;
-  border: 3px solid currentColor;
+  padding: 5px 16px;
+  border: 2px solid currentColor;
   border-radius: 8px;
 }
 .verdict-proceed { color: var(--ok-ink); }
@@ -480,20 +483,20 @@ a:hover { color: var(--accent-strong); }
 .verdict-replace { color: var(--bad-ink); }
 .verdict-uncovered { color: #3d5147; }
 .extract-headline {
-  font-size: clamp(21px, 2.6vw, 26px);
-  margin: 10px 0 4px;
+  font-size: 19px;
+  margin: 8px 0 2px;
 }
 .extract h4 {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  margin: 18px 0 8px;
+  margin: 12px 0 6px;
 }
 .conditions, .missing-list, .citations {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 20px;
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 .missing-list { list-style: none; padding-left: 0; }
 .missing-list li {
@@ -505,14 +508,15 @@ a:hover { color: var(--accent-strong); }
   margin: 6px 0 0;
   background: var(--surface);
   border-radius: var(--radius-control);
-  padding: 10px 14px;
-  font-size: 15px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--ink);
 }
-.citations li { font-size: 15px; }
+.conditions li, .citations li { font-size: 14.5px; line-height: 1.45; }
 .citations a { font-weight: 600; }
 .reviewed-line, .stale-line {
-  margin-top: 16px;
+  margin-top: 10px;
   font-size: 14px;
   color: var(--ink-muted);
 }
@@ -522,7 +526,7 @@ a:hover { color: var(--accent-strong); }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 .secondary-action {
   display: inline-flex;
@@ -728,7 +732,14 @@ a:hover { color: var(--accent-strong); }
 .compare-table thead th { background: var(--surface-alt); color: var(--ink); }
 .compare-table tbody th { font-weight: 600; }
 .compare-table th:nth-child(2), .compare-table td:nth-child(2) { background: var(--accent-soft); }
-.faq-block { margin-top: 36px; max-width: 720px; }
+.faq-block {
+  margin-top: 36px;
+  max-width: 720px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: var(--radius-panel);
+  padding: 28px;
+}
 .faq-list { margin: 0; display: grid; gap: 20px; }
 .faq-entry dt { font-weight: 700; font-size: 16px; margin: 0 0 6px; }
 .faq-entry dd { margin: 0; }
@@ -745,11 +756,12 @@ a:hover { color: var(--accent-strong); }
   max-width: 1120px;
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  gap: clamp(20px, 3vw, 36px);
-  padding: clamp(20px, 3vw, 36px);
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
+  padding: clamp(16px, 2vw, 28px);
   box-shadow: 0 30px 70px rgba(3, 10, 8, 0.55);
 }
-.permit-form { display: grid; gap: 14px; align-content: start; }
+.permit-form { display: grid; gap: 12px; align-content: start; }
 .permit-form .field > label { font-size: 15px; }
 .notes-fold summary {
   cursor: pointer;
@@ -781,6 +793,7 @@ a:hover { color: var(--accent-strong); }
 }
 .free-line { font-size: 14.5px; color: var(--ink-muted); }
 .reset-line { font-size: 15px; }
+.example-credit { font-size: 14.5px; color: var(--ink-muted); margin: 0; }
 .quiet-action {
   display: inline-flex;
   align-items: center;
@@ -805,7 +818,7 @@ a:hover { color: var(--accent-strong); }
 }
 .result-empty { color: var(--ink-muted); font-size: 15px; max-width: 42ch; }
 .result-waiting { font-weight: 600; }
-.verdict-block h4 { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+.verdict-block h4 { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin: 12px 0 6px; }
 @keyframes stamp-drop {
   from { opacity: 0; transform: scale(1.06); }
   to { opacity: 1; transform: none; }
@@ -992,9 +1005,12 @@ a:hover { color: var(--accent-strong); }
   .billing-toggle { position: sticky; top: 10px; z-index: 6; }
 }
 
-.container.home-title { padding-inline:24px; }
-@media(max-width:600px){.faq-band {padding-inline:var(--ss-gutter);}}
-.faq-block .faq-entry { padding-inline:0; }
+/* The pricing FAQ reads as accordion rows, not card boxes, and its text keeps
+   the sections' one content edge (no inner padding offsetting it). */
+.faq-block .faq-entry { background: none; color: inherit; }
+.faq-block .faq-entry summary { padding: 12px 0; }
+.faq-block .faq-entry .faq-answer { padding: 0 0 12px; }
+.faq-block .faq-entry summary::after { color: inherit; }
 
 /* ---- Reading pages (/methodology/, /about/): heading rail + content column ---- */
 .doc-split { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: 4px 48px; align-items: start; }

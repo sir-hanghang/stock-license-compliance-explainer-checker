@@ -77,6 +77,9 @@ const en = {
     notesToggle: "Add notes (optional)",
     notesPlaceholder: "Anything known: releases, client authority, print run, AI or NFT plans…",
     errorGeneric: "Something went wrong rendering this result. Adjust the inputs and check again.",
+    exampleLabel: "Try a worked example",
+    exampleNotes: "Client asked for a 200-unit mug run; no model release on file.",
+    exampleCredit: "Worked example: an iStock standard-license photo printed on mugs for resale.",
     offerTitle: "Keep this check as a dated record",
     offerBullets: [
       "50 saved license records with their citations",
