@@ -201,6 +201,17 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics vendor tags, kept current by Shipsite. Each
+   * vendor's tag loads only when its key is present (components/Analytics.tsx). */
+  analyticsTags?: AnalyticsTags;
+};
+
+export type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain?: string } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
