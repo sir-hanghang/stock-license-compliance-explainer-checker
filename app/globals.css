@@ -190,6 +190,7 @@ a:hover { color: var(--accent-strong); }
   letter-spacing: -0.01em;
   max-width: 340px;
 }
+.desktop-account { margin-inline-start:auto; }
 .site-nav {
   display: flex;
   align-items: center;
@@ -249,7 +250,7 @@ a:hover { color: var(--accent-strong); }
 .mobile-menu a:hover { background: rgba(244, 246, 241, 0.08); }
 .mobile-menu a[aria-current="page"] { color: #7ce0b4; background: rgba(51, 184, 126, 0.16); }
 @media (max-width: 860px) {
-  .site-nav { display: none; }
+  .site-nav, .desktop-account { display: none; }
   .menu-button { display: inline-flex; }
   .header-inner { gap: 14px; }
   .brand-name { font-size: 17px; max-width: 200px; }
@@ -432,10 +433,8 @@ a:hover { color: var(--accent-strong); }
 
 .limit-wrap { margin-top: 14px; display: grid; gap: 10px; }
 
-.tool-follow {
-  max-width: 760px;
-  margin: 20px auto 0;
-}
+.tool-follow .lede,
+.tool-follow .cta-line { max-width: 68ch; }
 .tool-intro p + p { margin-top: 10px; }
 .cta-line {
   margin-top: 12px;
@@ -704,7 +703,7 @@ a:hover { color: var(--accent-strong); }
 .contact-status.is-ok { color: var(--ok-ink); }
 .contact-status.is-error { color: var(--bad-ink); }
 .provider-band, .notice-band { background: var(--surface-alt); color: var(--ink); border-radius: var(--radius-panel); padding: 28px; max-width: 720px; }
-.provider-band { margin-top: 36px; }
+.provider-band { margin-top: 36px; max-width: none; }
 
 /* Pricing: plan cards, comparison table, billing FAQ. */
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin-top: 14px; }
@@ -992,3 +991,22 @@ a:hover { color: var(--accent-strong); }
   .pricing-cols { grid-template-columns: 1fr; }
   .billing-toggle { position: sticky; top: 10px; z-index: 6; }
 }
+
+.container.home-title { padding-inline:24px; }
+@media(max-width:600px){.faq-band {padding-inline:var(--ss-gutter);}}
+.faq-block .faq-entry { padding-inline:0; }
+
+/* ---- Reading pages (/methodology/, /about/): heading rail + content column ---- */
+.doc-split { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: 4px 48px; align-items: start; }
+.doc-split > h2, .doc-split > .section-head { margin: 0; }
+.doc-body { max-width: 72ch; }
+.doc-body > .prose { margin: 0; }
+.doc-body .method-figure { margin-top: 22px; }
+.doc-body .steps-doc { max-width: none; margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.method-figure { margin: 0; padding: 20px 20px 16px; background: var(--paper-soft, #eef6f2); border-radius: var(--radius, 12px); }
+.method-figure svg { display: block; width: 100%; height: auto; }
+.method-figure figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft, #4e6b5d); }
+.method-close { margin-top: 4px; padding: 28px; border-radius: var(--radius, 12px); background: var(--paper-soft, #eef6f2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.method-close p { margin: 0; max-width: 44ch; line-height: 1.5; color: var(--ink, #233a2e); }
+.title-band .about-cta { margin-top: 18px; }
+@media (max-width: 820px) { .doc-split { grid-template-columns: 1fr; gap: 10px; } .method-close { padding: 22px; } .method-close .cta-button { width: 100%; } }

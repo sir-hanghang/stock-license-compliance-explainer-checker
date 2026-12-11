@@ -13,18 +13,18 @@
   "sections": [
     {
       "id": "sources",
-      "title": "Where the rules come from",
-      "body": "The rules come from the providers' own published pages: [Adobe Stock's license information and terms](https://stock.adobe.com/license-terms) and the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Each rule in the checker names its provider, the clause it rests on, and the date it was last checked against the official text. No rule is written from a secondhand summary."
+      "title": "Read the clause behind the call",
+      "body": "Open the citation in a [license check](/#checker). For an Adobe Stock image it points to [Adobe’s license information](https://stock.adobe.com/license-terms); for iStock, to the [Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Compare the cited condition with the agreement attached to your purchase. The checker does not have access to your receipt."
     },
     {
       "id": "matching",
-      "title": "How a check matches",
-      "body": "The checker reads your inputs in a fixed order: provider first, then license, then the editorial marker, then the planned use and its conditions. A missing input is marked as pending — it never defaults to allowed. When the inputs do not settle the question, the result says which document or confirmation is missing instead of picking a side. Uses the rules do not cover are handed back to the order's own license agreement."
+      "title": "Match the file to its intended use",
+      "body": "The provider and license identify the terms to compare. The editorial marking matters separately: an extended license does not make an editorial image suitable for advertising. The planned use determines which condition to read next. For a client website that can be who holds the license, not how many people visit the site. Where a fact is missing, verify it before treating the result as permission."
     },
     {
       "id": "updates",
-      "title": "Keeping the rules current",
-      "body": "License terms change, so each rule carries its check date and is re-reviewed on a regular cadence. If a result cites a clause that has moved or reads differently on the provider's page, [send a correction](/contact/) and it gets re-checked against the official text before the rule is updated."
+      "title": "When the published terms differ",
+      "body": "A rule describes the version reviewed, not every agreement a provider has issued. If the citation has moved or a condition no longer matches the published text, [send a correction](/contact/) with the provider, planned use and clause. For an older download, check the agreement in your order history rather than assuming today’s wording applied when you bought it."
     }
   ],
   "schema": {

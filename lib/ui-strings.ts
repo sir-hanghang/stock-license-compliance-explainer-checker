@@ -120,6 +120,9 @@ const en = {
   doc: {
     onThisPage: "On this page",
   },
+  methodPage: {
+    closeLine: "Run these rules yourself on the image you are about to license.",
+  },
 };
 
 export type UiStrings = typeof en;
