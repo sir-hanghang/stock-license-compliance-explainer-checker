@@ -1073,7 +1073,12 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-G5QY0LVPBJ"
+    "ga4": "G-G5QY0LVPBJ",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "stocklicensecomplianceexplainerchecker.com"
+    }
   }
 }
