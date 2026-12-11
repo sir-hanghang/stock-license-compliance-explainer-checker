@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-11 · Tool state markers must use the kit's data-state vocabulary (idle/working/success/result/error, components/Layout.tsx ToolFrame); "done" or "limit" read as not-success and fail the tool-sample probe. — why: check-license samples failed as "expected success, observed working" until LicenseChecker's phase values were mapped to the contract vocabulary. (from run_98c8bfdd-ab5)

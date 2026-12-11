@@ -34,8 +34,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container title-band">
-          <h1>{content.h1}</h1>
+        <div className="container">
+          <div className="title-band">
+            <h1>{content.h1}</h1>
+          </div>
         </div>
 
         <section id="checker" className="tool-section" aria-label={strings.tool.regionLabel}>

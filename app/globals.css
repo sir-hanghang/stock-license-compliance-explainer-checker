@@ -237,6 +237,9 @@ a:hover { color: var(--accent-strong); }
   .menu-button { display: inline-flex; }
   .header-inner { gap: 14px; }
   .brand-name { font-size: 17px; max-width: 200px; }
+  /* On phones the header and footer join the page's own gutter (the feature
+     line's), so every block on the page reads from one content edge. */
+  .header-inner, .footer-inner, .footer-smallprint { padding-inline: calc(var(--ss-gutter) + 24px); }
 }
 
 /* ---- Page title band ---- */
@@ -257,6 +260,9 @@ a:hover { color: var(--accent-strong); }
 .section-lede { color: var(--text-muted); max-width: 68ch; }
 .section-lede p + p { margin-top: 10px; }
 .band-alt { background: var(--surface); }
+/* The tone-step band reads edge to edge: full-bleed, like the kit's .ss-band,
+   so its paint never offsets the page's one content edge. */
+:where(main) > .band-alt { grid-column: full; }
 
 .prose { max-width: 68ch; }
 .prose p + p { margin-top: 12px; }
@@ -694,7 +700,8 @@ a:hover { color: var(--accent-strong); }
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin-top: 14px; }
 .plan-card { position: relative; background: var(--surface); border-radius: var(--radius-panel); padding: 24px; display: grid; gap: 10px; align-content: start; }
 .plan-card--featured { background: var(--accent-soft); border: 2px solid var(--accent-line); }
-.plan-flag { position: absolute; top: -13px; left: 24px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; margin: 0; }
+/* In flow at the card's top so no text ever sits above the box it belongs to. */
+.plan-flag { position: static; justify-self: start; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; margin: 0; }
 .plan-card h3 { font-family: var(--font-body); font-size: 17px; font-weight: 700; margin: 4px 0 0; }
 .plan-price { margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .plan-figure { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.5px; }
