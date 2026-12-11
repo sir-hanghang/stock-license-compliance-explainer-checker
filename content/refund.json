@@ -1,0 +1,23 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Refund Policy",
+  "description": "Find out how to request a refund for a billing error or undelivered paid access, and how cancellation differs.",
+  "h1": "Refund policy",
+  "heroText": "You can request a review of a duplicate or incorrect charge. If we cannot deliver the paid access you purchased, we will refund that payment.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) with your order reference, charge date and reason. Do not send payment card details."
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancel future renewal",
+      "body": "Cancelling a subscription is separate from requesting a refund for a charge already made. Nothing in this policy limits your statutory rights."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

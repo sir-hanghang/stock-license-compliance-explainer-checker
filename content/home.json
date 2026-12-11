@@ -1,0 +1,94 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Free Photo Check",
+  "description": "Stock License Compliance Explainer Checker: check a planned use of an Adobe Stock or iStock image for free and get the relevant clause and next step.",
+  "h1": "Stock License Compliance Explainer Checker",
+  "heroText": "Use Stock License Compliance Explainer Checker to check one existing Adobe Stock or iStock still image before you publish or deliver it. Get a conditional proceed, replace, or verify result with the relevant provider clause and a next step.",
+  "ctas": [
+    {
+      "label": "How checks work",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "checker",
+      "title": "Check your planned use",
+      "body": "Free: 25 checks per month in this browser, with no sign-in or image upload. See the [privacy policy](/privacy/) for how your information is handled.",
+      "items": [
+        {
+          "title": "Find your license",
+          "body": "Look up the asset in your purchase record or license history. Use what the record says rather than assuming the license tier from the subscription name."
+        },
+        {
+          "title": "Describe this delivery",
+          "body": "Note the license, any editorial label, where the image will appear, and who will use it. Leave uncertain details unknown rather than relying on what happened with a different image."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Two checks before delivery",
+      "body": "An ad placement and a client handoff raise different questions. Use these examples to identify the fact that can change your next step.",
+      "items": [
+        {
+          "title": "Adobe Stock: paid campaign",
+          "body": "For social media ads, replace a photo marked editorial use only if you do not have the permissions for commercial use. An extended license alone does not allow commercial use under [Adobe Stock’s Editorial Use rules](https://stock.adobe.com/license-terms), reviewed December 11, 2026."
+        },
+        {
+          "title": "Permission for the campaign",
+          "body": "If the campaign needs that exact photo, Adobe calls for prior written consent from the copyright holder and any other necessary permissions."
+        },
+        {
+          "title": "iStock: client website",
+          "body": "Under [iStock’s license agreement, section 4](https://www.istockphoto.com/legal/license-agreement), reviewed December 11, 2026, a client can use the image under your purchase if you bought on their behalf, had authority to bind them, and meet the other applicable conditions."
+        },
+        {
+          "title": "Missing client authority",
+          "body": "If you cannot establish that authority, verify it before delivery. An instruction to design the site is not, by itself, evidence that you could accept the provider’s terms on the client’s behalf."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this result covers",
+      "body": "A check applies to the use described, not to every format a client might request later. It is not legal advice or permission from the provider; see the [terms of use](/terms/).",
+      "items": [
+        {
+          "title": "Source files",
+          "body": "A finished design and a stand-alone file are different deliverables. [Adobe Stock’s standard license summary](https://stock.adobe.com/license-terms), reviewed December 11, 2026, prohibits distributing the asset on its own."
+        },
+        {
+          "title": "Print runs",
+          "body": "Check copy limits before sending a design to print. The Adobe Stock summary distinguishes reproduction counts from views of ordinary website posts; do not use web traffic to estimate a print run."
+        },
+        {
+          "title": "Project records",
+          "body": "Need to keep the basis for a handoff? See [plans for saving project records](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "check-next",
+      "title": "Ready to check your photo?",
+      "body": "[Run a license check](/#checker)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stock License Compliance Explainer Checker",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Terms of Use",
+  "description": "Read the conditions for using the checker and your responsibilities when publishing stock images or handing them off to clients.",
+  "h1": "Terms of use",
+  "heroText": "Use the checker for general information about a stated use. A result is not legal advice, permission to publish or a guarantee of compliance.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "rights",
+      "title": "Terms that govern use",
+      "body": "Your applicable provider agreement governs commercial use. Before publishing, confirm your license history, any asset-specific restrictions and any releases your use requires."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Information you submit",
+      "body": "Submit only information you are entitled to share. Do not use the service to bypass a provider’s access or licensing restrictions."
+    },
+    {
+      "id": "paid-access",
+      "title": "Subscriptions",
+      "body": "Review the billing period on the [pricing page](/pricing/) before purchasing. The [refund policy](/refund/) explains how to raise a charge or delivery issue."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of use",
+    "author": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
+  }
+}

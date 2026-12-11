@@ -1,0 +1,38 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Privacy Policy",
+  "description": "Read how check details, support messages and subscription information are used, and how to make a privacy request.",
+  "h1": "Privacy policy",
+  "heroText": "This policy covers the information used to provide stock license checks, answer messages and administer paid subscriptions.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "check-data",
+      "title": "Details about your check",
+      "body": "Describe your intended use and licensing conditions without including client names, confidential briefs or asset files. If you save a check, its details form part of your account records."
+    },
+    {
+      "id": "account-data",
+      "title": "Accounts and billing",
+      "body": "Account details are used to manage access and subscriptions. Enter payment details only at checkout, never in a support message."
+    },
+    {
+      "id": "support-data",
+      "title": "Messages and requests",
+      "body": "Your message and reply address are used to handle your inquiry. To request access, correction or deletion, use the [contact form](/contact/); we may need to verify your identity before responding."
+    },
+    {
+      "id": "browser-data",
+      "title": "Browser storage",
+      "body": "See the [cookie policy](/cookies/) for how to manage site data in your browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
+  }
+}

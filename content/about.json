@@ -1,0 +1,39 @@
+{
+  "title": "Stock License Compliance Explainer Checker | About",
+  "description": "Learn who operates the stock photo checker, how it uses provider terms, and where its role ends.",
+  "h1": "About the stock license checker",
+  "heroText": "For designers and publishers reviewing a stock photo before using it on a client website or making merchandise for resale.",
+  "ctas": [
+    {
+      "label": "Check a planned use",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "result",
+      "title": "How a result is made",
+      "body": "The checker matches the details you provide against official provider rules. It returns a conditional proceed, replace or verify result with the clauses and your next steps. [See how checks work](/methodology/)."
+    },
+    {
+      "id": "scope",
+      "title": "What it leaves out",
+      "body": "The checker does not sell an extended license or carry out a client transfer. Consult your provider’s terms for how to arrange either."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs it",
+      "body": "This is an independent site run by its owner. It is not affiliated with or endorsed by the stock providers it names; [contact the site owner](/contact/) with questions about the service."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About the stock license checker",
+    "author": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
+  }
+}

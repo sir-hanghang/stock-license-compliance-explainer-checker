@@ -1,0 +1,23 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Cookie Policy",
+  "description": "Read how browser storage relates to sign-in and what clearing site data can affect.",
+  "h1": "Cookie policy",
+  "heroText": "Cookies and similar browser storage can keep a sign-in session active between requests.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "manage-storage",
+      "title": "Manage site data",
+      "body": "Use your browser settings to block cookies or clear this site's stored data. Clearing it may sign you out or interrupt account features."
+    },
+    {
+      "id": "account-records",
+      "title": "Account records",
+      "body": "Clearing browser storage does not delete records held in your account. See the [privacy policy](/privacy/) for data requests."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

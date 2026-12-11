@@ -1,0 +1,72 @@
+{
+  "title": "Stock License Compliance Explainer Checker | How checks work",
+  "description": "See which provider rules the checker uses, how it treats missing conditions and older agreements, and how to report a correction.",
+  "h1": "How checks work",
+  "heroText": "Use the clause and conditions in your result to check the reasoning against the terms that apply to your purchase.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Find the governing terms",
+      "body": "The owner runs this independent site without affiliation with Adobe Stock or iStock.",
+      "steps": [
+        {
+          "title": "Open the cited source",
+          "body": "Start with [Adobe Stock’s license information](https://stock.adobe.com/license-terms) or the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement), both reviewed December 11, 2026. Adobe’s summary points to its full terms; iStock’s page identifies its published version as July 2026."
+        },
+        {
+          "title": "Check what you accepted",
+          "body": "Compare the cited clause with the terms that governed your purchase. The date we reviewed a source is not the date those terms began to apply to you. For an older order or a separately negotiated agreement, confirm the governing terms with the provider."
+        }
+      ]
+    },
+    {
+      "id": "matching",
+      "title": "Read the result",
+      "body": "Your browser matches the facts you provide against published rules. The checker does not access your provider account or authenticate a purchase.",
+      "steps": [
+        {
+          "title": "Look for a known restriction",
+          "body": "Replace means the facts supplied match a restriction for this use. A missing answer elsewhere does not cancel an established restriction."
+        },
+        {
+          "title": "Resolve the missing condition",
+          "body": "Verify means a necessary fact or applicable rule is unresolved. Follow the next step before relying on the result; unknown is not treated as permission."
+        },
+        {
+          "title": "Review the conditions",
+          "body": "Proceed means the matching rule supports the use on the stated facts. Check that those facts describe the actual delivery, then [check a stock photo use](/)."
+        }
+      ]
+    },
+    {
+      "id": "revisions",
+      "title": "Reviews and corrections",
+      "body": "We review rules every 30 days and recheck them when a provider change or credible correction comes to our attention.",
+      "items": [
+        {
+          "title": "Report a mismatch",
+          "body": "[Send a correction](/contact/) with the provider, the disputed result, and the clause or version you think applies. Leave out private order details and client material."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How checks work",
+        "url": "https://site.example/methodology/",
+        "author": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker"
+        }
+      }
+    ]
+  }
+}

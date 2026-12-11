@@ -1,0 +1,163 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Pricing",
+  "description": "Compare Free, Pro and Studio for stock license checks, saved records, exports and seats.",
+  "h1": "Pricing",
+  "heroText": "Check an occasional placement for free, or choose a paid plan if you need records for ongoing client work.",
+  "ctas": [
+    {
+      "label": "Run a free check",
+      "href": "/",
+      "primary": false,
+      "product": "free"
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly"
+    },
+    {
+      "label": "Get Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Prices in US dollars. Yearly billing saves 16.7% compared with paying monthly for twelve months.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Check a planned use and review the cited clauses and next steps."
+        },
+        {
+          "title": "Pro",
+          "body": "$19 a month. Recommended for independent designers who save and export checks for project records."
+        },
+        {
+          "title": "Pro",
+          "body": "$15.83 a month equivalent, billed $190 yearly. For independent designers who need project records throughout the year."
+        },
+        {
+          "title": "Studio",
+          "body": "$39 a month. Give colleagues their own seats for recurring reviews, with saved checks and exports."
+        },
+        {
+          "title": "Studio",
+          "body": "$32.50 a month equivalent, billed $390 yearly. For teams with year-round review work."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare allowances",
+      "body": "Paid allowances are the same on either billing schedule.",
+      "table": {
+        "caption": "Paid plan allowances",
+        "columns": [
+          "Allowance",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks per month",
+              "100",
+              "500"
+            ]
+          },
+          {
+            "cells": [
+              "Saved checks per month",
+              "100",
+              "500"
+            ]
+          },
+          {
+            "cells": [
+              "Exports per month",
+              "100",
+              "500"
+            ]
+          },
+          {
+            "cells": [
+              "Seats",
+              "1",
+              "3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout-note",
+      "title": "Checkout",
+      "body": "Secure checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When is payment due?",
+      "answer": "Your first payment is due at checkout. After that, billing follows the period you select."
+    },
+    {
+      "question": "What happens if I cancel?",
+      "answer": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
+    },
+    {
+      "question": "How do I request a refund?",
+      "answer": "Follow the [refund policy](/refund/) for charges you believe are incorrect or for paid access that was not delivered."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When is payment due?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your first payment is due at checkout. After that, billing follows the period you select."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I cancel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cancel before renewal to avoid the next charge. Cancellation stops renewal, not the current paid period."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I request a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Follow the refund policy for charges you believe are incorrect or for paid access that was not delivered."
+        }
+      }
+    ]
+  }
+}

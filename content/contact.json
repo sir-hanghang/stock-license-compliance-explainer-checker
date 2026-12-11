@@ -1,0 +1,46 @@
+{
+  "title": "Stock License Compliance Explainer Checker | Contact",
+  "description": "Use the contact form to report a licensing rule error or ask about a subscription or your data.",
+  "h1": "Contact the stock license checker",
+  "heroText": "Write to the site owner through the form. Include a reply address and leave out passwords, payment card numbers and original stock files.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "messages",
+      "title": "What to include",
+      "body": "Use these details to help identify the check, charge or data involved.",
+      "items": [
+        {
+          "title": "Incorrect result",
+          "body": "Include the provider, license, intended use, result you received and what you expected. Add the clause link if you have it."
+        },
+        {
+          "title": "Missing use case",
+          "body": "Describe the intended publication or handoff and the question you could not check."
+        },
+        {
+          "title": "Billing question",
+          "body": "Include the plan, charge date and order reference if available. For refund requests, see the [refund policy](/refund/)."
+        },
+        {
+          "title": "Privacy request",
+          "body": "Describe the data and what you want done with it. See the [privacy policy](/privacy/) for identity verification."
+        }
+      ]
+    },
+    {
+      "id": "provider-help",
+      "title": "Provider account issues",
+      "body": "Ask your stock provider about missing purchases, unavailable downloads or permission for a specific asset."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact the stock license checker",
+    "author": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
+  }
+}
