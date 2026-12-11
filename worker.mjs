@@ -1,4 +1,5 @@
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
+import { handleApi } from "./backend/api.mjs";
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
 //                            object-src, frame-src, frame-ancestors and
@@ -160,6 +161,11 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestPath = new URL(request.url).pathname;
+    // The site's own API (/api/auth, /api/pay, /api/records, /api/_site/*):
+    // answered by the router, never by the asset layer. /api paths take no
+    // trailing-slash redirect and no HTML headers.
+    if (requestPath === "/api" || requestPath.startsWith("/api/")) return handleApi(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

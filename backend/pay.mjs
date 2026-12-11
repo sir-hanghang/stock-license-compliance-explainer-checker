@@ -1,0 +1,318 @@
+// /api/pay/*: the site's payment routes. While the owner has not connected a
+// payment platform (no PAYMENT_* keys on the Worker), every pay path gives the
+// contract's not-connected answers: a browser gets a redirect to the pricing
+// page, a script gets 503 {"error":"payments_not_connected"} — except
+// GET /api/pay/plan and GET /api/pay/status, which always answer with the
+// site's real entitlements. The Stripe flow below turns itself on once the
+// owner's keys exist.
+
+import {
+  json,
+  redirect,
+  nowIso,
+  randomHex,
+  isBrowserNav,
+  isCrawler,
+  requireSession,
+  monthKey,
+  readCounter,
+  nextResetDate,
+} from "./util.mjs";
+import { baseTier } from "./auth.mjs";
+
+export const TIERS = {
+  free: { limits: { usage_per_month: 25, saved_checks_per_month: 0, exports_per_month: 0 } },
+  pro: { limits: { usage_per_month: 100, saved_checks_per_month: 100, exports_per_month: 100 }, seats: 1 },
+  "pro-annual": { limits: { usage_per_month: 100, saved_checks_per_month: 100, exports_per_month: 100 }, seats: 1 },
+  studio: { limits: { usage_per_month: 500, saved_checks_per_month: 500, exports_per_month: 500 }, seats: 3 },
+  "studio-annual": { limits: { usage_per_month: 500, saved_checks_per_month: 500, exports_per_month: 500 }, seats: 3 },
+};
+
+const FREE_LIMITS = TIERS.free.limits;
+
+export function paymentKeysBound(env) {
+  return Boolean(env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_API_KEY);
+}
+
+function providerName(env) {
+  if (env.PAYMENT_PROVIDER) return String(env.PAYMENT_PROVIDER);
+  if (env.STRIPE_SECRET_KEY) return "stripe";
+  return null;
+}
+
+function stripeSecret(env) {
+  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
+}
+
+function webhooksConnected(env) {
+  return Boolean(env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET);
+}
+
+export function currentPlanFor(env, userSub) {
+  // The active tier for a signed-in user: latest complete order, else free.
+  return userSub && env.DB
+    ? env.DB
+        .prepare(
+          "SELECT tier_id FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' ORDER BY updated_at DESC LIMIT 1",
+        )
+        .bind(userSub)
+        .first()
+    : Promise.resolve(null);
+}
+
+export async function handlePay(request, env, segments, method) {
+  const path = segments.join("/");
+  const url = new URL(request.url);
+
+  if (path === "status" && method === "GET") {
+    const bound = paymentKeysBound(env);
+    return json({
+      keysBound: bound,
+      mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: {},
+      webhooks: webhooksConnected(env),
+    });
+  }
+
+  if (path === "plan" && method === "GET") {
+    const session = await requireSession(request, env);
+    const order = session ? await currentPlanFor(env, session.user_sub) : null;
+    const tier = order ? baseTier(String(order.tier_id)) : "free";
+    const paid = tier !== "free";
+    const saved = session && env.DB
+      ? await env.DB
+          .prepare("SELECT COUNT(*) AS n FROM check_records WHERE user_sub = ? AND created_month = ?")
+          .bind(session.user_sub, monthKey())
+          .first()
+      : null;
+    const used = {
+      saved_checks: Number(saved?.n ?? 0),
+      exports: session ? await readCounter(env, `exports:${session.user_sub}`, monthKey()) : 0,
+    };
+    return json({
+      paid,
+      plan: paid ? tier : null,
+      limits: TIERS[tier]?.limits ?? FREE_LIMITS,
+      used,
+      reset_date: nextResetDate(),
+      plans: TIERS,
+    });
+  }
+
+  if (path === "checkout" && method === "GET") {
+    // A crawler must never open a checkout: refused before any auth or plan question.
+    if (isCrawler(request)) return json({ error: "crawler_refused" }, 403);
+    if (!paymentKeysBound(env)) {
+      if (isBrowserNav(request)) return redirect("/pricing/", 302);
+      return json({ error: "payments_not_connected" }, 503);
+    }
+    const planId = url.searchParams.get("plan") ?? "";
+    if (!TIERS[planId]) return json({ error: "invalid_plan", plan: planId || null }, 400);
+    if (planId === "free") return json({ error: "tier_not_purchasable", plan: planId }, 400);
+    const session = await requireSession(request, env);
+    if (!session) {
+      if (isBrowserNav(request)) {
+        return redirect(
+          `/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}`,
+          302,
+        );
+      }
+      return json({ error: "unauthorized" }, 401);
+    }
+    return startStripeCheckout(request, env, session, planId, url);
+  }
+
+  if (path === "return" && method === "GET") {
+    if (!paymentKeysBound(env)) {
+      if (isBrowserNav(request)) return redirect("/pricing/", 302);
+      return json({ error: "payments_not_connected" }, 503);
+    }
+    const sessionId = url.searchParams.get("session_id") ?? "";
+    const order = sessionId && env.DB
+      ? await env.DB.prepare("SELECT * FROM shipsite_pay_orders WHERE id = ? OR session_id = ?").bind(sessionId, sessionId).first()
+      : null;
+    if (order && String(order.status) === "complete") {
+      return redirect("/pricing/?purchased=1", 303);
+    }
+    if (isBrowserNav(request)) return redirect("/pricing/?checkout=pending", 302);
+    return json({ status: "pending", plan: null, paid: false }, 200);
+  }
+
+  if (path === "webhook" && method === "POST") {
+    if (!paymentKeysBound(env)) return json({ error: "payments_not_connected" }, 503);
+    return handleStripeWebhook(request, env);
+  }
+
+  if (path === "portal" && method === "GET") {
+    if (!paymentKeysBound(env)) {
+      if (isBrowserNav(request)) return redirect("/pricing/", 302);
+      return json({ error: "payments_not_connected" }, 503);
+    }
+    const session = await requireSession(request, env);
+    if (!session) {
+      if (isBrowserNav(request)) {
+        return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
+      }
+      return json({ error: "unauthorized" }, 401);
+    }
+    return startStripePortal(request, env, session);
+  }
+
+  return json({ error: "not_found" }, 404);
+}
+
+async function startStripeCheckout(request, env, session, planId, url) {
+  const secret = stripeSecret(env);
+  const origin = url.origin;
+  const found = await fetch(
+    `https://api.stripe.com/v1/prices/search?query=metadata['shipsite_tier_id']:'${encodeURIComponent(planId)}'&active=true&limit=1`,
+    { headers: { Authorization: `Bearer ${secret}` } },
+  );
+  if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);
+  const prices = await found.json();
+  const price = prices?.data?.[0];
+  if (!price) return json({ error: "products_not_configured", plan: planId }, 503);
+  const body = new URLSearchParams({
+    mode: "subscription",
+    "line_items[0][price]": price.id,
+    "line_items[0][quantity]": "1",
+    client_reference_id: session.user_sub,
+    success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/pricing/`,
+    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "metadata[shipsite_tier_id]": planId,
+    "metadata[user_sub]": session.user_sub,
+    "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "subscription_data[metadata][shipsite_tier_id]": planId,
+  });
+  const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: body.toString(),
+  });
+  if (!created.ok) return json({ error: "payments_session_failed" }, 502);
+  const checkout = await created.json();
+  if (env.DB) {
+    await env.DB
+      .prepare(
+        `INSERT INTO shipsite_pay_orders (id, tier_id, user_sub, provider, session_id, status, created_at, updated_at)
+         VALUES (?, ?, ?, 'stripe', ?, 'pending', ?, ?)
+         ON CONFLICT(id) DO NOTHING`,
+      )
+      .bind(randomHex(12), planId, session.user_sub, checkout.id, nowIso(), nowIso())
+      .run();
+  }
+  return redirect(checkout.url, 303);
+}
+
+async function startStripePortal(request, env, session) {
+  const secret = stripeSecret(env);
+  const order = await env.DB
+    .prepare(
+      "SELECT provider_customer_id FROM shipsite_pay_orders WHERE user_sub = ? AND provider_customer_id IS NOT NULL ORDER BY updated_at DESC LIMIT 1",
+    )
+    .bind(session.user_sub)
+    .first();
+  if (!order?.provider_customer_id) return json({ error: "no_subscription" }, 404);
+  const created = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      customer: String(order.provider_customer_id),
+      return_url: `${new URL(request.url).origin}/pricing/`,
+    }).toString(),
+  });
+  if (!created.ok) return json({ error: "payments_portal_failed" }, 502);
+  const portal = await created.json();
+  return redirect(portal.url, 303);
+}
+
+async function handleStripeWebhook(request, env) {
+  const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || null;
+  const raw = await request.text();
+  const signatureHeader = request.headers.get("stripe-signature") ?? "";
+  if (!secret) return json({ error: "webhook_not_configured" }, 503);
+  const parts = Object.fromEntries(
+    signatureHeader.split(",").map((piece) => piece.split("=").map((s) => s.trim())).filter((p) => p.length === 2),
+  );
+  const timestamp = parts["t"];
+  const expected = await hmacSha256Hex(secret, `${timestamp}.${raw}`);
+  if (!timestamp || !parts["v1"] || !timingSafeEqual(parts["v1"], expected)) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let event;
+  try {
+    event = JSON.parse(raw);
+  } catch {
+    return json({ error: "invalid_payload" }, 400);
+  }
+  const type = String(event?.type ?? "");
+  const object = event?.data?.object ?? {};
+  if (env.DB) {
+    if (type === "checkout.session.completed") {
+      const tier = String(object?.metadata?.shipsite_tier_id ?? object?.client_reference_id ?? "");
+      const userSub = object?.metadata?.user_sub ? String(object.metadata.user_sub) : null;
+      if (TIERS[tier] && tier !== "free") {
+        const now = nowIso();
+        await env.DB
+          .prepare(
+            `INSERT INTO shipsite_pay_orders
+             (id, tier_id, user_sub, customer_email, provider, provider_customer_id, session_id, status, amount_usd, created_at, updated_at)
+             VALUES (?, ?, ?, ?, 'stripe', ?, ?, 'complete', ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET status = 'complete', updated_at = excluded.updated_at,
+               provider_customer_id = excluded.provider_customer_id, amount_usd = excluded.amount_usd`,
+          )
+          .bind(
+            String(object?.id ?? randomHex(12)),
+            tier,
+            userSub,
+            object?.customer_details?.email ? String(object.customer_details.email) : null,
+            object?.customer ? String(object.customer) : null,
+            String(object?.id ?? ""),
+            typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
+            now,
+            now,
+          )
+          .run();
+      }
+    } else if (type === "customer.subscription.deleted") {
+      const sessionId = object?.metadata?.checkout_session ? String(object.metadata.checkout_session) : null;
+      await env.DB
+        .prepare("UPDATE shipsite_pay_orders SET status = 'canceled', updated_at = ? WHERE session_id = ?")
+        .bind(nowIso(), sessionId ?? "")
+        .run();
+    } else if (type.startsWith("charge.refunded")) {
+      await env.DB
+        .prepare("UPDATE shipsite_pay_orders SET status = 'refunded', updated_at = ? WHERE session_id = ?")
+        .bind(nowIso(), String(object?.metadata?.checkout_session ?? ""))
+        .run();
+    }
+  }
+  return json({ received: true }, 200);
+}
+
+async function hmacSha256Hex(secret, message) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}

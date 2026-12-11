@@ -1,54 +1,114 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code writes for a visitor: tool labels, states, errors,
+// aria-labels, the chrome's words. Pages pass uiStringsFor(language) to client tools
+// as props; a client component never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+const en = {
+  chrome: {
+    skip: "Skip to content",
+    skipTarget: "Main content",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    navHome: "Home",
+    navMethodology: "How checks work",
+    navPricing: "Pricing",
+    navAbout: "About",
+    navContact: "Contact",
+    navPrimary: "Main",
+    cta: "Run a license check",
+    footerTitle: "Stock License Compliance Explainer Checker",
+    footerNote: "An independent reference for stock-photo license questions. Not legal advice; not affiliated with any stock provider.",
+    footerGroups: {
+      tool: {
+        heading: "Tool",
+        links: [
+          { label: "Run a license check", href: "/#checker" },
+          { label: "How checks work", href: "/methodology/" },
+          { label: "Pricing", href: "/pricing/" },
+        ],
+      },
+      site: {
+        heading: "Site",
+        links: [
+          { label: "About", href: "/about/" },
+          { label: "Contact", href: "/contact/" },
+        ],
+      },
+      legal: {
+        heading: "Legal",
+        links: [
+          { label: "Privacy policy", href: "/privacy/" },
+          { label: "Terms of use", href: "/terms/" },
+          { label: "Cookie policy", href: "/cookies/" },
+          { label: "Refund policy", href: "/refund/" },
+        ],
+      },
+    },
+  },
+  tool: {
+    regionLabel: "License check",
+    formLabel: "Describe this image and its planned use",
+    fields: {
+      provider: "Stock provider",
+      license: "License tier",
+      editorial: "Editorial label on the image",
+      use: "Planned use",
+      rights: "Permissions for people and places in the image",
+      modification: "Changes you plan to make",
+      competition: "What the service around it is",
+      authority: "Client purchase authority",
+      version: "Applicable agreement confirmed",
+    },
+    fieldHints: {
+      provider: "Take the provider from the purchase record, not the file name.",
+      license: "Use what the record says, not what the subscription is called.",
+    },
+    primaryReady: "Check this use",
+    primaryWorking: "Checking…",
+    primaryNotReady: "Choose the stock provider",
+    reset: "Start over",
+    freeOf: "of 25 free checks used this month",
+    freeResetNote: "The count resets at the start of each month.",
+    resultLabel: "Your next step",
+    verdictProceed: "Proceed with the conditions",
+    verdictVerify: "Verify before you rely on this",
+    verdictReplace: "Replace this image",
+    conditionsHeading: "Conditions that apply",
+    missingHeading: "What is still missing",
+    citationsHeading: "The clause this rests on",
+    reviewedLine: "Rule reviewed {date} against the provider's official terms.",
+    staleLine: "The provider may have changed its terms since {date}. Verify on the official page before you rely on this.",
+    copy: "Copy summary",
+    copied: "Summary copied",
+    copyLabel: "Copy the check summary as text",
+    download: "Download summary (.md)",
+    downloadLabel: "Download the check summary as a markdown file",
+    moreOptions: "More conditions",
+    errorGeneric: "Something went wrong rendering this result. Adjust the inputs and check again.",
+    offerTitle: "Keep the basis for this check",
+    offerBullets: [
+      "Save 100 project records a month with the inputs, result and cited clause together",
+      "Export each record as a PDF for the client handoff",
+      "100 checks a month instead of 25",
+    ],
+    offerButton: "Save a project record — Pro $19/month",
+    offerTerms: "Cancel anytime in your account.",
+    offerSecondary: "The summary above stays free; this only adds the saved record.",
+    limitTitle: "This month's 25 free checks are used up",
+    limitFreeLabel: "Free plan",
+    limitPaidLabel: "Pro",
+    limitUnit: "checks a month",
+    limitWorkaround: "The result you already have can still be copied as text.",
+    limitButton: "Get Pro — $19/month",
+    limitTerms: "100 checks a month. Cancel anytime.",
+  },
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export type UiStrings = typeof en;
+
+const languages: Record<string, UiStrings> = { en };
+
+export function uiStringsFor(language: string | undefined): UiStrings {
+  return languages[language ?? "en"] ?? en;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
-}
+export default uiStringsFor;
