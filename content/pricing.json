@@ -5,7 +5,7 @@
   "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: freelancers on Studio, studios and agencies on Team.",
   "ctas": [
     {
-      "label": "Start Studio for $6",
+      "label": "Try Studio — $6 first month, then $12/mo",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -13,7 +13,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Start Team",
+      "label": "Start Team — $24/mo",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
