@@ -336,7 +336,7 @@ a:hover { color: var(--accent-strong); }
 /* ---------------------------------------------------------------------------
    The tool: check-license
 --------------------------------------------------------------------------- */
-.tool-section { padding-top: 24px; }
+.tool-section { padding-top: 10px; }
 .tool {
   max-width: 760px;
   margin: 0 auto;
@@ -758,7 +758,7 @@ a:hover { color: var(--accent-strong); }
    boundary list, the questions band.
 --------------------------------------------------------------------------- */
 .on-ground { color: var(--text); }
-.home-title { padding: 26px 0 14px; }
+.home-title { padding: 10px 0 10px; }
 .home-title h1 { max-width: none; font-size: clamp(26px, 3.2vw, 38px); }
 
 .tool.permit {
@@ -767,7 +767,7 @@ a:hover { color: var(--accent-strong); }
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   align-items: start;
   gap: clamp(16px, 2vw, 28px);
-  padding: clamp(16px, 2vw, 28px);
+  padding: clamp(14px, 1.5vw, 20px);
   box-shadow: 0 30px 70px rgba(3, 10, 8, 0.55);
 }
 .permit-form { display: grid; gap: 12px; align-content: start; }
@@ -821,13 +821,17 @@ a:hover { color: var(--accent-strong); }
 .permit-result {
   background: var(--surface-alt);
   border-radius: 12px;
-  padding: clamp(18px, 2.4vw, 28px);
+  padding: clamp(14px, 1.6vw, 20px);
   align-self: start;
-  min-height: 320px;
+  min-height: 300px;
 }
 .result-empty { color: var(--ink-muted); font-size: 15px; max-width: 42ch; }
 .result-waiting { font-weight: 600; }
 .verdict-block h4 { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin: 12px 0 6px; }
+/* The verdict detail scrolls inside the card so the whole loop — inputs, start,
+   result, the copy/download actions and the offer — fits one 1440x900 screen. */
+.verdict-scroll { max-height: clamp(140px, 21vh, 240px); overflow-y: auto; padding-right: 6px; }
+.permit-result > [data-shipsite-paywall] { margin-top: 12px; }
 @keyframes stamp-drop {
   from { opacity: 0; transform: scale(1.06); }
   to { opacity: 1; transform: none; }

@@ -28,7 +28,7 @@ const TIER_OF_PRODUCT: Record<string, string> = {
 type PriceDisplay = { figure: string; period: string; struck?: string; note?: string; saving?: string };
 const DISPLAY: Record<string, PriceDisplay> = {
   studio: { figure: "$6", period: "first month", struck: "$12", note: "then $12/mo", saving: "Save $6 on your first month." },
-  "studio-annual": { figure: "$10", period: "a month", note: "billed $120 yearly · save 17%", saving: "Save $24 a year compared to monthly." },
+  "studio-annual": { figure: "$10", period: "a month", note: "billed $120 yearly · save 17%", saving: "Monthly for a year costs $144 — this is one $120 payment." },
   team: { figure: "$24", period: "a month", saving: "Annual saves $48 a year." },
   "team-annual": { figure: "$20", period: "a month", note: "billed $240 yearly · save 17%", saving: "Save $48 a year compared to monthly." },
 };

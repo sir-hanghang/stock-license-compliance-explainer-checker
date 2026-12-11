@@ -7,7 +7,7 @@
 // support page stays linkable. Account controls sit after the grouped navigation.
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -24,6 +24,27 @@ function isCurrent(path: string, href: string): boolean {
 
 import { AccountArea, useAccount } from "@/components/AccountArea";
 import { SiteEvents } from "../SiteEvents";
+import { track } from "../../lib/shipsite-events";
+
+// The site reports the buyer's own key event where it happens: a press of any
+// buy control (data-shipsite-checkout) reports "checkout" to the Worker at
+// once, so the navigation to the payment platform cannot swallow it. The
+// tool's task_start/task_complete/export are reported in the tool itself.
+function watchCheckout(): void {
+  const w = window as any;
+  if (w.__siteCheckoutWatch) return;
+  w.__siteCheckoutWatch = true;
+  document.addEventListener(
+    "click",
+    (event) => {
+      const el = (event.target as Element | null)?.closest?.("[data-shipsite-checkout]");
+      if (!el) return;
+      const plan = el.getAttribute("data-product");
+      track("checkout", plan ? { plan } : {});
+    },
+    true,
+  );
+}
 
 export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
@@ -31,6 +52,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
   const strings = uiStringsFor(config.language);
   const account = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { watchCheckout(); }, []);
 
   return (
     <header className="site-header">

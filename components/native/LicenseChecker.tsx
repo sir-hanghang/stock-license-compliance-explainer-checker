@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { OfferCard, type PaywallOffer } from "../Paywall";
+import { track } from "../../lib/shipsite-events";
 import {
   checkLicense,
   type CheckInput,
@@ -177,6 +178,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
       document.getElementById("check-planned-use")?.focus();
       return;
     }
+    track("task_start", { tool: "license-check" });
     setPhase("working");
   }
 
@@ -186,10 +188,13 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
     if (phase !== "working") return;
     const timer = window.setTimeout(() => {
       try {
-        setResult(checkLicense(valuesRef.current as unknown as CheckInput));
+        const checked = checkLicense(valuesRef.current as unknown as CheckInput);
+        setResult(checked);
+        track("task_complete", { tool: "license-check", verdict: checked.verdict });
       } catch {
         setResult(null);
         setPhase("failed");
+        track("task_error", { tool: "license-check", reason: "check_failed" });
         return;
       }
       setPhase("done");
@@ -221,11 +226,13 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
       "planned-use": "merchandise",
       notes: s.tool.exampleNotes,
     });
+    track("task_start", { tool: "license-check", example: true });
     setPhase("working");
   }
 
   function copySummary() {
     if (!resultText) return;
+    track("export", { format: "copy" });
     const markCopied = () => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -321,6 +328,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
           >
             <p className={`verdict verdict-${result.verdict}`}>{verdictWord}</p>
             <h3 className="extract-headline">{result.headline}</h3>
+            <div className="verdict-scroll">
             {result.conditions?.length ? (
               <>
                 <h4>{s.tool.conditionsHeading}</h4>
@@ -354,6 +362,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
                 </ol>
               </>
             ) : null}
+            </div>
             <p className="reviewed-line">{s.tool.reviewedLine.replace("{date}", result.reviewed)}</p>
             <div className="result-actions">
               <button
@@ -365,7 +374,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
                 {copied ? s.tool.copied : s.tool.copy}
               </button>
               {downloadHref ? (
-                <a className="download-link" href={downloadHref} download="license-check-summary.md">
+                <a className="download-link" href={downloadHref} download="license-check-summary.md" onClick={() => track("export", { format: "md" })}>
                   {s.tool.download}
                 </a>
               ) : null}
@@ -373,6 +382,7 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
           </div>
           {offer ? (
             <OfferCard
+              compact
               moment="result"
               offer={offer}
               title={s.tool.offerTitle}

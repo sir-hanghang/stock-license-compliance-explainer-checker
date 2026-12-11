@@ -200,11 +200,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, look2 }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; look2?: Record<string, CSSProperties> }) {
+  const card = look2 ?? look;
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
-      {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={card.button}>{offer.button}</a>
+      {offer.terms ? <p style={card.terms}>{offer.terms}</p> : null}
     </>
   );
 }
@@ -222,19 +223,30 @@ export type OfferCardProps = Marks & {
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
+  /** Tighter card for use inside a result area that must stay on one screen. */
+  compact?: boolean;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+const compactLook = {
+  card: { ...look.card, gap: "8px", padding: "14px 16px" },
+  title: { ...look.title, fontSize: "1.05rem" },
+  button: { ...look.button, minHeight: "44px", padding: "10px 16px", fontSize: "1rem" },
+  terms: { ...look.terms, fontSize: "0.8125rem" },
+  aside: { ...look.aside, fontSize: "0.8125rem" },
+} satisfies Record<string, CSSProperties>;
+
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, compact = false, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
+  const look2 = compact ? compactLook : look;
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look2.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
-      {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      <Checkout moment={moment} offer={offer} marks={marks} look2={compact ? compactLook : undefined} />
+      {workaround?.trim() ? <p style={look2.aside}>{workaround}</p> : null}
     </section>
   );
 }
