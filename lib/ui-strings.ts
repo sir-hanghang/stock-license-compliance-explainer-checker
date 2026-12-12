@@ -94,6 +94,7 @@ const en = {
   home: {
     faqHeading: "Questions people ask first",
     backToTool: "Check compliance",
+    rulesUpdated: "Rules last updated",
   },
   contact: {
     formLabel: "Send a message to the operator",

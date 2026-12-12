@@ -783,6 +783,11 @@ a:hover { color: var(--accent-strong); }
   padding: clamp(14px, 1.5vw, 20px);
   box-shadow: 0 30px 70px rgba(3, 10, 8, 0.55);
 }
+/* The card's inside sits closer to its edge on desktop so the tool's content
+   shares the page's one left edge (the container edge) like the blocks below. */
+@media (min-width: 921px) {
+  .tool.permit { padding: clamp(14px, 1.5vw, 20px) 10px; }
+}
 .permit-form { display: grid; gap: 12px; align-content: start; }
 .permit-form .field > label { font-size: 15px; }
 .notes-fold summary {

@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import LicenseChecker from "./LicenseChecker";
 import { Markdown } from "./Markdown";
+import { RULE_REVIEWED } from "../../lib/license-docs";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
@@ -110,6 +111,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
           <div className="container">
             <LicenseChecker strings={strings} />
+            <p className="reviewed-line">
+              {s.rulesUpdated} <time dateTime={RULE_REVIEWED}>{RULE_REVIEWED}</time>
+            </p>
           </div>
         </section>
         <div className="container tool-follow">
