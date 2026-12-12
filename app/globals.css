@@ -627,6 +627,11 @@ a:hover { color: var(--accent-strong); }
 .prose p:last-child { margin-bottom: 0; }
 .prose a { color: var(--accent); font-weight: 600; }
 .doc-section + .doc-section { margin-top: var(--space-section); }
+/* One section rhythm site-wide: every section's own content sits one token
+   under its edge, as .section and the notice/provider bands already do.
+   Painted bands override with their own padding; the inter-section margin
+   above still spaces the painted boxes. */
+.doc-section { padding-block-start: var(--space-section); }
 
 /* Policy documents: the policy as a document sheet, an on-this-page index
    beside the longer ones on desktop. */
@@ -965,7 +970,10 @@ a:hover { color: var(--accent-strong); }
 #billing-annual:checked ~ .plans-grid .plan-set--monthly { display: none; }
 #billing-monthly:checked ~ .plans-grid .plan-set--annual { display: none; }
 
-.pricing-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pricing-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* The free tier is the short card: it leads above the two paid columns and
+   spans their width, so the grid never leaves it an empty column beside them. */
+.plan-column--free { grid-column: 1 / -1; }
 .plan-column { display: flex; flex-direction: column; }
 .plan-column--studio {
   border: 3px solid var(--accent); border-radius: var(--radius);
