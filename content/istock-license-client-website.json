@@ -1,0 +1,102 @@
+{
+  "title": "iStock License for a Client Website: Check Before Handoff",
+  "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
+  "h1": "iStock License for a Client Website: Is Yours Enough?",
+  "heroText": "You licensed the image, built the site, and now the handoff question decides the answer: does your iStock license cover delivery to a client website, and what does the client need on their side? Run the preset check below — free, no sign-up — and read the conditions, sources and next step before you deliver.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-standard-covers",
+      "title": "What the standard license allows on a client website",
+      "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. The client's own use is a separate question from your design work: what your license lets you deliver is not automatically what lets the client keep using, reusing or moving that image after delivery. One marking overrides both questions: an image licensed for editorial use only cannot take commercial placement anywhere on the client's site, whatever license level it sits on."
+    },
+    {
+      "id": "client-authorization",
+      "title": "Confirm who the license covers before you hand off",
+      "body": "Delivery to a client website can rest on your own purchase, but only through the client-use conditions — and those depend on two things you can verify: whether you purchased the image on the client's behalf, and whether you have the authority to bind the client to the license terms. Before handoff, collect the evidence that shows both.",
+      "items": [
+        {
+          "title": "The purchase was made on the client's behalf",
+          "body": "The invoice or order should identify the client's project, not just your studio. Keep the purchase record attached to the project file."
+        },
+        {
+          "title": "Written authority to bind the client",
+          "body": "A contract clause or a short written confirmation that the client accepts the image being licensed under your account and on the terms of the license agreement."
+        },
+        {
+          "title": "The client knows which terms apply",
+          "body": "Hand over the license terms in effect for the order, so the client can see what their website may and may not do with the image."
+        }
+      ]
+    },
+    {
+      "id": "purchase-account",
+      "title": "Whose account bought it decides whose rights apply",
+      "body": "The purchase account and its license history determine whose rights cover the image. If the client's own account made the purchase, their license governs the handoff and yours is beside the point — check which account appears on the order before you assume anything else. One distinction trips studios most often: transferring the stand-alone original file, such as the full-resolution image outside your design, carries seat restrictions that embedding the image inside the website design does not. Delivering the site is one thing; handing over the raw file is another, and the license treats them differently."
+    },
+    {
+      "id": "extended-triggers",
+      "title": "When the standard license is not enough",
+      "body": "Some uses that reach a client website brief are outside the standard license entirely. The site's rules cover these extended-license triggers — if the plan includes one, the standard level will not carry the delivery:",
+      "items": [
+        {
+          "title": "Merchandise for resale",
+          "body": "Physical goods the image appears on that the client or anyone else intends to sell — the standard license does not cover them; the extended level does."
+        },
+        {
+          "title": "Other stand-alone file uses",
+          "body": "Deliveries where the image itself is the product, distributed as a stand-alone file rather than inside a design — these also call for the extended license."
+        }
+      ]
+    },
+    {
+      "id": "checker",
+      "title": "Run the client-website check",
+      "body": "The checker is pre-filled for this page: provider iStock, license level standard, planned use delivery on a client website. One step matches your situation to the published terms and returns the conditions, the official sources behind them, and the next action — including which client authorization to confirm or obtain. It runs free, without an account, and nothing about your project leaves your browser.",
+      "items": [
+        {
+          "title": "Where the free check stops",
+          "body": "The checker cannot see your order history and cannot confirm your client's authorization on its own — it tells you which record or written confirmation to obtain, and you collect it."
+        },
+        {
+          "title": "What the paid tier adds",
+          "body": "A subscription saves each check as a versioned project record for review and client handoff. The check itself stays free either way."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-result",
+      "title": "Reading the result",
+      "body": "Every conclusion names the clause it rests on and the next action, in one of three forms. One caveat applies to all three: the conclusion follows the terms in effect for the original order, not today's public pages — an older download may sit under different wording. The [methodology page](/methodology/) explains how each rule is sourced and dated.",
+      "items": [
+        {
+          "title": "Proceed",
+          "body": "The use fits, under the conditions shown. Keep the cited sources and conditions with the project so the handoff carries its own evidence."
+        },
+        {
+          "title": "Replace",
+          "body": "The license level or the editorial-only marker blocks the planned use. Swapping the image is faster than restructuring the delivery."
+        },
+        {
+          "title": "Verify",
+          "body": "A fact is missing — the result names which purchase record, agreement version or client authorization to obtain before treating the use as covered."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Check, then hand off",
+      "body": "The whole question fits in one run. [Run the check](#checker) above, read the conditions it cites, and deliver with the evidence attached."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the check cover video or audio clips?",
+      "answer": "No. The checker covers static images from Adobe Stock and iStock; moving media and audio sit under different agreements the tool does not match."
+    },
+    {
+      "question": "Is the result a legal opinion?",
+      "answer": "No. The checker restates published license terms with their sources and dates so you can act and show your reasoning; it does not guarantee compliance and is not affiliated with any stock provider."
+    }
+  ]
+}

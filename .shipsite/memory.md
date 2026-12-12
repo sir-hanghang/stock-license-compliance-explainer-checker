@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-12 · Section vertical rhythm is one token: --space-section: 56px in app/globals.css, used by .section, .doc-section + .doc-section, .faq-band, .provider-band/.notice-band — never hard-code section paddings or introduce a per- — why: QA found /pricing sat 28px under sections vs 56px on / (finding site-consistency); the token unifies them and fixed A18. (from run_d6fea9ad-aa4)
 - 2026-12-11 · 保留原型的图库选项，但 Adobe Stock 与 iStock 必须能直接选择；只有核实适用条款的分支才能建议继续。 — why: 首页的广告与客户交接案例依赖可识别的图库和许可；选“其他”会丢失匹配依据。 (from run_7294e45f-396-design)
 
 ## Open issues

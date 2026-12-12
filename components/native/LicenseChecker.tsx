@@ -125,8 +125,20 @@ function Field({ id, value, label, options, onChange }: {
   );
 }
 
-export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
-  const [values, setValues] = useState(DEFAULTS);
+export type CheckerPreset = Partial<Record<SelectField, string>> & { notes?: string };
+
+export default function LicenseChecker({
+  strings: s,
+  preset,
+}: {
+  strings: UiStrings;
+  // A landing variant pre-fills the four answers for its own case; the
+  // visitor can still change every field. The home page passes nothing.
+  preset?: CheckerPreset;
+}) {
+  const [values, setValues] = useState(() =>
+    preset ? { ...DEFAULTS, ...preset, notes: preset.notes ?? "" } : DEFAULTS,
+  );
   const [phase, setPhase] = useState<"idle" | "working" | "done" | "failed">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [copied, setCopied] = useState(false);

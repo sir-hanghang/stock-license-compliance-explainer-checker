@@ -268,6 +268,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/istock-license-client-website/",
+      "contentKey": "istock-license-client-website",
+      "role": "landing_variant",
+      "title": "iStock License for a Client Website: Check Before Handoff",
+      "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
+      "index": true,
+      "navLabel": "iStock client website",
+      "lastModified": "2026-12-12",
+      "canonical": "/istock-license-client-website/"
     }
   ],
   "nav": [
@@ -282,6 +293,10 @@
     {
       "label": "Methodology",
       "href": "/methodology/"
+    },
+    {
+      "label": "iStock client website",
+      "href": "/istock-license-client-website/"
     }
   ],
   "navGroups": [],
