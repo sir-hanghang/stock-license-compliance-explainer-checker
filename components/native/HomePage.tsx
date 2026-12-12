@@ -143,9 +143,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
         <div className="container closing">
-          <p className="closing-line">
-            <a href="#checker">{s.backToTool}</a>
-          </p>
+          <p className="closing-line">One more image to clear before the client sees it? The checker waits at the top of this page.</p>
+          <a className="cta-button" href="#checker">{s.backToTool}</a>
         </div>
       </main>
       <SiteFooter config={config} />

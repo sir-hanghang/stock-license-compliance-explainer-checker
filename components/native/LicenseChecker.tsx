@@ -283,17 +283,6 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
             onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
           />
         ))}
-        <details className="notes-fold">
-          <summary>{s.tool.notesToggle}</summary>
-          <textarea
-            id="check-notes"
-            data-tool-input="notes"
-            rows={3}
-            value={values.notes}
-            placeholder={s.tool.notesPlaceholder}
-            onChange={(event) => setValues((current) => ({ ...current, notes: event.target.value }))}
-          />
-        </details>
         <button
           type="submit"
           className={`primary-action${ready && !working ? "" : " is-not-ready"}`}
@@ -304,15 +293,27 @@ export default function LicenseChecker({ strings: s }: { strings: UiStrings }) {
           {working ? s.tool.primaryWorking : ready ? s.tool.primaryReady : s.tool.primaryNotReady}
         </button>
         <p className="free-line">{s.tool.freeLine}</p>
-        <p className="reset-line">
-          <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
-        </p>
-        <p className="example-line">
-          <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
-            {s.tool.exampleLabel}
-          </button>
-        </p>
-        <p className="example-credit" data-shipsite-example-credit>{s.tool.exampleCredit}</p>
+        <details className="notes-fold more-options">
+          <summary>{s.tool.moreOptions}</summary>
+          <label className="notes-label" htmlFor="check-notes">{s.tool.notesToggle}</label>
+          <textarea
+            id="check-notes"
+            data-tool-input="notes"
+            rows={3}
+            value={values.notes}
+            placeholder={s.tool.notesPlaceholder}
+            onChange={(event) => setValues((current) => ({ ...current, notes: event.target.value }))}
+          />
+          <p className="reset-line">
+            <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
+          </p>
+          <p className="example-line">
+            <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
+              {s.tool.exampleLabel}
+            </button>
+          </p>
+          <p className="example-credit" data-shipsite-example-credit>{s.tool.exampleCredit}</p>
+        </details>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
       <div className="permit-result" aria-live="polite">

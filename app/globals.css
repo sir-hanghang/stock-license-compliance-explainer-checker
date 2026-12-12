@@ -60,6 +60,7 @@
   --permit-accent: #0e6b48; /* deep green ink of the pale card */
   --line: #c6cfc2;
   --line-soft: #dde3da;
+  --space-section: 56px; /* one vertical rhythm for sections site-wide */
   --field-line: #6e867b; /* >=3:1 on the white field */
   --accent: #33b87e;
   --on-accent: #06231a;
@@ -277,7 +278,7 @@ a:hover { color: var(--accent-strong); }
 }
 
 /* ---- Sections ---- */
-.section { padding: 56px 0; }
+.section { padding: var(--space-section) 0; }
 .section-head { max-width: 720px; margin-bottom: 24px; }
 .section-head h2, .section > .container > h2 {
   font-size: clamp(24px, 3vw, 32px);
@@ -325,13 +326,10 @@ a:hover { color: var(--accent-strong); }
   .section { padding: 44px 0; }
 }
 
-/* Closing: back to the tool */
-.closing .closing-line { font-size: 20px; }
-.closing .closing-line a {
-  font-weight: 700;
-  font-size: 22px;
-  text-decoration-thickness: 2px;
-}
+/* Closing: back to the tool — one short section: a line, then one action
+   speaking the tool's own verb, linking to #checker. */
+.closing { display: grid; justify-items: start; gap: 14px; padding: 8px 0 var(--space-section); }
+.closing .closing-line { font-size: 20px; margin: 0; max-width: 68ch; }
 
 /* ---------------------------------------------------------------------------
    The tool: check-license
@@ -624,7 +622,7 @@ a:hover { color: var(--accent-strong); }
 .prose p { margin: 0 0 12px; }
 .prose p:last-child { margin-bottom: 0; }
 .prose a { color: var(--accent); font-weight: 600; }
-.doc-section + .doc-section { margin-top: 36px; }
+.doc-section + .doc-section { margin-top: var(--space-section); }
 
 /* Policy documents: the policy as a document sheet, an on-this-page index
    beside the longer ones on desktop. */
@@ -715,8 +713,8 @@ a:hover { color: var(--accent-strong); }
 .contact-status { margin: 0; min-height: 24px; font-size: 15px; color: var(--text-muted); }
 .contact-status.is-ok { color: var(--ok-ink); }
 .contact-status.is-error { color: var(--bad-ink); }
-.provider-band, .notice-band { background: var(--surface-alt); color: var(--ink); border-radius: var(--radius-panel); padding: 28px; max-width: 720px; }
-.provider-band { margin-top: 36px; max-width: none; }
+.provider-band, .notice-band { background: var(--surface-alt); color: var(--ink); border-radius: var(--radius-panel); padding: var(--space-section) 28px; max-width: 720px; }
+.provider-band { margin-top: var(--space-section); max-width: none; }
 
 /* Pricing: plan cards, comparison table, billing FAQ. */
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin-top: 14px; }
@@ -783,6 +781,9 @@ a:hover { color: var(--accent-strong); }
   align-items: center;
 }
 .notes-fold[open] summary { margin-bottom: 10px; }
+.notes-fold .notes-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.more-options .reset-line, .more-options .example-line { margin: 10px 0 0; }
+.more-options .example-credit { margin: 8px 0 0; }
 .notes-fold textarea {
   font: inherit;
   font-size: 16px;
@@ -870,7 +871,7 @@ a:hover { color: var(--accent-strong); }
 .quiet-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 18px; }
 .quiet-list li h3 { font-family: var(--font-body); font-size: 16px; font-weight: 700; margin: 0 0 6px; }
 
-.faq-band { padding: 56px 0; }
+.faq-band { padding: var(--space-section) 0; }
 .faq-band h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 20px; }
 .faq-item {
   background: var(--surface-alt);
@@ -952,7 +953,7 @@ a:hover { color: var(--accent-strong); }
 #billing-annual:checked ~ .plans-grid .plan-set--monthly { display: none; }
 #billing-monthly:checked ~ .plans-grid .plan-set--annual { display: none; }
 
-.pricing-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.pricing-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .plan-column { display: flex; flex-direction: column; }
 .plan-column--studio {
   border: 3px solid var(--accent); border-radius: var(--radius);

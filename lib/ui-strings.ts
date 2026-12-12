@@ -60,7 +60,7 @@ const en = {
     reset: "Reset",
     freeLine: "Checks are free — Studio is what keeps the record.",
     resultLabel: "The verdict",
-    resultEmpty: "Run a check and the verdict lands here: the call, the clause it rests on, what to confirm next, and the date the rules were reviewed.",
+    resultEmpty: "Run a check and the verdict lands here: the call, the clause behind it, and what to confirm next.",
     verdictProceed: "Proceed",
     verdictVerify: "Verify",
     verdictReplace: "Replace",
@@ -79,7 +79,8 @@ const en = {
     errorGeneric: "Something went wrong rendering this result. Adjust the inputs and check again.",
     exampleLabel: "Try a worked example",
     exampleNotes: "Client asked for a 200-unit mug run; no model release on file.",
-    exampleCredit: "Worked example: an iStock standard-license photo printed on mugs for resale.",
+    exampleCredit: "Worked example: an iStock photo on mugs for resale.",
+    moreOptions: "More options",
     offerTitle: "Keep this check as a dated record",
     offerBullets: [
       "50 saved license records with their citations",
@@ -92,7 +93,7 @@ const en = {
   },
   home: {
     faqHeading: "Questions people ask first",
-    backToTool: "Check a license",
+    backToTool: "Check compliance",
   },
   contact: {
     formLabel: "Send a message to the operator",
