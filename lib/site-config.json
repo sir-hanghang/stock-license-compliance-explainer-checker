@@ -42,7 +42,7 @@
       "copyContractRef": "copy:961cdc04165d1b434c0e23dba5b269f0dbf2fc02948d2be9262f831a02cf359d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
@@ -1144,6 +1144,7 @@
     }
   ],
   "footerNote": "Stock License Compliance Explainer Checker is independent and not affiliated with Adobe, iStock, Getty Images or Shutterstock. Results are readings of published license terms, not legal advice.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-G5QY0LVPBJ",
     "plausible": {
