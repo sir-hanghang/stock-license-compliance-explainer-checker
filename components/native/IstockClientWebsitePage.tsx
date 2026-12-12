@@ -69,10 +69,10 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
           <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
               <h2>{checker.title}</h2>
+              <LicenseChecker strings={strings} preset={PRESET} />
               <div className="prose">
                 <Markdown text={checker.body} />
               </div>
-              <LicenseChecker strings={strings} preset={PRESET} />
               <ul className="quiet-list">
                 {(checker.items ?? []).map((item) => (
                   <li key={item.title}>
