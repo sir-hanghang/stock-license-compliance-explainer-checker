@@ -112,6 +112,7 @@ const en = {
   pricing: {
     recommended: "Recommended",
     freeCta: "Use the free checker",
+    pricesUpdated: "Prices last reviewed",
     toggleMonthly: "Monthly",
     toggleAnnual: "Annual",
     toggleSave: "save 17%",
