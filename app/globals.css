@@ -382,17 +382,21 @@ a:hover { color: var(--accent-strong); }
 }
 
 .more-options { margin-top: 18px; }
+/* The advanced-options fold opens from the quiet look (underlined text),
+   the site's third button look — never a second boxed button beside the
+   primary. */
 .more-options > summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 2px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text);
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  color: inherit;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   list-style: none;
 }
@@ -407,8 +411,8 @@ a:hover { color: var(--accent-strong); }
   transition: transform 120ms ease;
 }
 .more-options[open] > summary::after { transform: rotate(-135deg); }
-.more-options > summary:hover { background: var(--surface-alt); }
-.more-options[open] > summary { background: var(--accent-soft); border-color: var(--accent-line); }
+.more-options > summary:hover { color: var(--accent-ink); }
+.more-options[open] > summary { color: var(--accent-ink); }
 .more-options .fields-grid { margin-top: 18px; }
 
 .primary-action {
@@ -661,15 +665,21 @@ a:hover { color: var(--accent-strong); }
 .steps-doc.step-doc--verdict li:nth-child(3) h3::before { background: var(--ok); }
 
 /* About: the boundary and the operator side by side; the page's one action. */
+/* Primary look: the accent pill. One geometry, so controls side by side
+   (the pricing lede's two calls to action) are one height. */
 .cta-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
   padding: 12px 22px;
   background: var(--accent);
   color: var(--on-accent);
   border: 2px solid var(--accent);
   border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.2;
   font-weight: 700;
   text-decoration: none;
   transition: background-color 120ms ease;
@@ -913,11 +923,13 @@ a:hover { color: var(--accent-strong); }
    ----------------------------------------------------------------------- */
 .pricing-lede { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .pricing-lede .lede { flex: 1 1 420px; margin: 0; }
+/* Secondary look: the outline. Same geometry as the primary, so a lede
+   band can pair them at one height. */
 .cta-ghost {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 12px 22px; border-radius: var(--radius-control);
   border: 2px solid rgba(244, 246, 241, 0.5); color: var(--surface);
-  font-weight: 700; font-size: 16px; text-decoration: none;
+  font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none;
 }
 .cta-ghost:hover { border-color: var(--surface); background: rgba(244, 246, 241, 0.08); }
 .cta-ghost:active { background: rgba(244, 246, 241, 0.14); }
@@ -977,11 +989,11 @@ a:hover { color: var(--accent-strong); }
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; margin-top: auto; padding: 12px 22px;
   border-radius: var(--radius-control); font-weight: 700; font-size: 16px;
-  text-decoration: none;
+  line-height: 1.2; text-decoration: none;
 }
-.plan-cta--filled { background: var(--accent); color: var(--on-accent); }
-.plan-cta--filled:hover { background: var(--accent-hover, #2aa66f); }
-.plan-cta--filled:active { background: var(--accent-active, #248f5f); }
+.plan-cta--filled { background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: 999px; }
+.plan-cta--filled:hover { background: var(--accent-strong); }
+.plan-cta--filled:active { background: var(--accent-deep); }
 .plan-cta--outline { border: 2px solid rgba(28, 43, 36, 0.45); color: var(--text); }
 .plan-cta--outline:hover { border-color: var(--text); background: rgba(28, 43, 36, 0.06); }
 .plan-cta--outline:active { background: rgba(28, 43, 36, 0.12); }
