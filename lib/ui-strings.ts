@@ -6,8 +6,10 @@ const en = {
   chrome: {
     skip: "Skip to content",
     skipTarget: "Main content",
-    menuOpen: "Open menu",
-    menuClose: "Close menu",
+    menuOpen: "Menu",
+    menuClose: "Close",
+    menuOpenLabel: "Open menu",
+    menuCloseLabel: "Close menu",
     navHome: "Home",
     navMethodology: "How checks work",
     navPricing: "Pricing",
@@ -90,6 +92,8 @@ const en = {
     faqHeading: "Questions people ask first",
   },
   contact: {
+    nameLabel: "Your name",
+    namePlaceholder: "Alex Doe",
     formLabel: "Send a message to the operator",
     messageLabel: "Your message",
     messagePlaceholder: "Describe the check, the charge or the data involved.",
@@ -117,6 +121,7 @@ const en = {
   },
   doc: {
     onThisPage: "On this page",
+    faqLabel: "Questions about the check",
   },
   methodPage: {
     closeLine: "Run these rules yourself on the image you are about to license.",

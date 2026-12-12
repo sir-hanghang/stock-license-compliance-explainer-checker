@@ -26,6 +26,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     const form = event.currentTarget;
     const data = new FormData(form);
     const payload = {
+      name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       message: String(data.get("message") ?? ""),
       path: "/contact/",
@@ -75,6 +76,16 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         />
       </div>
       <div className="field">
+        <label htmlFor="contact-name">{s.nameLabel}</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          placeholder={s.namePlaceholder}
+        />
+      </div>
+      <div className="field">
         <label htmlFor="contact-email">{s.emailLabel}</label>
         <input
           id="contact-email"
@@ -102,11 +113,13 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <div className="title-band">
             <h1>{content.h1}</h1>
           </div>
-          <div className="section-head lede-band">
-            <Markdown text={content.heroText} className="lede" />
-          </div>
+          {content.heroText ? (
+            <div className="section-head lede-band">
+              <Markdown text={content.heroText} className="lede" />
+            </div>
+          ) : null}
           {(content.sections ?? []).map((section) =>
-            section.id === "what-to-write" ? (
+            section.id === "write-about" ? (
               <section key={section.id} id={section.id} className="doc-section contact-block">
                 <div className="section-head">
                   <h2>{section.title}</h2>

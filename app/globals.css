@@ -202,6 +202,17 @@ a:hover { color: var(--accent-strong); }
   max-width: 340px;
 }
 .desktop-account { margin-inline-start:auto; }
+/* The not-ready sign-in reads as a quiet line at the header's end, not a
+   competing button (one-path on the tool's first screen). */
+.desktop-account button[data-shipsite-google-login]:disabled {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--text-muted) !important;
+  font-size: 14px !important;
+  cursor: default;
+}
 .site-nav {
   display: flex;
   align-items: center;
@@ -276,7 +287,8 @@ a:hover { color: var(--accent-strong); }
   /* Phone widths: the wordmark steps down so brand and menu share one row
      without horizontal overflow — it stays visible, an icon-only bar reads
      unfinished. */
-  .brand-name { font-size: 15px; max-width: 170px; }
+  .brand-name { font-size: 15px; white-space: nowrap; max-width: none; }
+  .menu-button { font-size: 14px; white-space: nowrap; padding: 6px 12px; }
 }
 
 @media (max-width: 640px) {
@@ -535,11 +547,14 @@ a:hover { color: var(--accent-strong); }
   margin: 6px 0 0;
   background: var(--surface);
   border-radius: var(--radius-control);
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-size: 13.5px;
   line-height: 1.45;
   color: var(--ink);
 }
+.clause-label { font-weight: 700; font-size: 12.5px; color: var(--ink-muted); }
+.clause p { margin: 0; }
+.clause p + p { margin-top: 4px; }
 .conditions li, .citations li { font-size: 14.5px; line-height: 1.45; }
 .citations a { font-weight: 600; }
 .reviewed-line, .stale-line {
@@ -610,6 +625,8 @@ a:hover { color: var(--accent-strong); }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 5px;
+  margin: 0 -5px;
   color: var(--text);
   text-decoration: none;
   font-size: 15px;
@@ -742,7 +759,7 @@ a:hover { color: var(--accent-strong); }
 .plan-card--featured { background: var(--accent-soft); border: 2px solid var(--accent-line); }
 /* In flow at the card's top so no text ever sits above the box it belongs to. */
 .plan-flag { position: static; justify-self: start; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; border-radius: var(--radius-control); padding: 4px 12px; margin: 0; }
-.plan-card h3 { font-family: var(--font-body); font-size: 17px; font-weight: 700; margin: 4px 0 0; }
+.plan-card h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin: 2px 0 0; letter-spacing: -0.01em; }
 .plan-price { margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .plan-figure { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.5px; }
 .plan-unit { color: var(--ink-muted); font-size: 16px; font-weight: 600; }
@@ -784,11 +801,11 @@ a:hover { color: var(--accent-strong); }
    boundary list, the questions band.
 --------------------------------------------------------------------------- */
 .on-ground { color: var(--text); }
-.home-title { padding: 26px 0 12px; }
+.home-title { padding: 20px 0 10px; }
 /* The frozen h1 is the one compact headline line the approved drawing puts
    over the tool (clamp 26–34px, the display serif, about 30ch wide). */
 .home-title h1 {
-  max-width: 30ch;
+  max-width: 38ch;
   font-family: var(--font-display);
   font-size: clamp(26px, 2.6vw, 34px);
   font-weight: 600;
@@ -874,7 +891,7 @@ a:hover { color: var(--accent-strong); }
 .progress-fill { background: var(--accent); border-radius: 999px; height: 100%; transition: width 80ms linear; }
 @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
 .result-waiting { font-weight: 600; }
-.verdict-block .verdict-headline { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin: 12px 0 6px; }
+.verdict-block .verdict-headline { font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.5; margin: 12px 0 6px; color: var(--ink); }
 /* The verdict detail scrolls inside the card so the whole loop — inputs, start,
    result, the copy/download actions and the offer — fits one 1440x900 screen. */
 .verdict-scroll { max-height: clamp(150px, 30vh, 300px); overflow-y: auto; padding-right: 6px; }
@@ -1086,6 +1103,16 @@ a:hover { color: var(--accent-strong); }
 .method-figure { margin: 0; padding: 20px 20px 16px; background: var(--paper-soft, var(--surface-alt)); border-radius: var(--radius, 12px); }
 .method-figure svg { display: block; width: 100%; height: auto; }
 .method-figure figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft, var(--text-muted)); }
+.method-figure--sticky { position: sticky; top: 96px; }
+@media (max-width: 900px) { .method-figure--sticky { position: static; } }
+.doc-body.has-figure { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px; align-items: start; max-width: none; }
+.doc-body.has-figure > .prose { margin: 0; }
+.doc-body.has-figure .method-figure { margin-top: 0; }
+.method-lede .cta-line { margin: 18px 0 0; }
+.method-faq .faq-list { display: grid; gap: 26px; margin: 0; max-width: 72ch; }
+.faq-pair dt { font-weight: 700; font-size: 16px; color: var(--text); margin: 0 0 6px; }
+.faq-pair dd { margin: 0; }
+@media (max-width: 900px) { .doc-body.has-figure { grid-template-columns: 1fr; gap: 10px; } }
 .method-close { margin-top: 4px; padding: 28px; border-radius: var(--radius, 12px); background: var(--paper-soft, var(--surface-alt)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
 .method-close p { margin: 0; max-width: 44ch; line-height: 1.5; color: var(--ink, var(--ink)); }
 .title-band .about-cta { margin-top: 18px; }
@@ -1125,3 +1152,6 @@ a:hover { color: var(--accent-strong); }
   justify-content: space-between;
   margin-top: 2px;
 }
+
+/* Filled plan CTA: the ink must clear its own fill (accent ground, white ink). */
+.plan-cta--filled { color: #ffffff; }

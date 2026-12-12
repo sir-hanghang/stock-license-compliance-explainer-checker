@@ -1,9 +1,10 @@
 // How license checks work: the method page. An editorial reading layout in
-// the home's system — the title band and lede the other inner pages use,
-// then every section as a heading rail beside a content column (the first
-// section's column carries the code-drawn figure of the layered license
-// sheets a check reads), and one action at the end into the checker on the
-// home page. Sections render in content/methodology.json's array order.
+// the home's system: the title band and lede with the approved calls to
+// action, then every section as a heading rail beside a content column —
+// the six steps as a reading grid with the sticky seal figure beside them,
+// the verify cases as their own list, the hand-off section closing the
+// reading, and the questions as a definition list at the end. Sections
+// render in content/methodology.json's array order.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
@@ -14,9 +15,9 @@ import type { NativeRouteProps } from "./registry";
 // editorial restriction above, and on the top sheet the clause band that
 // decides the planned use. Drawn from the tool's matching order, not a
 // screenshot of anything.
-function SheetsFigure() {
+function SheetsFigure({ sticky }: { sticky?: boolean }) {
   return (
-    <figure className="method-figure">
+    <figure className={`method-figure${sticky ? " method-figure--sticky" : ""}`}>
       <svg viewBox="0 0 560 380" aria-hidden="true" focusable="false">
         <g stroke="#d9e8e1" strokeWidth="1.5">
           <rect x="206" y="70" width="280" height="190" rx="10" fill="#f4f9f6" />
@@ -50,7 +51,6 @@ function SheetsFigure() {
 
 export default function MethodologyPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const cta = content.ctas?.[0];
 
   return (
     <>
@@ -60,29 +60,66 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           <div className="title-band">
             <h1>{content.h1}</h1>
           </div>
-          {content.heroText ? (
-            <div className="section-head lede-band">
-              <Markdown text={content.heroText} className="lede" />
-            </div>
-          ) : null}
+          <div className="section-head lede-band method-lede">
+            <Markdown text={content.heroText} className="lede" />
+            {content.ctas?.length ? (
+              <p className="cta-line">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} href={cta.href} className={cta.primary ? "cta-button" : undefined}>
+                    {cta.label}
+                  </a>
+                ))}
+              </p>
+            ) : null}
+          </div>
           {(content.sections ?? []).map((section, i) => (
             <section className="doc-section doc-split" id={section.id} key={section.id}>
               <h2>{section.title}</h2>
-              <div className="doc-body">
+              <div className={i === 1 ? "doc-body has-figure" : "doc-body"}>
                 <div className="prose">
                   <Markdown text={section.body} />
+                  {section.steps?.length ? (
+                    <ol className="steps-doc">
+                      {section.steps.map((step) => (
+                        <li key={step.title}>
+                          <h3>{step.title}</h3>
+                          <div className="prose">
+                            <Markdown text={step.body} />
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                  {section.items?.length ? (
+                    <ul className="steps-doc cases">
+                      {section.items.map((item) => (
+                        <li key={item.title}>
+                          <h3>{item.title}</h3>
+                          <div className="prose">
+                            <Markdown text={item.body} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
-                {i === 0 ? <SheetsFigure /> : null}
+                {i === 1 ? <SheetsFigure sticky /> : null}
               </div>
             </section>
           ))}
-          {cta ? (
-            <div className="method-close">
-              <p>{strings.methodPage.closeLine}</p>
-              <a className="cta-button" href={cta.href === "/" ? "/#checker" : cta.href}>
-                {cta.label}
-              </a>
-            </div>
+          {content.faq?.length ? (
+            <section className="doc-section method-faq" id="questions" aria-label={strings.doc.faqLabel}>
+              <dl className="faq-list">
+                {content.faq.map((entry) => (
+                  <div className="faq-pair" key={entry.question}>
+                    <dt>{entry.question}</dt>
+                    <dd>
+                      <Markdown text={entry.answer} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           ) : null}
         </div>
       </main>

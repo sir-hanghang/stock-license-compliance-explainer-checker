@@ -80,6 +80,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
           className="menu-button"
           aria-expanded={menuOpen}
           aria-controls="site-menu"
+          aria-label={menuOpen ? strings.chrome.menuCloseLabel : strings.chrome.menuOpenLabel}
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? strings.chrome.menuClose : strings.chrome.menuOpen}
