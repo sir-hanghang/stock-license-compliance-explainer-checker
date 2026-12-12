@@ -58,11 +58,6 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
           <div className="title-band">
             <h1>{content.h1}</h1>
           </div>
-          {content.heroText ? (
-            <div className="section-head lede-band">
-              <Markdown text={content.heroText} className="lede" />
-            </div>
-          ) : null}
           {before.map(renderSection)}
         </div>
         {checker ? (
@@ -86,6 +81,9 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
             </div>
           </section>
         ) : null}
+        <div className="container tool-follow">
+          <Markdown text={content.heroText ?? ""} className="lede" />
+        </div>
         <div className="container">
           {after.map(renderSection)}
           {content.faq?.length ? (

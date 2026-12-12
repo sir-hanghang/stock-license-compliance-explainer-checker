@@ -60,7 +60,7 @@ const en = {
     reset: "Reset",
     freeLine: "Checks are free — Studio is what keeps the record.",
     resultLabel: "The verdict",
-    resultEmpty: "Run a check and the verdict lands here: the call, the clause behind it, and what to confirm next.",
+    resultEmpty: "Run a check and the verdict lands here.",
     verdictProceed: "Proceed",
     verdictVerify: "Verify",
     verdictReplace: "Replace",
