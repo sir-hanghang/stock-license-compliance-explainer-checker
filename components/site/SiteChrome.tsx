@@ -97,11 +97,12 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               {link.label}
             </a>
           ))}
-          {/* Signed out, the header's Sign in (always visible) is the one
-              account control, so it never appears twice (P5). Signed in, the
-              drawer repeats the account actions at a comfortable touch
-              target. */}
-          {account.status === "signed-in" ? <AccountArea layout="list" /> : null}
+          {/* The header hides the account row on a phone (one short bar:
+              brand and menu), so the drawer is the phone's only place with
+              the account controls — signed out it shows Sign in, signed in
+              the plan and actions at a comfortable touch target. On a
+              desktop the drawer never opens, so the two never both show. */}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>

@@ -1,4 +1,9 @@
 {
-  "available": [],
+  "available": [
+    "/images/entities/plan-checks.svg",
+    "/images/entities/plan-records.svg",
+    "/images/entities/plan-seats.svg",
+    "/images/entities/plan-pdf.svg"
+  ],
   "missing": []
 }

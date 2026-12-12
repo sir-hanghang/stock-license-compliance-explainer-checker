@@ -77,19 +77,19 @@ export async function handleRecords(request, env, segments, method) {
       .bind(session.user_sub, month)
       .first();
     const saved = Number(savedSoFar?.n ?? 0);
-    if (limits.saved_checks_per_month === 0) {
+    if (limits.checks_per_month === 0) {
       return json(
         { error: "quota_exhausted", detail: "tier allows 0 saved checks", plan: tier },
         403,
       );
     }
-    if (saved >= limits.saved_checks_per_month) {
+    if (saved >= limits.checks_per_month) {
       return json(
         {
           error: "rate_limited",
-          detail: "saved_checks_per_month",
+          detail: "checks_per_month",
           plan: tier,
-          limit: limits.saved_checks_per_month,
+          limit: limits.checks_per_month,
           reset_date: nextResetDate(),
         },
         429,
@@ -107,7 +107,7 @@ export async function handleRecords(request, env, segments, method) {
       {
         id,
         created_at: createdAt,
-        remaining_this_month: limits.saved_checks_per_month - saved - 1,
+        remaining_this_month: limits.checks_per_month - saved - 1,
         reset_date: nextResetDate(),
       },
       201,
@@ -133,7 +133,7 @@ export async function handleRecords(request, env, segments, method) {
         decision: safeParse(row.decision),
         created_at: row.created_at,
       })),
-      remaining_this_month: Math.max(0, limits.saved_checks_per_month - saved),
+      remaining_this_month: Math.max(0, limits.checks_per_month - saved),
       reset_date: nextResetDate(),
       plan: tier,
     });

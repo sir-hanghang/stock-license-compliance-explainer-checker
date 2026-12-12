@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-11 · 保留原型的图库选项，但 Adobe Stock 与 iStock 必须能直接选择；只有核实适用条款的分支才能建议继续。 — why: 首页的广告与客户交接案例依赖可识别的图库和许可；选“其他”会丢失匹配依据。 (from run_7294e45f-396-design)
 
 ## Open issues
+- 2026-12-12 · 首页首屏本轮已成功渲染（arrival/working/answered 三时刻，对照参考板），设计契约两次通过 check_design；渲染实测的缺陷已写回契约：表面一律用填充色阶不画 1px 描边盒、内容区无细线（细线只留给表格和表单字段）、手机页头收成一个菜单按钮且 390px 无横向滚动、working 时刻要有 role="status" 阶段行加进度条、error 时刻要画在结果面板并指向相关输入。 — why: 渲染额度已用完（renders_left 0），首页不再重画；构建与 QA 会按契约里这些写回的规范重新测量。 (from run_ca181e8e-7ec-design)
 - 2026-12-11 · 首页首屏设计稿已写好（本轮 render_draft 因 owner_browser_unavailable:daily_allowance_spent 仍未渲染成功）；设计契约已通过 check_design（components 节写在 prose 里才被检测到）。 — why: 下一轮有浏览器额度时先补 render_draft（arrival + answered 两态）再做首屏视觉审看；check_design 的 components 检查读 prose 而不是 design_system。 (from run_e148150a-32e)
 - 2026-12-11 · 首页首屏草稿已通过 self_check_draft 但从未成功渲染：两次 render_draft 均因 owner_browser_unavailable:daily_allowance_spent 被拒。草稿在工具里是最后一份 / 草稿（h1 已改为含主关键词 "Stock license compliance explainer + checker"）。 — why: 下一轮有浏览器额度时，先对最后一份草稿跑 render_draft（空 edits）补上首屏视觉审看，再进 build。 (from run_d237f147-1ff)
 - 2026-12-11 · QA keeps finding: site-outcome:payment-webhook: POST /api/pay/webhook answered 503 to a checkout.session.completed event with a wrong signature: that is the route failing, not a refusal (the provider would retry it). Che — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_83fb6ab6-1b2-infra-qa)

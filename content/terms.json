@@ -1,40 +1,30 @@
 {
-  "title": "Terms of Use — Stock License Compliance Checker",
-  "description": "Terms of use for Stock License Compliance Explainer Checker: informational purpose, no legal advice, subscription terms and limitations of liability.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you accept these terms. They are written plainly: what the tool is for, what it is not, and what a paid plan buys.",
+  "title": "Terms of Use – Stock License Compliance Explainer Checker",
+  "description": "The terms of use of the stock license checker: what the service is, your responsibility for the uses you check, and how accounts and billing work.",
+  "h1": "Stock license checker terms of use",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "informational-purpose",
-      "title": "Informational purpose, not legal advice",
-      "body": "The checker explains published stock license terms and returns a result with the clauses it relied on. It is an explanation tool, not legal advice, and it does not decide disputes. A paid plan adds saved records and alerts, as [the pricing page](/pricing/) states. A result marked proceed is conditional: it holds only if the details you entered are accurate and complete, and the provider's own license agreement governs in every case. Where a plan names the buyer, the provider's terms are the contract that matters — for example, whether merchandise for resale or an extended license is required is stated by Adobe Stock and iStock in their own agreements, which this site cites but does not replace."
+      "id": "using-this-site",
+      "title": "Using this site",
+      "body": "Stock License Compliance Explainer Checker explains the published license terms of Adobe Stock and iStock and applies them to the details you enter. Results are informational and are not legal advice. Providers can change their terms at any time; a result reflects the terms as published when the check runs, and the cited clause is always the authoritative text. You stay responsible for reading your own license agreement and for the uses you make of licensed files, including whether a client transfer of the files to someone else is covered by your license."
     },
     {
-      "id": "your-responsibility",
-      "title": "Your responsibility",
-      "body": "You are responsible for the details you enter and for the license you actually purchased. When a result says verify, contact the provider before you publish. Transferring a file to a client — a client transfer of the licensed file itself — is a use the providers' agreements treat specially, so the checker will often route it to verify; the provider's answer is the binding one. The same care applies to work delivered for a client website: the license must cover the client's use, not only yours."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "Paid plans are billed through Stripe and renew until cancelled. Cancelling stops the next renewal; [the refunds page](/refund/) sets out refund and cancellation terms, and [the privacy policy](/privacy/) covers billing data. Each plan's records, seats and export limits are as stated on the pricing page."
-    },
-    {
-      "id": "no-affiliation",
-      "title": "Independence and no affiliation",
-      "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Adobe, iStock or any other stock provider. Provider and license names are used to identify the terms the checker explains."
+      "id": "accounts-and-billing",
+      "title": "Accounts and billing",
+      "body": "Paid plans are billed through Stripe at the price shown on the [pricing page](/pricing/). Subscriptions renew each period until cancelled, cancelling stops the next charge and keeps access to the end of the paid period, and refund handling is described on the [refund page](/refund/). You may not resell access to the service or share an account beyond the seats your plan allows."
     },
     {
       "id": "liability",
-      "title": "Limitation of liability",
-      "body": "The site is provided as is. To the extent permitted by law, its owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
+      "title": "No warranty and liability",
+      "body": "The service is provided as is. The owner does not warrant that a result matches a provider's interpretation of its own terms, and is not liable for losses arising from a use you made of licensed files based on a result. If a clause appears to be misquoted or misapplied, report it through the [contact form](/contact/) so it can be corrected."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Use",
+    "headline": "Stock license checker terms of use",
     "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"

@@ -1,30 +1,94 @@
 {
-  "title": "How License Checks Work — Stock License Compliance Checker",
-  "description": "Where the rules come from, how a check matches your inputs to them, and how a rule gets corrected. Read this before you trust a result.",
-  "h1": "How license checks work",
-  "heroText": "Every result traces back to a published clause. This page shows where the rules come from and the order the checker matches them in, so you can judge each answer yourself.",
+  "title": "Stock photo license check methodology",
+  "description": "The six steps a careful stock license check follows, the two official sources each rule comes from, and the cases where the checker tells you to verify before publishing.",
+  "h1": "How a stock license check works",
+  "heroText": "Every result this site returns traces to one rule in one published document. This page shows the full path: where each rule comes from, the six steps the check follows, and why some results end in verify instead of a yes or no.",
   "ctas": [
     {
-      "label": "Run a check",
-      "href": "/",
+      "label": "Run a check now",
+      "href": "/#checker",
       "primary": true
+    },
+    {
+      "label": "About this site",
+      "href": "/about/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "sources",
-      "title": "Read the clause behind the call",
-      "body": "Open the citation in a [license check](/#checker). For an Adobe Stock image it points to [Adobe’s license information](https://stock.adobe.com/license-terms); for iStock, to the [Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Compare the cited condition with the agreement attached to your purchase. The checker does not have access to your receipt."
+      "title": "Where the rules come from",
+      "body": "The checker matches against two documents only, and cites the exact clause for every result: [Adobe Stock's license information and terms](https://stock.adobe.com/license-terms) and the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement). No other source feeds a result."
     },
     {
-      "id": "matching",
-      "title": "Match the file to its intended use",
-      "body": "The provider and license identify the terms to compare. The editorial marking matters separately: an extended license does not make an editorial image suitable for advertising. The planned use determines which condition to read next. For a client website that can be who holds the license, not how many people visit the site. Where a fact is missing, verify it before treating the result as permission."
+      "id": "steps",
+      "title": "The six steps of a check",
+      "body": "The same order works whether you check by hand or with the tool. Each step narrows what the next one has to decide.",
+      "steps": [
+        {
+          "title": "Name the provider and the license",
+          "body": "Adobe Stock standard, enhanced or extended; iStock standard or extended; and whether it came from credits or a subscription. Seat rules differ between the two purchase paths."
+        },
+        {
+          "title": "Date the file",
+          "body": "Your rights come from the agreement in force when you downloaded the file. Today's published page is the best available reading, but an older order can carry older terms."
+        },
+        {
+          "title": "Describe the planned use exactly",
+          "body": "A social media ad, an email campaign, a client website, packaging, merchandise: each use has its own rule, and a vaguer description hides the clause that decides it."
+        },
+        {
+          "title": "Check the numeric limits",
+          "body": "Adobe Stock standard licenses cap reproduction at 500,000 copies and allow email or mobile advertising under 500,000 expected viewers; web and social posting has no view limit."
+        },
+        {
+          "title": "Check who holds the right",
+          "body": "iStock rights are non-transferable except to an employer or client you can legally bind to the agreement. Adobe Stock standard licenses transfer to your client or employer. Seats and stand-alone file rules follow the purchase path."
+        },
+        {
+          "title": "Read the exclusions",
+          "body": "Editorial use only images stay out of advertising. Watermarked iStock comps never reach final materials. Restricted uses apply before any license tier helps."
+        }
+      ]
     },
     {
-      "id": "updates",
-      "title": "When the published terms differ",
-      "body": "A rule describes the version reviewed, not every agreement a provider has issued. If the citation has moved or a condition no longer matches the published text, [send a correction](/contact/) with the provider, planned use and clause. For an older download, check the agreement in your order history rather than assuming today’s wording applied when you bought it."
+      "id": "verify",
+      "title": "When the only honest answer is verify",
+      "body": "Three situations stop the check short of proceed or replace, and each one is a document to collect, not a judgment call.",
+      "items": [
+        {
+          "title": "The order predates today's terms",
+          "body": "If the download happened under an earlier agreement, the original document governs. Collect the invoice or receipt and compare its terms against the result."
+        },
+        {
+          "title": "Client authority is unclear",
+          "body": "Using iStock content for a client requires that you have full legal authority to bind them to the agreement. A signed clause in the engagement letter settles it."
+        },
+        {
+          "title": "An extra permission may exist",
+          "body": "Some uses are impossible under the standard rules but negotiable with the provider. If the campaign depends on one, ask the provider in writing before publishing."
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "title": "Checking by hand vs. running the tool",
+      "body": "The steps above are exactly what the checker automates on [the home page](/): it walks all six in one pass and cites the clause it matched. Hand-checking is fine for one file; the tool earns its keep when several deliverables use several images per week. If you find a result that cites a rule wrongly, tell us through the [contact form](/contact/) with the inputs you entered."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the tool ask who bought the file?",
+      "answer": "Because seat and transfer rules differ. An iStock subscription license is for one named user, a credit license allows one person at a time within one legal entity, and only the stated exceptions let an employer or client use the content. The purchaser decides which rule applies."
+    },
+    {
+      "question": "Does the check change when the providers update their terms?",
+      "answer": "The checker reads the published terms as they stand at the time of the check, and each result cites the document it used. When a provider revises its agreement, saved project records on a paid plan are the ones worth re-checking."
+    },
+    {
+      "question": "Can I check an image from another stock provider?",
+      "answer": "Not yet. The checker covers Adobe Stock and iStock static images, the two providers whose published license rules it matches clause by clause. For any other provider, follow the same six steps against its own agreement."
     }
   ],
   "schema": {
@@ -32,14 +96,45 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "How license checks work",
+        "@id": "https://stocklicensecomplianceexplainerchecker.com/methodology/#article",
+        "headline": "How a stock license check works",
         "url": "https://stocklicensecomplianceexplainerchecker.com/methodology/",
-        "description": "Where the license rules come from, how a check matches inputs to them, and how rules are kept current and corrected.",
+        "description": "The six steps a careful stock license check follows and the official sources each rule comes from.",
         "publisher": {
           "@type": "Organization",
           "name": "Stock License Compliance Explainer Checker",
           "url": "https://stocklicensecomplianceexplainerchecker.com/"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://stocklicensecomplianceexplainerchecker.com/methodology/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the tool ask who bought the file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because seat and transfer rules differ. An iStock subscription license is for one named user, a credit license allows one person at a time within one legal entity, and only the stated exceptions let an employer or client use the content. The purchaser decides which rule applies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the check change when the providers update their terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The checker reads the published terms as they stand at the time of the check, and each result cites the document it used. When a provider revises its agreement, saved project records on a paid plan are the ones worth re-checking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check an image from another stock provider?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. The checker covers Adobe Stock and iStock static images, the two providers whose published license rules it matches clause by clause. For any other provider, follow the same six steps against its own agreement."
+            }
+          }
+        ]
       }
     ]
   }

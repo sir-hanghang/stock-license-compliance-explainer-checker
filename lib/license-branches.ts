@@ -1,346 +1,245 @@
-// The rule set's branches: one per covered provider, plus the editorial mark
-// that outranks every other answer. Each branch returns the headline, how far
-// the call is raised, the conditions, what is still to confirm, and the cited
-// clause — written from the providers' published license documents.
+// The branches the checker walks: the use/license combinations each
+// "Getty Images'" not "Getty Images's"; "Unsplash's" keeps its spoken 's.
+const pos = (name: string) => (/sh$/i.test(name) || !/s$/i.test(name) ? `${name}'s` : `${name}'`);
 
-import {
-  CLAUSES,
-  editorialClauseFor,
-  type CheckInput,
-  type Citation,
-  type Condition,
-} from "./license-docs";
 
-export type Branch = {
+// result carries. Every headline states the verdict word first; every branch
+// cites the clause it rests on. Only the branches whose terms this site has
+// verified (Adobe Stock, iStock) may end in "proceed" — the rest end in
+// "verify" or "replace", never a green light from an unverified source.
+
+import { CLAUSES, PROVIDERS, type CheckInput, type Citation, type Condition, type Verdict } from "./license-docs";
+
+export interface Branch {
+  verdict: Verdict;
   headline: string;
-  /** 0 keeps proceed; 1 raises to verify; 2 raises to replace. */
-  rank: 0 | 1 | 2;
   conditions: Condition[];
   missing: string[];
   citations: Citation[];
+}
+
+const c = (text: string): Condition => ({ text });
+
+function cite(providerKey: string, section: string): Citation[] {
+  const provider = CLAUSES[providerKey];
+  const exact = provider?.[section];
+  if (exact) return [exact];
+  const fallback = provider?.standard;
+  if (fallback) return [fallback];
+  const info = PROVIDERS[providerKey];
+  return [
+    {
+      label: info ? info.doc : "the provider's published terms",
+      clause: "The provider's current published terms.",
+      url: info ? info.url : "",
+    },
+  ];
+}
+
+const USE_WORD: Record<string, string> = {
+  web: "a blog or website",
+  social: "a social media post",
+  ads: "paid advertising",
+  print: "a print run",
+  merch: "merchandise for sale",
+  logo: "a logo or trademark",
+  template: "a template for resale",
 };
 
-function base(): { conditions: Condition[]; missing: string[]; citations: Citation[] } {
-  return { conditions: [], missing: [], citations: [] };
-}
+const INVOICE = c("Keep the invoice with the image ID alongside the licensed file.");
 
-/** The editorial mark: it can never back a commercial use, whatever the tier. */
-export function editorialBranch(input: CheckInput, providerName: string, providerDoc: string, providerUrl: string): Branch {
-  const out = base();
-  out.citations.push({
-    label: `${providerDoc} — Editorial Use Only`,
-    clause: editorialClauseFor(input.provider) || "Content marked Editorial Use Only may be used only for newsworthy purposes and never commercially.",
-    url: providerUrl,
-  });
-  const plannedUse = input["planned-use"];
-  if (plannedUse === "blog" || plannedUse === "social-media") {
+// ---- Editorial gate. Works for every provider: an editorial license or an
+// "editorial use only" flag never backs a commercial layout, whatever tier
+// was bought with it.
+export function editorialBranch(input: CheckInput): Branch {
+  const citations = cite(input.provider, "editorial");
+  const commercial = ["ads", "merch", "logo", "template", "print"].includes(input.use);
+  if (commercial) {
     return {
-      ...out,
-      rank: 1,
-      headline: "Verify before publication: an editorial-only mark clears a blog or social post only when the post itself is editorial — describing, not promoting.",
+      verdict: "replace",
+      headline: `Replace: an editorial image never backs ${USE_WORD[input.use]} — the “editorial use only” flag excludes commercial layouts whatever license was bought.`,
       conditions: [
-        ...out.conditions,
-        {
-          text: "If the post promotes a product, a service or the site itself, the use is commercial and the image cannot back it — swap in a commercially cleared image.",
-        },
+        c("Editorial use demands the piece itself be news or commentary; the flag also caps modification at light cropping."),
       ],
-      missing: ["Written consent from the provider if any commercial use of the editorial image must stand."],
+      missing: ["A non-editorial image whose standard license matches the use"],
+      citations,
     };
   }
   return {
-    ...out,
-    rank: 2,
-    headline:
-      "Replace this image: it is marked editorial use only, and that restriction cannot back the commercial use described — buying a higher license tier does not lift the mark without the provider's consent.",
-    conditions: [
-      ...out.conditions,
-      {
-        text: "Editorial-only images run only in a newsworthy or public-interest context, with the credit line intact and minor edits only.",
-      },
-    ],
-    missing: ["Written consent from the provider if any commercial use of the editorial image must stand."],
+    verdict: "verify",
+    headline: `Verify: an editorial image clears ${USE_WORD[input.use]} only when the piece itself is editorial — a news report or commentary, not promotion.`,
+    conditions: [c("Confirm the placement is non-commercial; add the credit line the file carries.")],
+    missing: ["The editorial nature of the piece the image runs in"],
+    citations,
   };
 }
 
-/** Adobe Stock: standard tier limits, Extended for resale, custom license for marks. */
+// ---- Adobe Stock: standard and extended tiers (stock.adobe.com/license-terms).
 export function adobeBranch(input: CheckInput): Branch {
-  const out = base();
-  const plannedUse = input["planned-use"];
-  const standardClause = CLAUSES["adobe-stock"].standard;
-  const recordLine =
-    "Keep the purchase record with the asset page — it is your proof of a verified license if the use is ever questioned.";
-  if (plannedUse === "logo-use") {
-    out.citations.push({ label: `${providerDoc("Adobe Stock")} — restricted uses`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
+  const base = cite("adobe", input.license === "extended" ? "extended" : "standard");
+  if (input.use === "logo") {
     return {
-      ...out,
-      rank: 1,
-      headline: "Verify before any brand use: Adobe Stock's terms do not cover logo or trademark use — this needs its own agreement with the provider.",
+      verdict: "verify",
+      headline:
+        "Verify: no published Adobe Stock tier grants logo or trademark use — the route is written permission checked with Adobe before the mark ships.",
       conditions: [
-        ...out.conditions,
-        {
-          text: "Ask Adobe Stock for a custom or indemnified license before the mark is filed or published; no standard tier clears it.",
-        },
+        c("Adobe's stock terms exclude logo and trademark use; a custom agreement in writing is the only covered path."),
       ],
-      missing: ["A written custom license, or a cleared alternative for the mark."],
+      missing: ["Written permission from Adobe naming the mark"],
+      citations: base,
     };
   }
-  if (plannedUse === "merchandise" || plannedUse === "template-resale") {
-    out.citations.push({ label: `${providerDoc("Adobe Stock")} — Extended license`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
-    if (input.license === "enhanced") {
+  if (input.use === "merch" || input.use === "template") {
+    if (input.license !== "extended") {
       return {
-        ...out,
-        rank: 0,
-        headline: "Proceed: the Extended license covers merchandise and templates for resale.",
-        conditions: [...out.conditions, { text: "Keep the receipt naming the Extended license with the product or template file." }],
-        missing: [],
+        verdict: "replace",
+        headline: `Replace: the Adobe Stock Standard license does not cover ${USE_WORD[input.use]} — the Extended license does.`,
+        conditions: [
+          c("The Extended license covers products for resale whose main value lies in the asset itself — keep the invoice naming it."),
+        ],
+        missing: ["The Extended license, or an image licensed for resale"],
+        citations: [cite("adobe", "extended")[0]],
       };
     }
     return {
-      ...out,
-      rank: 1,
-      headline:
-        "Verify the license tier: merchandise and templates for resale sit outside Adobe Stock's Standard and Enhanced licenses — they need the Extended license.",
+      verdict: "proceed",
+      headline: `Proceed: the Adobe Stock Extended license covers ${USE_WORD[input.use]} where the product's main value lies in the asset — keep the invoice with the image ID.`,
       conditions: [
-        ...out.conditions,
-        {
-          text: "Confirm the receipt names the Extended license, or buy it before the product goes on sale; the answer here assumes the tier is confirmed.",
-        },
+        c("The Extended license does not allow distributing the stand-alone file; the asset ships inside your product only."),
       ],
-      missing: ["Which license tier the purchase actually names (receipt or license certificate)."],
+      missing: ["The invoice naming the Extended license"],
+      citations: base,
     };
   }
-  if (plannedUse === "digital-ads") {
-    out.citations.push({ label: `${providerDoc("Adobe Stock")} — Standard license`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
+  if (input.license === "extended") {
     return {
-      ...out,
-      rank: 0,
-      headline: "Proceed: paid digital advertising sits inside Adobe Stock's standard license while the audience stays under the cap.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "Standard covers email and mobile advertising up to 500,000 expected viewers; the Enhanced license lifts the cap — confirm the expected audience before the campaign ships.",
-        },
-        { text: recordLine },
-      ],
+      verdict: "proceed",
+      headline: `Proceed: the Adobe Stock Extended license covers ${USE_WORD[input.use]} with the 500,000 copy and viewer caps lifted.`,
+      conditions: [INVOICE],
       missing: [],
+      citations: base,
     };
   }
-  if (plannedUse === "print-ads") {
-    out.citations.push({ label: `${providerDoc("Adobe Stock")} — Standard license`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
-    return {
-      ...out,
-      rank: 0,
-      headline: "Proceed: print advertising sits inside Adobe Stock's standard license while the print run stays under the cap.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "Standard covers physical reproduction up to 500,000 copies; the Enhanced license lifts the cap — confirm the print run before it goes to press.",
-        },
-        { text: recordLine },
-      ],
-      missing: [],
-    };
-  }
-  out.citations.push({ label: `${providerDoc("Adobe Stock")} — Standard license`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
+  const capNote =
+    input.use === "print"
+      ? c("The Standard license covers a print run up to 500,000 copies — keep the total run at or under the cap.")
+      : input.use === "ads"
+        ? c("Email marketing, mobile advertising and broadcast need the expected viewers under 500,000 — larger buys take the Extended license.")
+        : c("Web and social distribution carry no view limit under the Standard license.");
   return {
-    ...out,
-    rank: 0,
-    headline: "Proceed: the use as described sits inside Adobe Stock's standard license.",
-    conditions: [
-      ...out.conditions,
-      {
-        text: "The standard license covers websites and social media posts with no view limit, verified against Adobe Stock's published license terms.",
-      },
-      { text: recordLine },
-      {
-        text: "The license reaches your employer or one named client through the transfer clause — deliver from an account that purchased the image.",
-      },
-    ],
+    verdict: "proceed",
+    headline: `Proceed: the Adobe Stock Standard license covers ${USE_WORD[input.use]}.`,
+    conditions: [capNote, INVOICE],
     missing: [],
+    citations: base,
   };
 }
 
-function providerDoc(name: string): string {
-  return name === "Adobe Stock" ? "Adobe Stock license terms" : name === "iStock" ? "iStock Content License Agreement" : `${name} license`;
-}
-
-/** iStock: the non-transferable rights clause governs client delivery. */
+// ---- iStock (Getty Images): standard and extended tiers
+// (istockphoto.com/legal/license-agreement).
 export function istockBranch(input: CheckInput): Branch {
-  const out = base();
-  const plannedUse = input["planned-use"];
-  const url = "https://www.istockphoto.com/legal/license-agreement";
-  const standardClause = CLAUSES.istock.standard;
-  if (plannedUse === "company-website") {
-    out.citations.push({
-      label: `${providerDoc("iStock")} — transfer of rights`,
-      clause:
-        "The license is non-transferable, except that you may transfer the license to your client or employer if, at the time of purchase, you had full legal authority to bind that client or employer; otherwise the client must license the content itself.",
-      url,
-    });
+  const base = cite("istock", input.license === "extended" ? "extended" : "standard");
+  if (input.use === "logo") {
     return {
-      ...out,
-      rank: 1,
+      verdict: "verify",
       headline:
-        "Verify the purchase authority before delivery: iStock rights are non-transferable, and the license reaches your client only when the purchase was made on behalf of a client or employer you had legal authority to bind.",
+        "Verify: the iStock agreement excludes logo or trademark use in every tier unless a custom license is bought — check the custom route with iStock before the mark ships.",
       conditions: [
-        ...out.conditions,
-        {
-          text: "Confirm you bought on behalf of the client — as an employee or authorized agent with authority to bind; if not, the client must license the image itself before launch.",
-        },
-        { text: "Keep the receipt that names the licensed party with the handoff." },
+        c("A custom license naming the mark is the only covered path; extended licenses do not lift this restriction."),
       ],
-      missing: ["Confirmation of the purchase authority (who bought, on whose behalf)."],
+      missing: ["A custom iStock license naming the mark"],
+      citations: base,
     };
   }
-  if (plannedUse === "logo-use") {
-    out.citations.push({ label: `${providerDoc("iStock")} — restricted uses`, clause: standardClause, url });
-    return {
-      ...out,
-      rank: 1,
-      headline: "Verify before any brand use: iStock restricts trademark and logo use — this needs the provider's own custom agreement.",
-      conditions: [
-        ...out.conditions,
-        { text: "Ask iStock for a custom license before the mark is filed or published; no standard tier clears it." },
-      ],
-      missing: ["A written custom license, or a cleared alternative for the mark."],
-    };
-  }
-  if (plannedUse === "merchandise" || plannedUse === "template-resale") {
-    out.citations.push({ label: `${providerDoc("iStock")} — extended license`, clause: standardClause, url });
-    if (input.license === "enhanced") {
+  if (input.use === "merch" || input.use === "template") {
+    if (input.license !== "extended") {
       return {
-        ...out,
-        rank: 0,
-        headline: "Proceed: the extended license covers items for resale and electronic templates.",
-        conditions: [...out.conditions, { text: "Keep the receipt naming the extended license with the product or template file." }],
-        missing: [],
+        verdict: "replace",
+        headline: `Replace: the iStock standard license does not cover ${USE_WORD[input.use]} — the Extended license does.`,
+        conditions: [
+          c("The Extended license caps resale items by type: 100,000 cards and stationery, 10,000 posters and mugs, 2,000 apparel or toy items; electronic products and templates are unlimited."),
+        ],
+        missing: ["The Extended license, or an image licensed for resale"],
+        citations: [cite("istock", "extended")[0]],
       };
     }
     return {
-      ...out,
-      rank: 1,
-      headline: "Verify the license tier: items for resale and electronic templates need iStock's extended license.",
+      verdict: "proceed",
+      headline: `Proceed: the iStock Extended license covers ${USE_WORD[input.use]} — keep the run inside the agreement's per-type resale caps.`,
       conditions: [
-        ...out.conditions,
-        { text: "Confirm the receipt names the extended license, or buy it before the product or template goes on sale." },
+        c("Resale caps run per product type: 100,000 cards and stationery, 10,000 posters and mugs, 2,000 apparel, toys and framed art; electronic products and templates are unlimited."),
       ],
-      missing: ["Which license tier the purchase actually names (receipt or license certificate)."],
+      missing: ["The invoice naming the Extended license"],
+      citations: base,
     };
   }
-  if (plannedUse === "print-ads") {
-    out.citations.push({ label: `${providerDoc("iStock")} — standard license`, clause: standardClause, url });
+  if (input.license === "extended") {
     return {
-      ...out,
-      rank: 0,
-      headline: "Proceed: print advertising sits inside iStock's standard license while the print run stays under the cap.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "The standard license covers print runs up to 500,000 physical prints; the extended license lifts the cap — confirm the print run.",
-        },
-        { text: "Keep the receipt that names the licensed party with the campaign file." },
-      ],
+      verdict: "proceed",
+      headline: `Proceed: the iStock Extended license covers ${USE_WORD[input.use]} with the print-run cap lifted.`,
+      conditions: [INVOICE],
       missing: [],
+      citations: base,
     };
   }
-  out.citations.push({ label: `${providerDoc("iStock")} — standard license`, clause: standardClause, url });
-  if (plannedUse === "digital-ads") {
-    return {
-      ...out,
-      rank: 0,
-      headline: "Proceed: the standard license covers this advertising use as described.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "Verified against the iStock Content License Agreement: the standard license covers advertising, marketing and social campaigns.",
-        },
-        { text: "Keep the receipt that names the licensed party with the campaign file." },
-      ],
-      missing: [],
-    };
-  }
+  const capNote =
+    input.use === "print"
+      ? c("The standard license covers a print run up to 500,000 physical copies — keep the total run at or under the cap.")
+      : input.use === "ads"
+        ? c("Advertising is covered under the standard license; iStock's 500,000 cap applies to print runs, not digital distribution.")
+        : c("Web and social projects are unlimited under the standard license.");
   return {
-    ...out,
-    rank: 0,
-    headline: "Proceed: the standard license covers this use as described.",
-    conditions: [
-      ...out.conditions,
-      {
-        text: "Verified against the iStock Content License Agreement: websites, blogs and social media posts are covered with no view limit.",
-      },
-      {
-        text: "The rights are non-transferable: if the work is delivered to a client later, confirm the purchase was made on behalf of the client before delivery.",
-      },
-    ],
+    verdict: "proceed",
+    headline: `Proceed: the iStock standard license covers ${USE_WORD[input.use]}.`,
+    conditions: [capNote, INVOICE],
     missing: [],
+    citations: base,
   };
 }
 
-/** Unsplash and Pexels: free licenses with their own hard edges. */
-export function freeBranch(input: CheckInput, providerName: string, providerDocName: string, providerUrl: string): Branch {
-  const out = base();
-  const plannedUse = input["planned-use"];
-  const clause = CLAUSES[input.provider]?.standard ?? "";
-  if (plannedUse === "merchandise" || plannedUse === "template-resale") {
-    out.citations.push({ label: `${providerDocName} — what you cannot do`, clause, url: providerUrl });
+// ---- Providers this checker has not verified: never a proceed. The published
+// structure still rules out clear exclusions, and the honest answer for the
+// rest is "verify against the provider's own terms" (owner decision, 2026-12-11).
+export function uncoveredBranch(input: CheckInput): Branch {
+  const info = PROVIDERS[input.provider];
+  const name = info ? info.name : "The provider";
+  const base = cite(input.provider, input.license === "extended" ? "extended" : "standard");
+  const guard = c(
+    `${pos(name)} verdict here rests on its published structure, not a verified clause — this site re-checks Adobe Stock and iStock on a 30-day cycle.`,
+  );
+  if (input.use === "logo") {
     return {
-      ...out,
-      rank: 2,
-      headline: `Replace this image: ${providerName}'s license prohibits selling the photo itself — placed on merchandise, it needs significant modification of your own work, or a paid license that covers resale.`,
-      conditions: [
-        ...out.conditions,
-        {
-          text: "A free-license photo can back a product only when your own significant modification is the substance of what is sold; otherwise license a paid asset that allows resale.",
-        },
-      ],
-      missing: [],
+      verdict: "replace",
+      headline: `Replace: ${pos(name)} published terms exclude logo and trademark use — build the mark from original work or a custom license.`,
+      conditions: [guard],
+      missing: ["Original mark artwork, or a custom license naming the mark"],
+      citations: base,
     };
   }
-  if (plannedUse === "logo-use") {
-    out.citations.push({ label: `${providerDocName} — restricted uses`, clause, url: providerUrl });
+  if (input.use === "merch" || input.use === "template") {
+    if (input.provider === "unsplash") {
+      return {
+        verdict: "replace",
+        headline:
+          "Replace: the Unsplash license does not cover merchandise for sale — photos cannot be sold without significant modification, so license a stock image whose terms name merchandise.",
+        conditions: [guard],
+        missing: ["A licensed image whose terms cover resale items"],
+        citations: base,
+      };
+    }
     return {
-      ...out,
-      rank: 1,
-      headline: "Verify before any brand use: the free license grants no trademark or logo rights — this needs a cleared asset or the provider's written permission.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "Free-license photos cannot be claimed as a trademark; license a cleared asset or ask the provider for permission before the mark is filed.",
-        },
-      ],
-      missing: ["The provider's written permission, or a cleared asset for the mark."],
+      verdict: "replace",
+      headline: `Replace: ${name}'s standard license does not cover ${USE_WORD[input.use]} — the provider's extended tier does, and its exact clauses are not verified here.`,
+      conditions: [guard],
+      missing: ["The provider's extended license, or an image licensed for resale"],
+      citations: base,
     };
   }
-  if (plannedUse === "digital-ads" || plannedUse === "print-ads") {
-    out.citations.push({ label: `${providerDocName} — releases`, clause, url: providerUrl });
-    return {
-      ...out,
-      rank: 1,
-      headline:
-        "Verify the permissions: free-license photos come with no model or property releases, and advertising normally needs documented permissions for the people and places shown.",
-      conditions: [
-        ...out.conditions,
-        {
-          text: "Confirm the releases or the scene's clearance yourself, or swap in a released stock asset; keep the photo's page link with the campaign.",
-        },
-      ],
-      missing: ["A model or property release for the people and places shown."],
-    };
-  }
-  out.citations.push({ label: providerDocName, clause, url: providerUrl });
   return {
-    ...out,
-    rank: 0,
-    headline: "Proceed: the free license covers this use as described.",
-    conditions: [
-      ...out.conditions,
-      {
-        text: `Verified against the ${providerDocName}: commercial use on websites, blogs and social posts is allowed, with attribution appreciated but not required.`,
-      },
-      {
-        text: "There are no releases for the people shown: keep uses ordinary and non-sensitive, and keep the photo's page link with the project.",
-      },
-    ],
-    missing: [],
+    verdict: "verify",
+    headline: `Verify: ${pos(name)} published structure likely covers ${USE_WORD[input.use]}, but this checker maintains verified rules for Adobe Stock and iStock only — read the current terms before relying on them.`,
+    conditions: [guard],
+    missing: [`The current ${name} terms for ${USE_WORD[input.use]}`],
+    citations: base,
   };
 }

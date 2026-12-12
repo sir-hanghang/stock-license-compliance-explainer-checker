@@ -23,15 +23,60 @@ import { baseTier } from "./auth.mjs";
 import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
-  // The pricing contract (plan pricing.md): Free runs the full check with no
-  // account and no records; Studio keeps 50 records with recheck alerts and 50
-  // PDF exports a month; Team keeps 200 records across 5 member seats. The
-  // annual twins carry the same entitlements for one yearly payment.
-  free: { limits: { saved_records: 0, pdf_exports_per_month: 0 } },
-  studio: { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
-  "studio-annual": { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
-  team: { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
-  "team-annual": { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
+  // The pricing contract (plan pricing.md, monetization/1.3): Free runs the
+  // full check with no account and keeps nothing; Studio keeps 100 project
+  // records with terms-change alerts and client-ready PDF exports; Team keeps
+  // 500 records across 5 member seats with shared review and batch
+  // re-checks. The annual twins carry the same entitlements for one yearly
+  // payment. checks_per_month and exports_per_month are the gates the
+  // records route enforces; the rest state the contract's entitlements.
+  free: { limits: { checks_per_month: 0, project_records: 0, exports_per_month: 0, seats: 1 } },
+  studio: {
+    limits: {
+      checks_per_month: 500,
+      project_records: 100,
+      exports_per_month: 50,
+      pdf_export: true,
+      terms_change_alerts: true,
+      seats: 1,
+    },
+  },
+  "studio-annual": {
+    limits: {
+      checks_per_month: 500,
+      project_records: 100,
+      exports_per_month: 50,
+      pdf_export: true,
+      terms_change_alerts: true,
+      seats: 1,
+    },
+  },
+  team: {
+    limits: {
+      checks_per_month: 2500,
+      project_records: 500,
+      exports_per_month: 200,
+      pdf_export: true,
+      terms_change_alerts: true,
+      shared_review: true,
+      batch_recheck: true,
+      priority_support: true,
+      seats: 5,
+    },
+  },
+  "team-annual": {
+    limits: {
+      checks_per_month: 2500,
+      project_records: 500,
+      exports_per_month: 200,
+      pdf_export: true,
+      terms_change_alerts: true,
+      shared_review: true,
+      batch_recheck: true,
+      priority_support: true,
+      seats: 5,
+    },
+  },
 };
 
 const FREE_LIMITS = TIERS.free.limits;
@@ -213,16 +258,6 @@ export async function handlePay(request, env, segments, method) {
   return json({ error: "not_found" }, 404);
 }
 
-async function resolvePromoCodeId(secret, code) {
-  const query = new URLSearchParams({ code, active: "true", limit: "1" });
-  const res = await fetch(`https://api.stripe.com/v1/promotion_codes?${query}`, {
-    headers: { Authorization: `Bearer ${secret}` },
-  });
-  if (!res.ok) return null;
-  const list = await res.json();
-  return list?.data?.[0]?.id ?? null;
-}
-
 async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
@@ -269,38 +304,6 @@ async function startStripeCheckout(request, env, session, planId, url) {
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
-  // The contract's Studio intro: the first month at $6, for first-time
-  // customers only. The coupon on the payment platform carries Stripe's
-  // first-time restriction itself; the Worker applies it only when this buyer
-  // has no complete order yet, so a returning subscriber never sees it again.
-  const introCoupon = env.PAYMENT_INTRO_COUPON ? String(env.PAYMENT_INTRO_COUPON) : "";
-  if (introCoupon && planId === "studio") {
-    const prior = env.DB
-      ? await env.DB
-          .prepare("SELECT 1 AS ok FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' LIMIT 1")
-          .bind(session.user_sub)
-          .first()
-      : null;
-    if (!prior) {
-      // Stripe's checkout takes a promotion code by its id (promo_…), never by
-      // its code string ("No such promotion code: 'FIRST6'" was what kept the
-      // session from ever being created), so a plain code name is resolved to
-      // its id first. A missing or expired intro never fails the checkout: it
-      // is simply left out and the buyer pays the full price.
-      if (/^coupon_/.test(introCoupon)) {
-        body.set("discounts[0][coupon]", introCoupon);
-        body.set("metadata[shipsite_intro]", "1");
-      } else {
-        const promoId = /^promo_/.test(introCoupon)
-          ? introCoupon
-          : await resolvePromoCodeId(secret, introCoupon);
-        if (promoId) {
-          body.set("discounts[0][promotion_code]", promoId);
-          body.set("metadata[shipsite_intro]", "1");
-        }
-      }
-    }
-  }
   const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {

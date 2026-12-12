@@ -1,379 +1,431 @@
 {
   "title": "Stock License Compliance Explainer Checker",
-  "description": "Check whether your Adobe Stock or iStock image license covers your planned use. Free browser check with cited official terms and a clear next step.",
-  "brandName": "Stock License Compliance Explainer Checker",
-  "domain": "stocklicensecomplianceexplainerchecker.com",
+  "description": "Check whether an Adobe Stock or iStock license covers your planned use — social media ads, client websites, merch — with cited clauses and a clear next step.",
+  "brandName": "Stock License Checker",
+  "domain": "stock-license-compliance-explainer-checker.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Stock License Compliance Explainer + Checker — Free License Check",
-      "description": "Check whether your Adobe Stock or iStock image license covers the use you plan. Free, runs in your browser, and cites the official license terms behind every result.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "License Checker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "06fd2f20fa98e05f07f5a73c3a7f3af391763fed0b9cce10248d5cd37ec310cd",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:961cdc04165d1b434c0e23dba5b269f0dbf2fc02948d2be9262f831a02cf359d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — Stock License Compliance Explainer Checker",
-      "description": "Plans for Stock License Compliance Explainer Checker: a free checker, saved license records with Studio, and team seats with Team. Monthly or annual billing.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "999d7fc83b300a66dcf3c595174c66e1c07217dd435617450aa47fa1483b5143",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:8c7c5f53defe77015facd174d12bf1d4ac756612f691295ed33f6f984ef8e5cc",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/methodology/",
-      "contentKey": "methodology",
-      "title": "How License Checks Work — Stock License Compliance Checker",
-      "description": "Where the rules come from, how a check matches your inputs to them, and how a rule gets corrected. Read this before you trust a result.",
-      "index": false,
-      "canonical": "/methodology/",
-      "navLabel": "Methodology",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/methodology/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "45bc5fb11776d673bd0942ed3a7a81b818d606709b5a17f0f5ce59e9553b776a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:8ddce0943c93e922a521e0451da983a7ca013164bac90ad74ace8926c6ef0d81",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "title": "About the Stock License Checker",
-      "description": "Stock License Compliance Explainer Checker is an independent reference tool that matches a planned image use against published stock license terms.",
-      "index": false,
-      "canonical": "/about/",
-      "navLabel": "About",
-      "role": "about",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/about/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f1cfbe8be5201e14c7360a0822d89e3efa1afcbce3d95b28bea91b876341cce7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7853af66221e0f049eb3d39c2ee6172f9cd460744210b4b2c417793868939a75",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact & Corrections — Stock License Checker",
-      "description": "Write to Stock License Compliance Explainer Checker about a result that looks wrong, a missing provider, a billing question or a privacy request.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "87b64ebd8e144e16e85ed5631d1ed502d288a76e7e8bb3d5e5f95177b84ac6a3",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:6191bd59aa4f6818f38c3a16e10511257711a2a55e95e77892065197d2d883ba",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Stock License Compliance Checker",
-      "description": "How Stock License Compliance Explainer Checker handles the details you enter in the checker and the contact form, and what Stripe receives on payment.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "2bb53ca24ef6d93ad4f42c41b4e531cebcc801c3c459dbf9cfeff24abd271295",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:6440b06b12e63f07000bd4955b94538d109a3d492691cb0fe7f756d44ec534c5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use — Stock License Compliance Checker",
-      "description": "Terms of use for Stock License Compliance Explainer Checker: informational purpose, no legal advice, subscription terms and limitations of liability.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "be96902920dcee8d7a131303412c2834782a0ded19184c76aa314cdc9630e01b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:d2675bc77a80872f86c06af437e11038e1e6a9e2870abcc47b11c432c4d139eb",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Notice — Stock License Compliance Checker",
-      "description": "Which cookies Stock License Compliance Explainer Checker sets, what each is for, and how to control them in your browser.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "e645191390ae7aa02ce63735711872020fcd4946b181897ca4db9f3e3afddb2c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:0d33a3144d6cedf5158a8dc54104e144c691239c3f8df42c513fea58ea48d526",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund & Cancellation Policy — Stock License Checker",
-      "description": "How to cancel a plan on Stock License Compliance Explainer Checker and how refund requests are handled.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4a2a209b5e4858eff730a88f146dcf4f695fd7aaf9755f6dfb88cbbec2306ff1",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:aa74939a9e5dabb541bbd71b892b73f82b36a4c34573aea02961d4d8a76c0a6f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Stock License Compliance Explainer Checker – Adobe Stock & iStock",
+    "description": "Check whether an Adobe Stock or iStock license covers your planned use. Free, runs in your browser, no sign-up, with the cited clause and your next step.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Checker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5f18c123e30812d5b1a9c91902ed888505f75a43a95f4028fc48d2b6b7bf3a49",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:7394e6b96d7445315dc9a435270eb92bfcbe7098cc5278314c5a2cec6541ccb5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Stock License Compliance Explainer Checker",
+    "description": "Free checks with no account, or a Studio or Team plan with more monthly checks, saved project records and PDF export of results.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "1fa6ea3c21344efed3de81a66c7bce7a383d3cc06e0766d7255e6048822f7e73",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:7631fe44eba31990e0a0c13a74321adb30643d68240a04e74a3e0f22c80f16e7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/methodology/",
+    "contentKey": "methodology",
+    "title": "Stock License Compliance Explainer Checker",
+    "description": "The six steps a careful stock license check follows, the two official sources each rule comes from, and the cases where the checker tells you to verify before publishing.",
+    "index": false,
+    "canonical": "/methodology/",
+    "navLabel": "How checks work",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/methodology/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "85aaed8e17187a3126f46826abe945e9e835e9b6b67b82fc24b15b9c4571b582",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:11365d98df8eba0d2e808f6b565b4a0b6859e11b344b5d049eb818bd2c635fbf",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About the Stock License Compliance Explainer Checker",
+    "description": "Who runs this stock license checker, how a result is made from the published Adobe Stock and iStock license terms, and what the tool does not do.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c1161d191311caba49652a81fb49b2a063e44bb6bae6b83be346e64c867097f8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a163213a27094b1c428d7de54a4271ce8298a4ad5c54d9929e11552690e34088",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Stock License Compliance Explainer Checker",
+    "description": "Send a rule correction, a result that looks wrong, or a billing or privacy question to the owner of the stock license checker.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "310ec12c56926f05be5232118fc0fb91a65db5769398a4e34e084c9135ac2387",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:30c63403fb8cd04de573439f855f2b64648d8841d8c1f4fa995b67c667e36de1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Stock License Compliance Explainer Checker",
+    "description": "What the stock license checker collects, what stays in your browser, how paid accounts and contact messages are handled, and who to write to.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "980b006da417684e567f6c59bf79ad2d4822996d1971511a8e371ebd5faca47b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:80fb064cfd1535f317d7bcda088274ba18b6f3dbd53b03207d997a83b94a8986",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Stock License Compliance Explainer Checker",
+    "description": "The terms of use of the stock license checker: what the service is, your responsibility for the uses you check, and how accounts and billing work.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d4b1b451f511e17c75b4dc5af3e1a99b49a9ae1edfc0e83bf871249869bc6b52",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4a80a2a79818a727493c61467e3dd85cc421d9e57f024f86339e802d2ccfc649",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies – Stock License Compliance Explainer Checker",
+    "description": "Which cookies the stock license checker sets, what they do, and how to control them in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f2c1015fe89b080d1b02551a755d577cf611c25c0a10a9521e730ee68d6b2edf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1c0f3cc3e7befb0e74641962cf3ab6633bbf4ee0f685046d12f406c1be093f8c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds – Stock License Compliance Explainer Checker",
+    "description": "How refund requests are handled for Stock License Compliance Explainer Checker plans, and how cancelling a subscription works.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e119e3f79e69cc625d36bbdc1811716f43cfe62ae9efaa3afe4bc74858fa25cf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:fc1cf45c241d0dad2a5a67f42cc697a5970a64a5a6a68c61ca854a59a867bad7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  }
+],
   "nav": [
-    {
-      "label": "License Checker",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Methodology",
-      "href": "/methodology/"
-    }
-  ],
+  {
+    "label": "Checker",
+    "href": "/"
+  },
+  {
+    "label": "How checks work",
+    "href": "/methodology/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "About",
+    "href": "/about/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#0f231c",
-    "surface": "#f4f6f1",
-    "text": "#1c2b24",
-    "accent": "#33b87e",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#f2f4f1",
+  "surface": "#ffffff",
+  "text": "#1b241e",
+  "accent": "#12614b",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "Permit desk: a dark committed ground; each page's working ob",
-    "navigationModel": "One header row: brand left, four links grouped centre-left,",
-    "heroComposition": "One compact serif title line, then the pale permit-card tool",
-    "radiusFamily": "Permit-card rounding: cards 16px, fields and inner controls",
-    "buttonGeometry": "One filled pill (accent) as the only solid button; secondary",
-    "surfaceTreatment": "One pale card tone on the dark ground; depth only on the too",
-    "backgroundTexture": "None: the dark pine field is flat; the ground's character co",
-    "dataDisplay": "Verdict word first, set in its verdict colour with a 3px sta",
-    "iconLanguage": "One motif only: the stamp ring, used in the logo, the monogr",
-    "sectionSequence": [
-      "tool-title",
-      "tool-card",
-      "outcome-examples",
-      "boundaries",
-      "ownership",
-      "questions",
-      "back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "verdict and citations fade-and-settle 200ms when a check lan",
-      "the primary button darkens one step on press",
-      "no other motion"
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#0f231c",
-      "surface": "#f4f6f1",
-      "text": "#1c2b24",
-      "accent": "#33b87e",
-      "secondary": "#a93528",
-      "gradient": {
-        "angle": 150,
-        "from": "#133528",
-        "to": "#1a5039"
-      },
-      "font": "'Public Sans',system-ui,sans-serif",
-      "headingFont": "'Newsreader',Georgia,serif"
+  "layoutArchetype": "Tool-first single card on the home; inner pages are one read",
+  "navigationModel": "The header keeps the checker one click away from every page;",
+  "heroComposition": "One compact slab-serif title line, then the checker card as",
+  "radiusFamily": "One soft radius family: 10px cards, 8px controls, verdict ca",
+  "buttonGeometry": "Flat fills only, 8px radius, 48px min height; the primary is",
+  "surfaceTreatment": "Cards are white surfaces one tone step from the cool mist gr",
+  "backgroundTexture": "None: the cool grey-green ground stays flat; the verdict car",
+  "dataDisplay": "Verdicts as colour-coded stamp cards; comparisons as tables",
+  "iconLanguage": "No icon set: labels and words carry meaning; the only drawn",
+  "sectionSequence": [
+    "checker",
+    "examples",
+    "limits",
+    "close-back-at-the-checker"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Verdict stamp: the result card settles in with a 160ms scale",
+    "Citation line: the checked-date underline draws in once when",
+    "Buttons deepen their fill on press, nothing lifts or pulses"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#f2f4f1",
+    "surface": "#ffffff",
+    "text": "#1b241e",
+    "accent": "#12614b",
+    "secondary": "#8c2b2b",
+    "gradient": {
+      "angle": 150,
+      "from": "#d7e2dd",
+      "to": "#afc8bf"
     },
-    "variantDefaults": {
-      "hero": "one compact serif line, tool's title only",
-      "cards": "pale surface cards, verdict or heading first, no icon tiles",
-      "faq": "collapsed questions on the pale ground",
-      "input": "White fill, 1.5px #C6CFC2 edge, 10px radius, 17px text; focu",
-      "primary": "Solid pill in #33B87E, dark #06231A label, min-height 48px;",
-      "secondary": "Underlined text link in #1C2B24, min 24px tap target, no fil",
-      "select": "Same family as the input: white fill, 1.5px #C6CFC2 edge, ap",
-      "slider": "No slider in this tool; if one is ever added: 6px track in #",
-      "upload": "No file input in this tool; if one is ever added: bordered d"
-    },
-    "aestheticDirection": "",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.05,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The clause behind every go-ahead.",
-      "lede": "Check an Adobe Stock or iStock license against the use you plan — free, in your browser, official clause cited."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
+    "headingFont": "'Zilla Slab', Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "One compact slab-serif line that reads as the page's job, si",
+    "tool": "One bounded card defined by its fill (#FFFFFF on the mist gr"
+  },
+  "aestheticDirection": "verdict stamp",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Stamp the use before you ship.",
+    "lede": "Check whether an Adobe Stock or iStock license covers your planned use, with the cited clause and your next step."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact slab-serif title line only, nothing above or bes",
+                "source": "checker"
+              },
+              {
+                "type": "tool",
+                "variant": "one white card: five labelled selects in a left column, verd",
+                "capability": "license-checker",
+                "motion": "the verdict card settles in like a stamp press (scale 0.96 t"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "worked check examples, each showing the inputs chosen and th",
+        "source": "examples",
+        "span": 12
+      },
+      {
+        "type": "prose",
+        "variant": "reading column at measure with the one next action beside it",
+        "source": "limits",
+        "span": 8
+      },
+      {
+        "type": "actions",
+        "variant": "one quiet link back to the checker on this page, labelled wi",
+        "source": "limits",
+        "label": "Run another check"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -382,47 +434,13 @@
         },
         {
           "type": "hero",
-          "variant": "one compact line that reads as the tool's title; no lede, no",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "permit card: pale card on the dark ground, split input half",
-          "source": "checker",
-          "span": 12,
-          "capability": "license-check",
-          "motion": "verdict and citations enter with a 200ms fade-and-settle; st"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "three outcome cards, each led by its verdict word set in the",
-              "source": "examples",
-              "span": 7
-            },
-            {
-              "type": "prose",
-              "variant": "boundary list set quiet",
-              "source": "limits",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "about-tool",
-          "span": 8
+          "variant": "one short headline line with the monthly/annual billing togg",
+          "source": "plans"
         },
         {
           "type": "faq",
-          "variant": "collapsed questions, one style site-wide"
-        },
-        {
-          "type": "actions",
-          "variant": "one action back to the tool, label 'Check a license', href '"
+          "variant": "collapsed billing questions, including cancelling and the re",
+          "source": "billing-faq-note"
         },
         {
           "type": "footer"
@@ -430,710 +448,779 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline with the two checkout anchors of the frozen o",
-            "source": "opening",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "pricing columns side by side on one screen: Free quiet, Stud",
-            "source": "plans",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "variant": "first-month offer set beside the Studio column line",
-            "source": "studio-intro",
-            "span": 7
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed billing and cancellation questions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/methodology/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "sources",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "one abstract figure of layered license sheets, captioned, no",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "matching",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "updates",
-            "span": 8
-          },
-          {
-            "type": "actions",
-            "variant": "one action into the home checker, href '/'"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/about/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-this-is",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "how-a-result-is-made",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "what-it-does-not-do",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "who-runs-it",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-to-write",
-            "span": 5
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help-with",
-            "span": 7
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "checker-inputs",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "contact-form",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "payments",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "tracking",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "informational-purpose",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "your-responsibility",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "subscriptions",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "no-affiliation",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "liability",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "essential",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "measurement",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "control",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cancelling",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "refunds",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "questions",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line that reads as the tool's title; no lede, no",
-            "source": "opening",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "permit card: pale card on the dark ground, split input half",
-            "source": "checker",
-            "span": 12,
-            "capability": "license-check",
-            "motion": "verdict and citations enter with a 200ms fade-and-settle; st"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three outcome cards, each led by its verdict word set in the",
-                "source": "examples",
-                "span": 7
-              },
-              {
-                "type": "prose",
-                "variant": "boundary list set quiet",
-                "source": "limits",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "about-tool",
-            "span": 8
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed questions, one style site-wide"
-          },
-          {
-            "type": "actions",
-            "variant": "one action back to the tool, label 'Check a license', href '"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/methodology/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short headline over a lead naming the two official sources",
+          "source": "sources"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "the check's steps as a numbered reading column",
+              "source": "steps",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "the drawn verdict-seal figure set at the column's width with",
+              "source": "steps",
+              "span": 5,
+              "sticky": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "verify",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "variant": "closing section whose one action links to the checker on the",
+          "source": "hand",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "capabilities": [],
-  "toolSpecs": [
-    {
-      "id": "license-check",
-      "title": "License compliance check",
-      "jtbd": "Given a stock provider, license, editorial status, planned use and known conditions, match official rules and return a conditional proceed, replace or verify result with cited clauses and next steps.",
-      "inputs": [
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "provider",
-          "kind": "select",
-          "label": "Stock provider",
-          "options": [
-            {
-              "value": "adobe-stock",
-              "label": "Adobe Stock"
-            },
-            {
-              "value": "istock",
-              "label": "Getty Images / iStock"
-            },
-            {
-              "value": "shutterstock",
-              "label": "Shutterstock"
-            },
-            {
-              "value": "alamy",
-              "label": "Alamy"
-            },
-            {
-              "value": "dreamstime",
-              "label": "Dreamstime"
-            },
-            {
-              "value": "unsplash",
-              "label": "Unsplash"
-            },
-            {
-              "value": "pexels",
-              "label": "Pexels"
-            }
-          ]
+          "type": "nav"
         },
         {
-          "id": "license",
-          "kind": "select",
-          "label": "License on the image",
-          "options": [
-            {
-              "value": "standard",
-              "label": "Standard / royalty-free"
-            },
-            {
-              "value": "enhanced",
-              "label": "Enhanced / extended"
-            },
-            {
-              "value": "editorial-only",
-              "label": "Editorial-only"
-            },
-            {
-              "value": "free",
-              "label": "Free license (Unsplash/Pexels style)"
-            },
-            {
-              "value": "subscription",
-              "label": "Subscription (standard)"
-            }
-          ]
+          "type": "hero",
+          "variant": "short headline",
+          "source": "what-this-site-does"
         },
         {
-          "id": "editorial",
-          "kind": "select",
-          "label": "Marked editorial use only?",
-          "options": [
-            {
-              "value": "no",
-              "label": "No"
-            },
-            {
-              "value": "yes",
-              "label": "Yes"
-            }
-          ]
+          "type": "prose",
+          "source": "what-this-site-does",
+          "span": 8
         },
         {
-          "id": "planned-use",
-          "kind": "select",
-          "label": "Planned use",
-          "options": [
-            {
-              "value": "blog",
-              "label": "Blog / editorial article"
-            },
-            {
-              "value": "social-media",
-              "label": "Social media post"
-            },
-            {
-              "value": "company-website",
-              "label": "Company website / marketing"
-            },
-            {
-              "value": "digital-ads",
-              "label": "Paid advertising (digital)"
-            },
-            {
-              "value": "print-ads",
-              "label": "Print advertising"
-            },
-            {
-              "value": "merchandise",
-              "label": "Merchandise / product for resale"
-            },
-            {
-              "value": "logo-use",
-              "label": "Logo or trademark use"
-            },
-            {
-              "value": "template-resale",
-              "label": "Template for resale"
-            }
-          ]
+          "type": "prose",
+          "source": "how-a-result-is-made",
+          "span": 8
         },
         {
-          "id": "notes",
-          "kind": "text",
-          "label": "Known conditions or notes"
+          "type": "prose",
+          "source": "what-it-does-not-do",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "variant": "ends with the contact link in the same sentence as the conta",
+          "source": "who-runs-it",
+          "span": 8
+        },
+        {
+          "type": "footer"
         }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short headline",
+          "source": "write-about"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "what to send and when to expect an answer, beside the form",
+              "source": "write-about",
+              "span": 7
+            },
+            {
+              "type": "form",
+              "variant": "the working message form with its status line saying whether",
+              "span": 5,
+              "capability": "contact-message",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "Your name",
+                  "name": "name",
+                  "inputType": "text"
+                },
+                {
+                  "type": "input",
+                  "label": "Your email",
+                  "name": "email",
+                  "required": true,
+                  "inputType": "email"
+                },
+                {
+                  "type": "textarea",
+                  "label": "Your message",
+                  "name": "message",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "cannot-help-with",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-we-handle"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-handle",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "paid-accounts",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "your-choices",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "using-this-site"
+        },
+        {
+          "type": "prose",
+          "source": "using-this-site",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "accounts-and-billing",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "liability",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "cookies-we-set"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-we-set",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "controlling-cookies",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "how-to-request"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-request",
+          "span": 8
+        },
+        {
+          "type": "prose",
+          "source": "cancelling",
+          "span": 8
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one compact slab-serif title line only, nothing above or bes",
+                  "source": "checker"
+                },
+                {
+                  "type": "tool",
+                  "variant": "one white card: five labelled selects in a left column, verd",
+                  "capability": "license-checker",
+                  "motion": "the verdict card settles in like a stamp press (scale 0.96 t"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "worked check examples, each showing the inputs chosen and th",
+          "source": "examples",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "variant": "reading column at measure with the one next action beside it",
+          "source": "limits",
+          "span": 8
+        },
+        {
+          "type": "actions",
+          "variant": "one quiet link back to the checker on this page, labelled wi",
+          "source": "limits",
+          "label": "Run another check"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Send a rule correction or support message",
+    "summary": "The contact form's fields are validated and the message text sanitized in the browser; the send itself goes through the platform's shipsite-contact route.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "strip-html"
       ],
-      "output": {
-        "label": "Verdict"
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Message content is sent only to the site owner's contact inbox; nothing is stored on the public site.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name"
       },
-      "acceptance": [
-        {
-          "id": "ac-social-proceed",
-          "given": {
-            "provider": "adobe-stock",
-            "license": "standard",
-            "editorial": "no",
-            "planned-use": "social-media"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Proceed"
-            },
-            {
-              "kind": "contains",
-              "value": "Adobe Stock"
-            },
-            {
-              "kind": "contains",
-              "value": "verified"
-            },
-            {
-              "kind": "not-contains",
-              "value": "Replace"
-            }
-          ]
-        },
-        {
-          "id": "ac-editorial-replace",
-          "given": {
-            "provider": "adobe-stock",
-            "license": "standard",
-            "editorial": "yes",
-            "planned-use": "digital-ads"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Replace"
-            },
-            {
-              "kind": "contains",
-              "value": "editorial use only"
-            },
-            {
-              "kind": "contains",
-              "value": "does not lift"
-            },
-            {
-              "kind": "contains",
-              "value": "Adobe Stock license terms"
-            }
-          ]
-        },
-        {
-          "id": "ac-client-verify",
-          "given": {
-            "provider": "istock",
-            "license": "standard",
-            "editorial": "no",
-            "planned-use": "company-website"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Verify"
-            },
-            {
-              "kind": "contains",
-              "value": "non-transferable"
-            },
-            {
-              "kind": "contains",
-              "value": "on behalf of"
-            },
-            {
-              "kind": "contains",
-              "value": "iStock Content License Agreement"
-            }
-          ]
-        },
-        {
-          "id": "ac-free-merch",
-          "given": {
-            "provider": "unsplash",
-            "license": "free",
-            "editorial": "no",
-            "planned-use": "merchandise"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Replace"
-            },
-            {
-              "kind": "contains",
-              "value": "merchandise"
-            },
-            {
-              "kind": "contains",
-              "value": "significant modification"
-            }
-          ]
-        },
-        {
-          "id": "ac-out-of-coverage",
-          "given": {
-            "provider": "alamy",
-            "license": "standard",
-            "editorial": "no",
-            "planned-use": "social-media"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "not covered"
-            },
-            {
-              "kind": "contains",
-              "value": "Alamy"
-            },
-            {
-              "kind": "not-contains",
-              "value": "Proceed"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The check runs locally; the notes field sharpens the result on screen and is never sent anywhere."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Given a stock provider, license, editorial status, planned use and known conditions, match official rules and return a conditional proceed, replace or verify result with cited clauses and next steps."
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Confirmation that the message was sent"
+      }
+    ],
+    "states": {
+      "idle": "Form ready with field hints",
+      "working": "Sending…",
+      "success": "Message sent — we reply within two business days",
+      "error": "The message was not sent; check the highlighted field and try again",
+      "empty": "No message yet"
+    },
+    "validation": [
+      {
+        "id": "email-format",
+        "rule": "email must contain @",
+        "message": "Enter the email we should reply to"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "license-checker",
+    "title": "Stock license checker",
+    "jtbd": "Given a stock provider, license, editorial status, planned use and known conditions, match official rules and return a conditional proceed, replace or verify result with cited clauses and next steps.",
+    "inputs": [
+      {
+        "id": "provider",
+        "kind": "select",
+        "label": "Image provider",
+        "required": true,
+        "options": [
+          {
+            "value": "adobe",
+            "label": "Adobe Stock"
+          },
+          {
+            "value": "istock",
+            "label": "iStock"
+          },
+          {
+            "value": "shutterstock",
+            "label": "Shutterstock"
+          },
+          {
+            "value": "getty",
+            "label": "Getty Images"
+          },
+          {
+            "value": "unsplash",
+            "label": "Unsplash"
+          }
+        ]
+      },
+      {
+        "id": "license",
+        "kind": "select",
+        "label": "License held",
+        "required": true,
+        "options": [
+          {
+            "value": "standard",
+            "label": "Standard license"
+          },
+          {
+            "value": "extended",
+            "label": "Extended / enhanced license"
+          },
+          {
+            "value": "editorial",
+            "label": "Editorial use only"
+          }
+        ]
+      },
+      {
+        "id": "use",
+        "kind": "select",
+        "label": "Planned use",
+        "required": true,
+        "options": [
+          {
+            "value": "web",
+            "label": "Blog / website content"
+          },
+          {
+            "value": "social",
+            "label": "Social media post"
+          },
+          {
+            "value": "ads",
+            "label": "Paid advertising"
+          },
+          {
+            "value": "print",
+            "label": "Print run (flyers, brochures)"
+          },
+          {
+            "value": "merch",
+            "label": "Physical product / merchandise for sale"
+          },
+          {
+            "value": "logo",
+            "label": "Logo or trademark"
+          },
+          {
+            "value": "template",
+            "label": "Template for resale"
+          }
+        ]
+      },
+      {
+        "id": "conditions",
+        "kind": "select",
+        "label": "Known conditions",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "sensitive",
+            "label": "Sensitive subject (health, political, model implied endorsem"
+          },
+          {
+            "value": "large",
+            "label": "Large distribution (over 500,000 prints / views)"
+          },
+          {
+            "value": "people",
+            "label": "Identifiable people or property"
+          }
+        ]
+      },
+      {
+        "id": "editorial",
+        "kind": "select",
+        "label": "Is the image itself flagged editorial use only?",
+        "required": true,
+        "options": [
+          {
+            "value": "no",
+            "label": "No — regular license"
+          },
+          {
+            "value": "yes",
+            "label": "Yes — flagged editorial use only"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Stamped verdict with cited clauses",
+      "description": "A verdict card: Proceed, Replace, or Verify first in its verdict colour, the reason tied to the official terms it rests on (Adobe Stock license information or iStock Content License Agreement) with a"
+    },
+    "acceptance": [
+      {
+        "id": "adobe-social-proceed",
+        "given": {
+          "provider": "adobe",
+          "license": "standard",
+          "use": "social",
+          "conditions": "none",
+          "editorial": "no"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Proceed"
+          },
+          {
+            "kind": "contains",
+            "value": "Adobe Stock"
+          },
+          {
+            "kind": "contains",
+            "value": "Standard license"
+          }
+        ]
+      },
+      {
+        "id": "istock-merch-replace",
+        "given": {
+          "provider": "istock",
+          "license": "standard",
+          "use": "merch",
+          "conditions": "none",
+          "editorial": "no"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Replace"
+          },
+          {
+            "kind": "contains",
+            "value": "Extended"
+          }
+        ]
+      },
+      {
+        "id": "editorial-ads-replace",
+        "given": {
+          "provider": "adobe",
+          "license": "standard",
+          "use": "ads",
+          "conditions": "none",
+          "editorial": "yes"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Replace"
+          },
+          {
+            "kind": "contains",
+            "value": "editorial"
+          }
+        ]
+      },
+      {
+        "id": "sensitive-verify",
+        "given": {
+          "provider": "istock",
+          "license": "extended",
+          "use": "web",
+          "conditions": "sensitive",
+          "editorial": "no"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Verify"
+          },
+          {
+            "kind": "contains",
+            "value": "release"
+          }
+        ]
+      },
+      {
+        "id": "unsplash-merch-replace",
+        "given": {
+          "provider": "unsplash",
+          "license": "standard",
+          "use": "merch",
+          "conditions": "none",
+          "editorial": "no"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Replace"
+          },
+          {
+            "kind": "contains",
+            "value": "Unsplash"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The check runs entirely in the visitor's browser against a bundled rule table built from the published Adobe Stock and iStock license terms; no input is uploaded, no provider account or credentials ar"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a stock provider, license, editorial status, planned use and known conditions, match official rules and return a conditional proceed, replace or verify result with cited clauses and next steps."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "76ad709aa9ef0e6f74b69a1902db5fa3308ca9d466b36195124e91301903fe61",
-  "assetPlan": [],
-  "recipeCss": ":root{--background:#0F231C;--surface:#F4F6F1;--surface-alt:#E6EBE2;--text:#1C2B24;--text-on-dark:#E9EFE7;--accent:#33B87E;--on-accent:#06231A;--secondary:#A93528;--amber:#8A6210;--line:#C6CFC2;--radius:10px;--radius-card:16px;} html{background:var(--background);} body{color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3,.ss-hero-head h1{font-family:'Newsreader',Georgia,serif;font-weight:600;color:var(--text);} .ss-header,.ss-footer{color:var(--text-on-dark);} .ss-header a,.ss-footer a{color:var(--text-on-dark);} .ss-tool{background:var(--surface);border-radius:var(--radius-card);box-shadow:0 12px 32px rgba(6,20,15,.35);} .ss-field-control,.ss-field-input,select,textarea,input{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);color:var(--text);} .ss-field-control:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:999px;font-weight:700;min-height:48px;} .ss-primary:hover{background:#2AA66F;} .ss-primary:active{background:#248F5F;} .ss-primary[aria-disabled='true']{opacity:.45;} .ss-secondary{background:transparent;color:var(--text);text-decoration:underline;min-height:44px;} .verdict{border:3px solid currentColor;border-radius:var(--radius);padding:.2em .6em;display:inline-block;} .verdict[data-call='proceed']{color:#0E7A4A;} .verdict[data-call='replace']{color:var(--secondary);} .verdict[data-call='verify']{color:var(--amber);} .citation{font-size:.875rem;color:#3D5147;} a{color:#0E6B48;} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
+  "assetPlan": [
+  {
+    "path": "/images/entities/plan-checks.svg",
+    "subject": "Checks per month",
+    "purpose": "",
+    "alt": "Checks per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-checks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-records.svg",
+    "subject": "Project records saved",
+    "purpose": "",
+    "alt": "Project records saved",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-records",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-seats.svg",
+    "subject": "Seats",
+    "purpose": "",
+    "alt": "Seats",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-seats",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pdf.svg",
+    "subject": "PDF export of results",
+    "purpose": "",
+    "alt": "PDF export of results",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pdf",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": "",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "license-check"
-    ],
-    "authE2E": true,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "contact-message",
+    "license-checker"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "License Checker",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Guides",
-      "links": [
-        {
-          "label": "Methodology",
-          "href": "/methodology/"
-        },
-        {
-          "label": "About",
-          "href": "/about/"
-        }
-      ]
-    },
-    {
-      "title": "Support & legal",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund/"
-        },
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Stock License Compliance Explainer Checker is independent and not affiliated with Adobe, iStock, Getty Images or Shutterstock. Results are readings of published license terms, not legal advice.",
-  "analyticsTags": {
-    "ga4": "G-G5QY0LVPBJ",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "stocklicensecomplianceexplainerchecker.com"
-    }
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Checker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "How checks work",
+        "href": "/methodology/"
+      }
+    ]
+  },
+  {
+    "title": "Company",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
   }
+],
+  "footerNote": "Stock License Compliance Explainer Checker is an independent site run by its owner and is not affiliated with, endorsed by, or connected to Adobe, Getty Images or iStock. Results are guidance based on the published license terms as of the checked date, not legal advice."
 }

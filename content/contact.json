@@ -1,43 +1,43 @@
 {
-  "title": "Contact & Corrections — Stock License Checker",
-  "description": "Write to Stock License Compliance Explainer Checker about a result that looks wrong, a missing provider, a billing question or a privacy request.",
-  "h1": "Contact & Corrections",
-  "heroText": "The message form below reaches the site's owner directly. Whatever you write, include the details listed for your kind of message so it can be acted on.",
+  "title": "Contact Stock License Compliance Explainer Checker",
+  "description": "Send a rule correction, a result that looks wrong, or a billing or privacy question to the owner of the stock license checker.",
+  "h1": "Contact the stock license checker",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "write-about",
       "title": "What to write about",
-      "body": "Pick the kind of message that fits and include what it asks for. Messages are read and answered in the order they arrive.",
+      "body": "The message form on this page reaches the site's owner directly. Write about one topic per message and include the details listed here, so the answer can be specific.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the provider, license, editorial status and planned use you entered, the result you got, and the result you expected. Corrections are checked against the published terms before the checker is changed."
+          "body": "Include the provider, the license and editorial status you selected, the planned use, the result you got and the result you expected. If you believe a clause was misread, link the official page you checked."
         },
         {
-          "title": "A missing provider or license type",
-          "body": "Name the provider, the license name as it appears in their agreement, and a link to the page that states it."
+          "title": "A rule correction",
+          "body": "Quote the clause and the provider page it comes from. Adobe Stock and iStock update their terms from time to time, and reported changes are checked against the source before the tool is updated."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Include the plan, the date of the charge and the email on the Stripe receipt. Cancellation and refund terms are on the refunds page."
+          "title": "A billing or plan question",
+          "body": "Name the plan and the date of the charge. Cancellation and renewal questions are answered on the [refund page](/refund/); include your question here if that page does not cover it."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what was submitted through the form and when. Data handling is described in the privacy policy."
+          "body": "Say what you want deleted and the email address on the account. What is kept and why is described on the [privacy page](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
+      "id": "cannot-help-with",
       "title": "What this site cannot help with",
-      "body": "The site cannot buy or retrieve a license for you, verify a specific file's license history in a provider account, or advise on a dispute or claim already in progress. For those, contact the provider's own support or a lawyer."
+      "body": "The owner cannot sell or extend a license on your behalf, confirm a purchase with Adobe or iStock for you, or advise on disputes with a provider. Whether a standard license covers handing files over for a client website, or a use counts as merchandise for resale under an extended license, is exactly what the [checker](/) explains, but the final decision on a specific campaign is yours and, where the result says verify, the provider's. Legal advice on a real dispute needs a lawyer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact & Corrections",
+    "headline": "Contact the stock license checker",
     "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"

@@ -1,40 +1,54 @@
-// The rule set's source material: the providers the checker covers, the
-// planned uses it knows, and the clauses its answers cite. Written from the
-// providers' published license documents, verified 2026-12-11; nothing here
-// is legal advice.
+// The checker's data: the providers the tool knows, the documents their
+// verdicts cite, and the clause summaries each branch quotes. The rules
+// engine (license-rules.ts) reads only from here; re-checking a provider
+// means updating its clauses and the RULE_REVIEWED date, nothing else.
+// Clauses below are close paraphrases of each provider's published terms,
+// reviewed 2026-12-12 against the pages cited per provider.
 
-export type CheckInput = {
+export type Verdict = "proceed" | "verify" | "replace";
+
+export interface CheckInput {
   provider: string;
   license: string;
+  use: string;
+  conditions: string;
   editorial: string;
-  "planned-use": string;
-  notes?: string;
-};
+}
 
-export type Call = "proceed" | "verify" | "replace" | "uncovered";
+export interface Citation {
+  label: string;
+  clause: string;
+  url: string;
+}
 
-export type Citation = { label: string; clause: string; url: string };
+export interface Condition {
+  text: string;
+}
 
-export type Condition = { text: string };
-
-export type CheckResult = {
-  verdict: Call;
+export interface CheckResult {
+  verdict: Verdict;
   headline: string;
   conditions: Condition[];
   missing: string[];
   citations: Citation[];
   reviewed: string;
   stale: boolean;
-};
+}
 
-export const RULE_REVIEWED = "2026-12-11";
+export interface ProviderInfo {
+  name: string;
+  doc: string;
+  url: string;
+  /** Covered providers are re-read on the site's 30-day cycle; their verdicts cite verified clauses. */
+  covered: boolean;
+}
 
-export type ProviderInfo = { name: string; doc: string; url: string; covered: boolean };
+export const RULE_REVIEWED = "2026-12-12";
 
 export const PROVIDERS: Record<string, ProviderInfo> = {
-  "adobe-stock": {
+  adobe: {
     name: "Adobe Stock",
-    doc: "Adobe Stock license terms",
+    doc: "Adobe Stock license information",
     url: "https://stock.adobe.com/license-terms",
     covered: true,
   },
@@ -44,74 +58,102 @@ export const PROVIDERS: Record<string, ProviderInfo> = {
     url: "https://www.istockphoto.com/legal/license-agreement",
     covered: true,
   },
-  unsplash: {
-    name: "Unsplash",
-    doc: "Unsplash license",
-    url: "https://unsplash.com/license",
-    covered: true,
-  },
-  pexels: {
-    name: "Pexels",
-    doc: "Pexels license",
-    url: "https://www.pexels.com/license/",
-    covered: true,
-  },
   shutterstock: {
     name: "Shutterstock",
     doc: "Shutterstock license terms",
     url: "https://www.shutterstock.com/license",
     covered: false,
   },
-  alamy: {
-    name: "Alamy",
-    doc: "Alamy license terms",
-    url: "https://www.alamy.com/",
+  getty: {
+    name: "Getty Images",
+    doc: "Getty Images Content license information",
+    url: "https://www.gettyimages.com/licenses",
     covered: false,
-  },
-  dreamstime: {
-    name: "Dreamstime",
-    doc: "Dreamstime license terms",
-    url: "https://www.dreamstime.com/licenses",
-    covered: false,
-  },
-};
-
-export const USE_LABELS: Record<string, string> = {
-  blog: "a blog or editorial article",
-  "social-media": "a social media post",
-  "company-website": "a company website or marketing site",
-  "digital-ads": "paid digital advertising",
-  "print-ads": "print advertising",
-  merchandise: "merchandise or a product for resale",
-  "logo-use": "a logo or trademark use",
-  "template-resale": "a template for resale",
-};
-
-export const CLAUSES: Record<string, { standard: string; editorial: string }> = {
-  "adobe-stock": {
-    standard:
-      "The Standard license covers web and social media posting with no view limit, email marketing and mobile advertising while expected viewers stay under 500,000, and physical reproductions up to 500,000 copies. Merchandise and templates for resale require the Extended license, and no standard tier covers logo or trademark use without a separate agreement.",
-    editorial:
-      "Content marked Editorial Use Only may be used only in newsworthy or public-interest contexts and never in connection with a commercial purpose; only minor modifications are allowed, and a credit line is required. No license tier lifts this restriction without Adobe Stock's written consent.",
-  },
-  istock: {
-    standard:
-      "The standard license covers advertising, marketing, websites and social media, with physical prints limited to 500,000 unless an extended license is purchased; items for resale and electronic templates require the extended license, and trademark or logo use is restricted.",
-    editorial:
-      "Content marked Editorial Use Only may be used only for newsworthy or public-interest purposes and never for any commercial purpose; no license tier lifts this restriction without iStock's consent.",
   },
   unsplash: {
-    standard:
-      "Photos may be used commercially, for free, without attribution; you cannot sell unaltered copies of a photo, use photos without significant modification as the substance of a product, or claim trademark rights over them.",
-    editorial: "",
-  },
-  pexels: {
-    standard:
-      "Photos are free for commercial use without attribution; you cannot sell unaltered copies of a photo or use identifiable people in a bad or offensive light.",
-    editorial: "",
+    name: "Unsplash",
+    doc: "Unsplash license",
+    url: "https://unsplash.com/license",
+    covered: false,
   },
 };
 
-export function editorialClauseFor(provider: string): string {
-  return CLAUSES[provider]?.editorial ?? "";
-}
+// Clause summaries, quoted closely from each provider's published terms.
+export const CLAUSES: Record<string, Record<string, Citation>> = {
+  adobe: {
+    standard: {
+      label: "Adobe Stock license information — Standard license",
+      clause:
+        "Reproduce up to 500,000 copies in all media; include the asset in email marketing, mobile advertising or a broadcast program when the expected number of viewers stays under 500,000; post to a website or social media site with no limit on views; merchandise, templates and other products for resale are excluded.",
+      url: "https://stock.adobe.com/license-terms",
+    },
+    extended: {
+      label: "Adobe Stock license information — Extended license",
+      clause:
+        "Reproduce the asset beyond the 500,000 copy and viewer restriction, and create merchandise or products for resale where the main value of the product lies in the asset itself — a coffee mug, a t-shirt; distributing the stand-alone file is still excluded.",
+      url: "https://stock.adobe.com/license-terms",
+    },
+    editorial: {
+      label: "Adobe Stock license information — Editorial Use Only",
+      clause:
+        "Editorial assets may be used only in relation to events or topics that are newsworthy or of public interest; advertisements, promotions, endorsements, advertorials, commercial blogs and merchandise are excluded even with an Extended license, unless Adobe gives written consent; the credit line on the file is required.",
+      url: "https://stock.adobe.com/license-terms",
+    },
+    releases: {
+      label: "Adobe Stock license information — Releases",
+      clause:
+        "Releases are obtained where the asset page marks them; uses must stay free of defamatory or sensitive treatment, and a disclaimer accompanies sensitive uses.",
+      url: "https://stock.adobe.com/license-terms",
+    },
+  },
+  istock: {
+    standard: {
+      label: "iStock Content License Agreement — Standard license",
+      clause:
+        "Unlimited projects in any media and print runs up to 500,000 physical copies; products for resale, electronic templates for resale and logo or trademark use are excluded unless a custom license is bought; sensitive uses require an “illustrative purposes only, person depicted is a model” disclaimer.",
+      url: "https://www.istockphoto.com/legal/license-agreement",
+    },
+    extended: {
+      label: "iStock Content License Agreement — Extended license",
+      clause:
+        "Unlimited print runs; products for resale up to 100,000 cards, stationery and stickers, 10,000 posters, calendars, mugs and mousepads, and 2,000 apparel, toy, game, CD or framed-art items; electronic products and templates unlimited; logo or trademark use still needs a custom license.",
+      url: "https://www.istockphoto.com/legal/license-agreement",
+    },
+    editorial: {
+      label: "iStock Content License Agreement — Editorial content",
+      clause:
+        "Content marked “editorial use only” may not be used for any commercial, promotional, advertising or merchandising purpose, and editorial content is not model or property released.",
+      url: "https://www.istockphoto.com/legal/license-agreement",
+    },
+    releases: {
+      label: "iStock Content License Agreement — Releases",
+      clause:
+        "Model releases are included where the asset page shows one; property releases are not obtained by iStock, and the agreement asks the user to confirm release status before a people-centred or sensitive use ships.",
+      url: "https://www.istockphoto.com/legal/license-agreement",
+    },
+  },
+  shutterstock: {
+    standard: {
+      label: "Shutterstock license terms",
+      clause:
+        "Shutterstock's published structure covers web, social and print uses up to 500,000 copies under its standard license; items for resale need its extended license. This checker has not verified the exact clauses — read the current terms before relying on them.",
+      url: "https://www.shutterstock.com/license",
+    },
+  },
+  getty: {
+    standard: {
+      label: "Getty Images Content license information",
+      clause:
+        "Getty Images' published structure covers web, social and print uses up to 500,000 copies under its standard license; items for resale need its extended license. This checker has not verified the exact clauses — read the current terms before relying on them.",
+      url: "https://www.gettyimages.com/licenses",
+    },
+  },
+  unsplash: {
+    standard: {
+      label: "Unsplash license",
+      clause:
+        "Photos are free for commercial and personal projects; selling copies of a photo without first significantly modifying it, or using photos as the substance of a competing service, is not allowed.",
+      url: "https://unsplash.com/license",
+    },
+  },
+};
