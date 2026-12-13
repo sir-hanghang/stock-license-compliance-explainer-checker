@@ -35,6 +35,22 @@
       "action": "checkout",
       "product": "team-yearly",
       "provider": "stripe"
+    },
+    {
+      "label": "Start Agency — $100/mo",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "agency",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Enterprise — $300/mo",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "enterprise",
+      "provider": "stripe"
     }
   ],
   "sections": [

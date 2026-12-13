@@ -38,9 +38,9 @@ const DISPLAY: Record<string, PriceDisplay> = {
   team: { figure: "$24", period: "a month", saving: "Annual saves $48 a year." },
   "team-annual": { figure: "$20", period: "a month", note: "billed $240 yearly · save 17%", saving: "Save $48 a year compared to monthly." },
   agency: { figure: "$100", period: "a month", saving: "Annual saves $201 a year." },
-  "agency-annual": { figure: "$83.25", period: "a month", note: "billed $999 yearly · save 17%" },
+  "agency-annual": { figure: "$83.25", period: "a month", note: "billed $999 yearly · save 17%", saving: "Monthly for a year costs $1,200 — this is one $999 payment." },
   enterprise: { figure: "$300", period: "a month", saving: "Annual saves $601 a year." },
-  "enterprise-annual": { figure: "$249.92", period: "a month", note: "billed $2,999 yearly · save 17%" },
+  "enterprise-annual": { figure: "$249.92", period: "a month", note: "billed $2,999 yearly · save 17%", saving: "Save $601 a year compared to monthly." },
 };
 
 type PlanItem = { title: string; body: string };
