@@ -5,7 +5,7 @@
   "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: freelancers on Studio, studios and agencies on Team, larger teams on Agency and Enterprise.",
   "ctas": [
     {
-      "label": "Try Studio — $6 first month, then $12/mo",
+      "label": "Try Studio",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -100,7 +100,7 @@
     {
       "id": "studio-intro",
       "title": "First month offer",
-      "body": "New customers get Studio for $6 for their first month, then $12 a month. It applies once, to the first subscription only."
+      "body": "New customers get the first-month offer on the Studio plan: the intro price covers the first month, and the regular monthly price starts with the second. It applies once, to the first subscription only."
     }
   ],
   "faq": [

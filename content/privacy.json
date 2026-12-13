@@ -1,5 +1,5 @@
 {
-  "title": "Privacy Policy — Stock License Compliance Checker",
+  "title": "Privacy Policy — Stock License Compliance Explainer Checker",
   "description": "How Stock License Compliance Explainer Checker handles the details you enter in the checker and the contact form, and what Stripe receives on payment.",
   "h1": "Privacy Policy",
   "heroText": "This site collects as little as the job allows. Here is exactly what is handled, where, and for how long.",
@@ -28,11 +28,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-13"
   }
 }

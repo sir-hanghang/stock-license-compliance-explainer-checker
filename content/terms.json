@@ -1,5 +1,5 @@
 {
-  "title": "Terms of Use — Stock License Compliance Checker",
+  "title": "Terms of Service — Stock License Compliance Explainer Checker",
   "description": "Terms of use for Stock License Compliance Explainer Checker: informational purpose, no legal advice, subscription terms and limitations of liability.",
   "h1": "Terms of Use",
   "heroText": "By using this site you accept these terms. They are written plainly: what the tool is for, what it is not, and what a paid plan buys.",
@@ -33,11 +33,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-13"
   }
 }

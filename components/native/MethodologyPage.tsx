@@ -68,7 +68,7 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           {(content.sections ?? []).map((section, i) => (
             <section className="doc-section doc-split" id={section.id} key={section.id}>
               <h2>{section.title}</h2>
-              <div className="doc-body">
+              <div className={`doc-body${i === 0 ? " doc-body--split" : ""}`}>
                 <div className="prose">
                   <Markdown text={section.body} />
                 </div>
