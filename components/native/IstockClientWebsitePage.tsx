@@ -102,10 +102,6 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
               </div>
             </section>
           ) : null}
-          <div className="closing">
-            <p className="closing-line">{strings.closingLine}</p>
-            <a className="cta-button" href="#checker">{strings.backToTool}</a>
-          </div>
         </div>
       </main>
       <SiteFooter config={config} />

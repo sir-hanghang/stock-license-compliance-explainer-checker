@@ -106,7 +106,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <Markdown text={content.heroText} className="lede" />
           </div>
           {(content.sections ?? []).map((section) =>
-            section.id === "messages" ? (
+            section.id === "what-to-write" ? (
               <section key={section.id} id={section.id} className="doc-section contact-block">
                 <div className="section-head">
                   <h2>{section.title}</h2>

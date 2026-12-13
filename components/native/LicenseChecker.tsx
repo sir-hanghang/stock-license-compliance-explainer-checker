@@ -9,7 +9,7 @@ import { track } from "@/lib/shipsite-events";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
-import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
+import { OfferCard, type PaywallOffer } from "../Paywall";
 import {
   checkLicense,
   type CheckInput,
@@ -153,79 +153,6 @@ export default function LicenseChecker({
   const [phase, setPhase] = useState<"idle" | "working" | "done" | "failed">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [copied, setCopied] = useState(false);
-  // The saved-record flow (paid tiers keep the check as a dated record):
-  // POST /api/records maps its own responses to states — 401 sign-in gate,
-  // 403 free tier, 429 monthly limit, 201 saved.
-  type SaveState =
-    | { kind: "saving" }
-    | { kind: "saved"; recordId: string; remaining: number }
-    | { kind: "gate" }
-    | { kind: "free" }
-    | { kind: "limit"; tier: string; free: number; paid: number }
-    | { kind: "contact" }
-    | { kind: "error" };
-  const [save, setSave] = useState<SaveState | null>(null);
-
-  async function saveRecord() {
-    if (!result) return;
-    track("task_start", { operation: "save-record" });
-    setSave({ kind: "saving" });
-    try {
-      const response = await fetch("/api/records", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          provider: values.provider || "adobe",
-          license: "standard",
-          editorial: values.editorial || "commercial",
-          use: values.use || "web-social",
-          rights: "standard",
-          modification: "unspecified",
-          competition: "unspecified",
-          authority: "unspecified",
-          version: "current",
-          decision: { ...result, action: result.verdict },
-          notes: values.notes.trim() || "none",
-        }),
-      });
-      if (response.status === 201) {
-        const data = (await response.json()) as { id: string; remaining_this_month: number };
-        track("task_complete", { operation: "save-record" });
-        setSave({ kind: "saved", recordId: data.id, remaining: data.remaining_this_month });
-      } else if (response.status === 401) {
-        setSave({ kind: "gate" });
-      } else if (response.status === 403) {
-        setSave({ kind: "free" });
-      } else if (response.status === 429) {
-        const data = (await response.json().catch(() => null)) as { plan?: string } | null;
-        const tier = data?.plan === "team" || data?.plan === "agency" || data?.plan === "enterprise" ? data.plan : "studio";
-        if (tier === "enterprise") {
-          setSave({ kind: "contact" });
-          return;
-        }
-        // Contract numbers live in /api/pay/plan; these match them as fallback.
-        let free = tier === "studio" ? 20 : 200;
-        let paid = tier === "studio" ? 200 : 1000;
-        try {
-          const planResponse = await fetch("/api/pay/plan");
-          const body = (await planResponse.json()) as { plans?: Record<string, { limits?: { saved_records?: number } }> };
-          const plans = body.plans ?? {};
-          const nextId = tier === "studio" ? "team" : "agency";
-          free = plans?.[tier]?.limits?.saved_records ?? free;
-          paid = plans?.[nextId]?.limits?.saved_records ?? paid;
-        } catch {
-          // keep the contract constants
-        }
-        setSave({ kind: "limit", tier, free, paid });
-      } else {
-        setSave({ kind: "error" });
-      }
-    } catch {
-      track("task_error", { operation: "save-record", reason: "network" });
-      setSave({ kind: "error" });
-    }
-  }
   const valuesRef = useRef(values);
   valuesRef.current = values;
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -252,17 +179,6 @@ export default function LicenseChecker({
     if (!resultText || typeof document === "undefined") return undefined;
     return URL.createObjectURL(new Blob([resultText], { type: "text/markdown" }));
   }, [resultText]);
-
-  // The limit card's offer: the next tier up for the tier that hit its monthly
-  // record cap (Studio → Team, Team → Agency; Enterprise has none and gets the
-  // contact line instead).
-  const limitOffer: PaywallOffer | null =
-    save?.kind === "limit" && save.tier === "studio"
-      ? { id: "limit-team-upgrade", tierId: "team", button: s.tool.upTeamButton, terms: s.tool.upTeamTerms, href: "/api/pay/checkout?plan=team" }
-      : save?.kind === "limit" && save.tier === "team"
-        ? { id: "limit-agency-upgrade", tierId: "agency", button: s.tool.upAgencyButton, terms: s.tool.upAgencyTerms, href: "/api/pay/checkout?plan=agency" }
-        : null;
-  const tierName = (tier: string) => (tier === "studio" ? s.tool.tierStudio : tier === "team" ? s.tool.tierTeam : s.tool.tierAgency);
 
   const offer: PaywallOffer | null = payReady
     ? {
@@ -476,50 +392,9 @@ export default function LicenseChecker({
                   {s.tool.download}
                 </a>
               ) : null}
-              <button
-                type="button"
-                className="quiet-action save-action"
-                onClick={saveRecord}
-                aria-busy={save?.kind === "saving" || undefined}
-                data-jtbd-action="save-record"
-              >
-                {save?.kind === "saving" ? s.tool.saving : s.tool.save}
-              </button>
             </div>
-            {save?.kind === "saved" ? (
-              <p className="save-line" role="status">
-                {s.tool.savedLine.replace("{n}", String(save.remaining))}{" "}
-                <a href={`/api/records/${save.recordId}/export`} download onClick={() => track("export", { format: "pdf" })}>
-                  {s.tool.downloadPdf}
-                </a>
-              </p>
-            ) : null}
-            {save?.kind === "gate" ? (
-              <p className="save-line">
-                {s.tool.saveGateSignedOut}{" "}
-                <a href="/api/auth/google/start">{s.tool.signInLink}</a>
-              </p>
-            ) : null}
-            {save?.kind === "free" ? <p className="save-line">{s.tool.saveGateFree}</p> : null}
-            {save?.kind === "contact" ? (
-              <p className="save-line">
-                {s.tool.limitContactLine}{" "}
-                <a href="/contact/">{s.tool.contactLink}</a>
-              </p>
-            ) : null}
-            {save?.kind === "error" ? <p className="save-line" role="alert">{s.tool.saveError}</p> : null}
-            {save?.kind === "limit" && limitOffer ? (
-              <LimitCard
-                offer={limitOffer}
-                title={s.tool.limitTitle.replace("{tier}", tierName(save.tier))}
-                limit={{ free: save.free, paid: save.paid, unit: "record" }}
-                freeLabel={tierName(save.tier)}
-                paidLabel={tierName(save.tier === "studio" ? "team" : "agency")}
-                workaround={s.tool.limitWorkaround}
-              />
-            ) : null}
           </div>
-          {offer && save?.kind !== "limit" ? (
+          {offer ? (
             <OfferCard
               compact
               moment="export"

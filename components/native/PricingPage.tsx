@@ -103,15 +103,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <section key={section.id} id="plans" className="doc-section pricing-board">
               <h2>{section.title}</h2>
               <div className="pricing-shell">
-                <div className="billing-toggle" role="radiogroup" aria-label={strings.pricing.toggleGroup}>
-                  <label className="billing-option billing-option--monthly">
+                <input type="radio" id="billing-monthly" name="billing" defaultChecked className="billing-radio" />
+                <input type="radio" id="billing-annual" name="billing" className="billing-radio" />
+                <div className="billing-toggle">
+                  <label htmlFor="billing-monthly" className="billing-option">
                     {strings.pricing.toggleMonthly}
-                    <input type="radio" name="billing" defaultChecked className="billing-radio" />
                   </label>
-                  <label className="billing-option billing-option--annual">
+                  <label htmlFor="billing-annual" className="billing-option">
                     {strings.pricing.toggleAnnual}
                     <span className="billing-save">{strings.pricing.toggleSave}</span>
-                    <input type="radio" name="billing" className="billing-radio" />
                   </label>
                 </div>
                 <div className="plans-grid pricing-cols">

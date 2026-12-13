@@ -15,19 +15,15 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
 
-/** The verdict words are the tool's own result words, from ui-strings: the call
- * key arrives lowercase from the copy's title ("… — proceed"). */
-const CALL_KEYS = { proceed: true, verify: true, replace: true } as const;
-type CallKey = keyof typeof CALL_KEYS;
+const CALL_WORDS: Record<string, string> = { proceed: "Proceed", verify: "Verify", replace: "Replace" };
 
 /** The verdict word leads each example card: "… — proceed" splits into the
  * card's subject and its call, both as the copy wrote them. */
-function callOf(title: string): { rest: string; call: CallKey | null } {
+function callOf(title: string): { rest: string; call: string | null } {
   const at = title.lastIndexOf("—");
   if (at > 0) {
     const call = title.slice(at + 1).trim().toLowerCase();
-    if (call === "proceed" || call === "verify" || call === "replace")
-      return { rest: title.slice(0, at).trim(), call };
+    if (call in CALL_WORDS) return { rest: title.slice(0, at).trim(), call };
   }
   return { rest: title, call: null };
 }
@@ -35,11 +31,6 @@ function callOf(title: string): { rest: string; call: CallKey | null } {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const s = strings.home;
-  const CALL_WORDS: Record<CallKey, string> = {
-    proceed: strings.tool.verdictProceed,
-    verify: strings.tool.verdictVerify,
-    replace: strings.tool.verdictReplace,
-  };
   const sections: PageSection[] = content.sections ?? [];
   const nodes: ReactNode[] = [];
   const paired = new Set<string>();
@@ -160,7 +151,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
         <div className="container closing">
-          <p className="closing-line">{s.closingLine}</p>
+          <p className="closing-line">One more image to clear before the client sees it? The checker waits at the top of this page.</p>
           <a className="cta-button" href="#checker">{s.backToTool}</a>
         </div>
       </main>
