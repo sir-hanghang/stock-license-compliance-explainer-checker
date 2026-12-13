@@ -218,8 +218,8 @@ export function istockBranch(input: CheckInput): Branch {
     }
     return {
       ...out,
-      rank: 2,
-      headline: "Replace this standard-license image or obtain an iStock Extended License for resale products or electronic templates.",
+      rank: 1,
+      headline: "Verify the license tier: items for resale and electronic templates need iStock's extended license.",
       conditions: [
         ...out.conditions,
         { text: "Confirm the receipt names the extended license, or buy it before the product or template goes on sale." },

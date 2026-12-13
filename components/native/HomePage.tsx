@@ -98,6 +98,35 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="prose">
             <Markdown text={section.body} />
           </div>
+          {section.id === "checker" ? (
+            <figure className="ask-return">
+              <div className="table-scroll">
+                <table className="compare-table">
+                  <thead>
+                    <tr><th scope="col">The checker asks</th><th scope="col">What you enter</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Provider</th><td>Adobe Stock or iStock — the matching terms load for the one you pick</td></tr>
+                    <tr><th scope="row">License on the image</th><td>The license name on the download page or receipt</td></tr>
+                    <tr><th scope="row">Editorial use only?</th><td>Whether the image is marked editorial</td></tr>
+                    <tr><th scope="row">Planned use</th><td>A social media ad, a client website, merchandise for resale, …</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="table-scroll">
+                <table className="compare-table">
+                  <thead>
+                    <tr><th scope="col">It returns</th><th scope="col">What that means</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Proceed</th><td>The license covers this use — the clause behind it is cited</td></tr>
+                    <tr><th scope="row">Replace</th><td>This image cannot back the use — swap it or clear it with the provider first</td></tr>
+                    <tr><th scope="row">Verify</th><td>A condition decides — the checker lists exactly what to confirm before you publish</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          ) : null}
         </div>
       </section>,
     );

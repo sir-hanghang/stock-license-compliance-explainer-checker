@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/shipsite-events";
 
 // The checker: the pale permit card on the dark ground. Inputs on the left
 // half; the verdict lands on the right half as the design drew it — stamp
@@ -10,6 +9,7 @@ import { track } from "@/lib/shipsite-events";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { OfferCard, type PaywallOffer } from "../Paywall";
+import { track } from "../../lib/shipsite-events";
 import {
   checkLicense,
   type CheckInput,
@@ -17,65 +17,54 @@ import {
 } from "../../lib/license-rules";
 import type { UiStrings } from "../../lib/ui-strings";
 
+// The frozen tool spec (tool-specs.json): four selects plus an optional notes
+// textarea. The defaults are the first acceptance sample's answers.
 const PROVIDER_OPTIONS = [
-  {
-    "value": "adobe-stock",
-    "label": "Adobe Stock"
-  },
-  {
-    "value": "istock",
-    "label": "iStock"
-  }
+  { value: "adobe-stock", label: "Adobe Stock" },
+  { value: "istock", label: "Getty Images / iStock" },
+  { value: "shutterstock", label: "Shutterstock" },
+  { value: "alamy", label: "Alamy" },
+  { value: "dreamstime", label: "Dreamstime" },
+  { value: "unsplash", label: "Unsplash" },
+  { value: "pexels", label: "Pexels" },
+];
+const LICENSE_OPTIONS = [
+  { value: "standard", label: "Standard / royalty-free" },
+  { value: "enhanced", label: "Enhanced / extended" },
+  { value: "editorial-only", label: "Editorial-only" },
+  { value: "free", label: "Free license (Unsplash/Pexels style)" },
+  { value: "subscription", label: "Subscription (standard)" },
 ];
 const EDITORIAL_OPTIONS = [
-  {
-    "value": "commercial",
-    "label": "Commercial-use asset"
-  },
-  {
-    "value": "editorial",
-    "label": "Editorial-use only"
-  }
+  { value: "no", label: "No" },
+  { value: "yes", label: "Yes" },
 ];
 const USE_OPTIONS = [
-  {
-    "value": "web-social",
-    "label": "Website / social media"
-  },
-  {
-    "value": "paid-ads",
-    "label": "Paid advertising"
-  },
-  {
-    "value": "print-500k",
-    "label": "Print run under 500,000 copies"
-  },
-  {
-    "value": "merch",
-    "label": "Merchandise / resale item"
-  },
-  {
-    "value": "logo",
-    "label": "Logo or trademark use"
-  },
-  {
-    "value": "template",
-    "label": "Template for resale"
-  }
+  { value: "blog", label: "Blog / editorial article" },
+  { value: "social-media", label: "Social media post" },
+  { value: "company-website", label: "Company website / marketing" },
+  { value: "digital-ads", label: "Paid advertising (digital)" },
+  { value: "print-ads", label: "Print advertising" },
+  { value: "merchandise", label: "Merchandise / product for resale" },
+  { value: "logo-use", label: "Logo or trademark use" },
+  { value: "template-resale", label: "Template for resale" },
 ];
-const SELECT_FIELDS = ["provider", "editorial", "use"] as const;
+
+const SELECT_FIELDS = ["provider", "license", "editorial", "planned-use"] as const;
 type SelectField = (typeof SELECT_FIELDS)[number];
 
 const OPTIONS: Record<SelectField, { value: string; label: string }[]> = {
   provider: PROVIDER_OPTIONS,
+  license: LICENSE_OPTIONS,
   editorial: EDITORIAL_OPTIONS,
-  use: USE_OPTIONS,
+  "planned-use": USE_OPTIONS,
 };
 
 const DEFAULTS: Record<SelectField, string> & { notes: string } = {
   provider: "adobe-stock",
-  editorial: "commercial",
-  use: "web-social",
+  license: "standard",
+  editorial: "no",
+  "planned-use": "social-media",
   notes: "",
 };
 
@@ -173,7 +162,7 @@ export default function LicenseChecker({
   }, []);
 
   const working = phase === "working";
-  const ready = values.use !== "";
+  const ready = values["planned-use"] !== "";
   const resultText = useMemo(() => (result ? buildResultText(result, s) : ""), [result, s]);
   const downloadHref = useMemo(() => {
     if (!resultText || typeof document === "undefined") return undefined;
@@ -198,9 +187,10 @@ export default function LicenseChecker({
     event.preventDefault();
     if (working) return;
     if (!ready) {
-      document.getElementById("check-use")?.focus();
+      document.getElementById("check-planned-use")?.focus();
       return;
     }
+    track("task_start", { tool: "license-check" });
     setPhase("working");
   }
 
@@ -210,15 +200,13 @@ export default function LicenseChecker({
     if (phase !== "working") return;
     const timer = window.setTimeout(() => {
       try {
-        const checked = checkLicense({
-          provider: valuesRef.current.provider, editorial: valuesRef.current.editorial === "editorial" ? "yes" : "no",
-          license: "standard", notes: valuesRef.current.notes,
-          "planned-use": ({"web-social":"company-website","paid-ads":"digital-ads","print-500k":"print-ads", merch:"merchandise",logo:"logo-use",template:"template-resale"} as Record<string,string>)[valuesRef.current.use],
-        } as CheckInput);
+        const checked = checkLicense(valuesRef.current as unknown as CheckInput);
         setResult(checked);
+        track("task_complete", { tool: "license-check", verdict: checked.verdict });
       } catch {
         setResult(null);
         setPhase("failed");
+        track("task_error", { tool: "license-check", reason: "check_failed" });
         return;
       }
       setPhase("done");
@@ -245,10 +233,12 @@ export default function LicenseChecker({
     if (working) return;
     setValues({
       provider: "istock",
-          editorial: "commercial",
-      use: "merch",
+      license: "standard",
+      editorial: "no",
+      "planned-use": "merchandise",
       notes: s.tool.exampleNotes,
     });
+    track("task_start", { tool: "license-check", example: true });
     setPhase("working");
   }
 
@@ -305,17 +295,6 @@ export default function LicenseChecker({
             onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
           />
         ))}
-        <div className="notes-fold">
-          <label className="notes-label" htmlFor="check-notes">{s.tool.notesToggle}</label>
-          <textarea
-            id="check-notes"
-            data-tool-input="notes"
-            rows={3}
-            value={values.notes}
-            placeholder={s.tool.notesPlaceholder}
-            onChange={(event) => setValues((current) => ({ ...current, notes: event.target.value }))}
-          />
-        </div>
         <button
           type="submit"
           className={`primary-action${ready && !working ? "" : " is-not-ready"}`}
@@ -326,7 +305,27 @@ export default function LicenseChecker({
           {working ? s.tool.primaryWorking : ready ? s.tool.primaryReady : s.tool.primaryNotReady}
         </button>
         <p className="free-line">{s.tool.freeLine}</p>
-
+        <details className="notes-fold more-options">
+          <summary>{s.tool.moreOptions}</summary>
+          <label className="notes-label" htmlFor="check-notes">{s.tool.notesToggle}</label>
+          <textarea
+            id="check-notes"
+            data-tool-input="notes"
+            rows={3}
+            value={values.notes}
+            placeholder={s.tool.notesPlaceholder}
+            onChange={(event) => setValues((current) => ({ ...current, notes: event.target.value }))}
+          />
+          <p className="reset-line">
+            <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
+          </p>
+          <p className="example-line">
+            <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
+              {s.tool.exampleLabel}
+            </button>
+          </p>
+          <p className="example-credit" data-shipsite-example-credit>{s.tool.exampleCredit}</p>
+        </details>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
       <div className="permit-result" aria-live="polite">
@@ -406,7 +405,7 @@ export default function LicenseChecker({
           ) : null}
           </>
         ) : working ? (
-          <div className="result-waiting" role="status">{s.tool.primaryWorking}<span role="progressbar" aria-label={s.tool.primaryWorking} /></div>
+          <p className="result-waiting" role="status">{s.tool.primaryWorking}</p>
         ) : (
           <p className="result-empty">{s.tool.resultEmpty}</p>
         )}

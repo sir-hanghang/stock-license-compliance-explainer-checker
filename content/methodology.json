@@ -1,47 +1,46 @@
 {
   "title": "How License Checks Work — Stock License Compliance Checker",
-  "description": "The four steps behind every result: what the checker reads, which official terms it matches, and how a proceed, replace or verify decision is made.",
-  "h1": "How a license check works",
-  "heroText": "Every result on this site is built the same way, in four steps, from answers only you can give and terms only the provider can publish. Nothing about your project leaves your browser.",
-  "ctas": [],
+  "description": "Where the rules come from, how a check matches your inputs to them, and how a rule gets corrected. Read this before you trust a result.",
+  "h1": "How license checks work",
+  "heroText": "Every result traces back to a published clause. This page shows where the rules come from and the order the checker matches them in, so you can judge each answer yourself.",
+  "ctas": [
+    {
+      "label": "Run a check",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "inputs",
-      "title": "The four steps",
-      "body": "A check is only as good as the inputs, so the tool asks for each one the official terms turn on.",
-      "steps": [
-        {
-          "title": "Capture the inputs",
-          "body": "The provider, whether the image is flagged editorial use only, the planned use, and any condition you already know — audience size, print run, client handoff — typed into the notes field."
-        },
-        {
-          "title": "Match against published terms",
-          "body": "The checker compares your answers with the provider's current published terms: the [Adobe Stock license information page](https://stock.adobe.com/license-terms) and the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Rules are reviewed when either provider updates its terms."
-        },
-        {
-          "title": "Return a conditional result",
-          "body": "Each result names the clause it rests on, states any condition attached to it, and gives the date the terms were last checked. Proceed means the published terms cover this use; replace means they do not; verify means a fact only you can confirm decides it."
-        },
-        {
-          "title": "Record and re-check",
-          "body": "A check answered is not a project finished: providers amend their terms. Saved records with citations, PDF handoff sheets and reminders when terms change are what the [paid plans](/pricing/) add. The reading of terms itself is described further on [the about page](/about/)."
-        }
-      ]
+      "id": "sources",
+      "title": "Read the clause behind the call",
+      "body": "Open the citation in a [license check](/#checker). For an Adobe Stock image it points to [Adobe’s license information](https://stock.adobe.com/license-terms); for iStock, to the [Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Compare the cited condition with the agreement attached to your purchase. The checker does not have access to your receipt."
     },
     {
-      "id": "conditional",
-      "title": "Why every result is conditional",
-      "body": "The terms behind a result can move: both providers have amended their license agreements before, and an older order may sit under the version in force when it was placed. That is why the checker gives a condition and a check date rather than a verdict, and why a verify result asks for a fact only you can confirm — the exact clause on your invoice, a client's identity, an audience figure."
+      "id": "matching",
+      "title": "Match the file to its intended use",
+      "body": "The provider and license identify the terms to compare. The editorial marking matters separately: an extended license does not make an editorial image suitable for advertising. The planned use determines which condition to read next. For a client website that can be who holds the license, not how many people visit the site — the [iStock client-website page](/istock-license-client-website/) walks that handoff through with a preset check. Where a fact is missing, verify it before treating the result as permission."
+    },
+    {
+      "id": "updates",
+      "title": "When the published terms differ",
+      "body": "A rule describes the version reviewed, not every agreement a provider has issued. If the citation has moved or a condition no longer matches the published text, [send a correction](/contact/) with the provider, planned use and clause. For an older download, check the agreement in your order history rather than assuming today’s wording applied when you bought it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How a license check works",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    },
-    "url": "https://stocklicensecomplianceexplainerchecker.com/methodology/"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How license checks work",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/methodology/",
+        "description": "Where the license rules come from, how a check matches inputs to them, and how rules are kept current and corrected.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker",
+          "url": "https://stocklicensecomplianceexplainerchecker.com/"
+        }
+      }
+    ]
   }
 }

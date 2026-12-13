@@ -13,8 +13,9 @@ import type { PageSection } from "../../lib/content";
 
 const PRESET: CheckerPreset = {
   provider: "istock",
-  editorial: "commercial",
-  use: "web-social",
+  license: "standard",
+  editorial: "no",
+  "planned-use": "company-website",
 };
 
 export default function IstocClientWebsitePage({ content, config }: NativeRouteProps) {
@@ -56,7 +57,6 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
         <div className="container">
           <div className="title-band">
             <h1>{content.h1}</h1>
-            <div id="checker" className="tool-section"><LicenseChecker strings={strings} preset={PRESET} /></div>
           </div>
           {content.heroText ? (
             <div className="section-head lede-band">
@@ -66,10 +66,10 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
           {before.map(renderSection)}
         </div>
         {checker ? (
-          <section className="tool-section" id="checker-explainer">
+          <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
               <h2>{checker.title}</h2>
-              
+              <LicenseChecker strings={strings} preset={PRESET} />
               <div className="prose">
                 <Markdown text={checker.body} />
               </div>

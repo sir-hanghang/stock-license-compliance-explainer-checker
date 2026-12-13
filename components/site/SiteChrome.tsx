@@ -84,7 +84,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               account control, so it never appears twice (P5). Signed in, the
               drawer repeats the account actions at a comfortable touch
               target. */}
-          <AccountArea layout="list" />
+          {account.status === "signed-in" ? <AccountArea layout="list" /> : null}
         </nav>
       ) : null}
     </header>
@@ -111,7 +111,7 @@ export function SiteFooter({ config }: ChromeProps) {
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <a href={link.href} {...(link.portal ? { "data-shipsite-billing-portal": "true" } : null)}>{link.label}</a>
                 </li>
               ))}
             </ul>

@@ -1,11 +1,11 @@
 {
   "name": "Stock License Compliance Explainer Checker",
   "short_name": "Stock License Compliance",
-  "description": "Check whether your Adobe Stock or iStock image license covers the use you plan. Free, runs in your browser, and cites the official license terms behind every result.",
+  "description": "Check whether your Adobe Stock or iStock image license covers your planned use. Free browser check with cited official terms and a clear next step.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eff2ec",
-  "theme_color": "#eff2ec",
+  "background_color": "#0f231c",
+  "theme_color": "#0f231c",
   "icons": [
     {
       "src": "/favicon.svg",

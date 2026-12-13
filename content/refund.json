@@ -1,34 +1,25 @@
 {
-  "title": "Refund & Cancellation Policy",
-  "description": "How to cancel a plan, what happens to your records when you do, and when a charge is refunded.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "You can cancel a paid plan at any time, and we refund charges that did not deliver what the plan described.",
+  "title": "Refund Policy — Stock License Compliance Explainer Checker",
+  "description": "Refund Policy for Stock License Compliance Explainer Checker: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Stock License Compliance Explainer Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancel in your account settings, any time. Your plan stays active until the end of the period you have paid for, then it does not renew. Your account returns to the free tier: on-screen checks keep working, saved records above the free limit stay viewable until you export or delete them, and monthly PDF export allowances end with the paid period."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "If a charge did not deliver what the plan described, write to us through the contact page within 14 days of the charge, with the date of the charge and what went wrong. We refund where the fault is ours, and we will always first try to fix the problem if you prefer that. Yearly plans cancelled mid-term do not renew; whether a partial refund applies depends on what you used, and we will tell you plainly before anything is charged or reversed."
-    },
-    {
-      "id": "disputes",
-      "title": "Before you dispute",
-      "body": "A card dispute costs both sides time. A message to the contact page reaches us directly and is answered first."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund and cancellation policy",
-    "url": "https://stocklicensecomplianceexplainerchecker.com/refund/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Stock License Compliance Explainer Checker"
-    }
+    "name": "Refund Policy",
+    "dateModified": "2026-12-11"
   }
 }
