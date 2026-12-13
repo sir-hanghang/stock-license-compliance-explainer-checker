@@ -23,15 +23,20 @@ import { baseTier } from "./auth.mjs";
 import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
-  // The pricing contract (plan pricing.md): Free runs the full check with no
-  // account and no records; Studio keeps 50 records with recheck alerts and 50
-  // PDF exports a month; Team keeps 200 records across 5 member seats. The
+  // The pricing contract (plan pricing.md, monetization/1.3): Free runs the
+  // full check with no account and no records; Studio keeps 20 records with
+  // recheck alerts and 20 PDF exports a month; Team keeps 200 across 5 seats;
+  // Agency 1,000 across 20 seats; Enterprise 3,000 across 60 seats. The
   // annual twins carry the same entitlements for one yearly payment.
   free: { limits: { saved_records: 0, pdf_exports_per_month: 0 } },
-  studio: { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
-  "studio-annual": { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
+  studio: { limits: { saved_records: 20, recheck_alerts: true, pdf_exports_per_month: 20, seats: 1 } },
+  "studio-annual": { limits: { saved_records: 20, recheck_alerts: true, pdf_exports_per_month: 20, seats: 1 } },
   team: { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
   "team-annual": { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
+  agency: { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20 } },
+  "agency-annual": { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20 } },
+  enterprise: { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60 } },
+  "enterprise-annual": { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60 } },
 };
 
 const FREE_LIMITS = TIERS.free.limits;
@@ -42,9 +47,9 @@ const FREE_LIMITS = TIERS.free.limits;
 // with the live PAYMENT_* key only.
 export function stripeSecret(env) {
   if (env.SHIPSITE_ENVIRONMENT === "preview") {
-    return env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
+    return env.PAYMENT_TEST_SECRET_KEY || null;
   }
-  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || null;
+  return env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || null;
 }
 
 export function paymentKeysBound(env) {
@@ -97,7 +102,7 @@ export async function handlePay(request, env, segments, method) {
         // silently left products empty, so the active filter lives in the
         // query text itself.
         const search = new URLSearchParams({
-          query: `metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}' AND active:'true'`,
+          query: `metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID)}' AND active:'true'`,
           limit: "20",
         });
         const found = await fetch(`https://api.stripe.com/v1/prices/search?${search}`, {
@@ -156,7 +161,7 @@ export async function handlePay(request, env, segments, method) {
       return json({ error: "payments_not_connected" }, 503);
     }
     const planId = url.searchParams.get("plan") ?? "";
-    if (!TIERS[planId]) return json({ error: "invalid_plan", plan: planId || null }, 400);
+    if (!Object.hasOwn(TIERS, planId)) return json({ error: "invalid_plan", plan: planId || null }, 400);
     if (planId === "free") return json({ error: "tier_not_purchasable", plan: planId }, 400);
     const session = await requireSession(request, env);
     if (!session) {
@@ -231,7 +236,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
   // parameter (unknown-parameter 400), which is what kept checkout from ever
   // reaching Stripe's hosted page (QA: commerce:site-payment-redirect).
   const search = new URLSearchParams({
-    query: `metadata['shipsite_tier_id']:'${planId}' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}' AND active:'true'`,
+    query: `metadata['shipsite_tier_id']:'${planId}' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID)}' AND active:'true'`,
     limit: "1",
   });
   const found = await fetch(`https://api.stripe.com/v1/prices/search?${search}`, {
@@ -270,10 +275,10 @@ async function startStripeCheckout(request, env, session, planId, url) {
     client_reference_id: session.user_sub,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/`,
-    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID),
     "metadata[shipsite_tier_id]": planId,
     "metadata[user_sub]": session.user_sub,
-    "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID),
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
@@ -285,7 +290,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
   if (introCoupon && planId === "studio") {
     const prior = env.DB
       ? await env.DB
-          .prepare("SELECT 1 AS ok FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' LIMIT 1")
+          .prepare("SELECT 1 AS ok FROM shipsite_pay_orders WHERE user_sub = ? AND status IN ('complete', 'refunded', 'canceled') LIMIT 1")
           .bind(session.user_sub)
           .first()
       : null;

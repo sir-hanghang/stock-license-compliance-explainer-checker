@@ -50,8 +50,8 @@ const en = {
     fields: {
       provider: "Stock provider",
       license: "License on the image",
-      editorial: "Marked editorial use only?",
-      "planned-use": "Planned use",
+      editorial: "Editorial status of asset",
+      use: "Planned use",
       notes: "Known conditions or notes",
     },
     primaryReady: "Check compliance",
@@ -111,6 +111,26 @@ const en = {
   },
   pricing: {
     recommended: "Recommended",
+    feature: "Allowance",
+    displays: {
+      free: { figure: "$0", period: "forever" },
+      studio: {
+        monthly: { figure: "$6", period: "first month", struck: "$12", note: "Then $12/month. First purchase only.", button: "Start Studio for $6" },
+        annual: { figure: "$10", period: "/month", note: "$120 billed annually. Save $24/year at regular rates.", button: "Buy Studio for $120" },
+      },
+      team: {
+        monthly: { figure: "$24", period: "/month", button: "Choose Team" },
+        annual: { figure: "$20", period: "/month", note: "$240 billed annually. Save $48/year.", button: "Buy Team for $240" },
+      },
+      agency: {
+        monthly: { figure: "$100", period: "/month", button: "Choose Agency" },
+        annual: { figure: "$83.25", period: "/month", note: "$999 billed annually. Save $201/year.", button: "Buy Agency for $999" },
+      },
+      enterprise: {
+        monthly: { figure: "$300", period: "/month", button: "Choose Enterprise" },
+        annual: { figure: "$249.92", period: "/month", note: "$2,999 billed annually. Save $601/year.", button: "Buy Enterprise for $2,999" },
+      },
+    },
     freeCta: "Use the free checker",
     pricesUpdated: "Prices last reviewed",
     toggleMonthly: "Monthly",

@@ -1,94 +1,99 @@
 {
   "title": "iStock License for a Client Website: Check Before Handoff",
-  "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
-  "h1": "Whose account licensed the iStock image for your client’s website?",
-  "heroText": "Check the account on the order first. Then use the preset below to check the image and its intended placement before handoff.",
-  "ctas": [],
+  "description": "Handing over a site built with iStock images? Check whether the standard license covers a client website, when an extended license is required, and how to transfer the license.",
+  "h1": "iStock license for a client website: check before handoff",
+  "heroText": "A client website built on iStock images raises three questions the download receipt does not answer: does the standard license cover commercial use on the client's domain, who holds the license after handoff, and whether anything in the build needs an extended license. The free checker on the home page answers all three for your specific project.",
+  "ctas": [
+    {
+      "label": "Check my client website now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the check works",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "checker",
-      "title": "Check the image before handoff",
-      "body": "The preset is for an iStock image on a company website. Match the license, editorial marking and planned use to your order to see the conditions, source and next step. The checker cannot see the order or verify who bought the image.",
-      "items": []
+      "id": "standard-vs-extended",
+      "title": "Standard or extended license?",
+      "body": "iStock issues a standard license with every download; an extended license grants additional rights for an additional fee, as iStock's own [Content License Agreement](https://www.istockphoto.com/legal/license-agreement) states. For most client websites the standard license is enough. The cases where it is not are specific and checkable:"
     },
     {
-      "id": "homepage-photo-handoff",
-      "title": "Worked example: a homepage photo and a request for the original",
-      "body": "You’ve cropped a café photo for your client’s homepage. At handoff, the café owner asks for the full-size file to make flyers.",
-      "items": [
-        {
-          "title": "For the homepage",
-          "body": "Suppose the order shows an iStock Standard license and the photo isn’t marked editorial only. In the checker above, keep iStock, Standard, No for editorial only, and Company website. If your records differ, change the fields to match. Run the check and read the verdict, cited clause and next step for the homepage placement."
-        },
-        {
-          "title": "For the flyer request",
-          "body": "Even a “Proceed” result for the homepage doesn’t clear the original for handoff. Look up the photo’s asset ID on the order. Who holds the license? Do the terms for that purchase let the café receive the file and reuse it in print? If either point is unclear, leave the original out of the delivery and ask iStock to confirm."
-        }
-      ]
-    },
-    {
-      "id": "client-authorization",
-      "title": "Did the client buy the image, or did your studio buy it for them?",
-      "body": "If the client bought it, match the image to the order in their account and check that the intended use fits those terms. If your studio bought it on their behalf, keep the order and the written authority to bind the client to the applicable terms. Naming the project on an invoice alone does not establish that authority."
-    },
-    {
-      "id": "purchase-account",
-      "title": "Displaying the image is not the same as delivering the original",
-      "body": "Embedding an image in the finished site and giving the client a full-resolution file for independent reuse are different uses. Before including an original in the handoff, check who may access it and whether the order permits the proposed transfer and reuse."
-    },
-    {
-      "id": "handoff",
-      "title": "Missing evidence? Check the terms attached to the order before delivery",
-      "body": "Match the asset, purchaser and agreement version to the order. If you cannot establish the client’s authority or the permitted use, confirm the missing point with the provider before releasing the file."
-    },
-    {
-      "id": "what-standard-covers",
-      "title": "What the standard license allows on a client website",
-      "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. The client's own use is a separate question from your design work: what your license lets you deliver is not automatically what lets the client keep using, reusing or moving that image after delivery. One marking overrides both questions: an image licensed for editorial use only cannot take commercial placement anywhere on the client's site, whatever license level it sits on."
-    },
-    {
-      "id": "extended-triggers",
-      "title": "When the standard license is not enough",
-      "body": "Some uses that reach a client website brief are outside the standard license entirely. The site's rules cover these extended-license triggers — if the plan includes one, the standard level will not carry the delivery:",
+      "id": "when-extended",
+      "title": "When a client website needs more than standard",
+      "body": "",
       "items": [
         {
           "title": "Merchandise for resale",
-          "body": "Physical goods the image appears on that the client or anyone else intends to sell — the standard license does not cover them; the extended level does."
+          "body": "If anything on the site is printed on products the client sells (templates, print-on-demand mockups, product packaging beyond the standard's limits), that use typically needs an extended license."
         },
         {
-          "title": "Other stand-alone file uses",
-          "body": "Deliveries where the image itself is the product, distributed as a stand-alone file rather than inside a design — these also call for the extended license."
+          "title": "Very high print or traffic use",
+          "body": "Uses above the standard license's copy limits, such as large print runs, fall outside standard. The checker flags the threshold your planned use crosses."
+        },
+        {
+          "title": "Editorial-only images",
+          "body": "Images marked editorial use only may not be used for commercial purposes at all, so a client's marketing site cannot carry one, whatever license tier is bought."
         }
       ]
     },
     {
-      "id": "reading-the-result",
-      "title": "Reading the result",
-      "body": "Every conclusion names the clause it rests on and the next action, in one of three forms. One caveat applies to all three: the conclusion follows the terms in effect for the original order, not today's public pages — an older download may sit under different wording. The [methodology page](/methodology/) explains how each rule is sourced and dated.",
-      "items": [
-        {
-          "title": "Proceed",
-          "body": "The use fits, under the conditions shown. Keep the cited sources and conditions with the project so the handoff carries its own evidence."
-        },
-        {
-          "title": "Replace",
-          "body": "The license level or the editorial-only marker blocks the planned use. Swapping the image is faster than restructuring the delivery."
-        },
-        {
-          "title": "Verify",
-          "body": "A fact is missing — the result names which purchase record, agreement version or client authorization to obtain before treating the use as covered."
-        }
-      ]
+      "id": "transfer",
+      "title": "Client transfer: whose name is on the license",
+      "body": "The license agreement is between the licensee and iStock. If the designer downloaded the image, the designer's account is the licensee, and the client's rights follow the agreement's terms on representation and transfer. Before handoff, check that the license permits the client to continue the use, and record the license history: the file, its ID, the license type and the purchase date. Saved records keep that history in one place, so the client can show it if ownership of the site changes again."
+    },
+    {
+      "id": "commercial-use",
+      "title": "Commercial use on a client site",
+      "body": "A client website is commercial use when the site promotes the client's business or sells anything. Standard licenses permit this for ordinary marketing sites. The checker matches your stated use against the agreement's clauses and returns one of three results: proceed, if the license covers it; replace, if the image or license cannot support the use; or verify, where the clause is conditional and a named step settles it."
     }
   ],
   "faq": [
     {
-      "question": "Does the check cover video or audio clips?",
-      "answer": "No. The checker covers static images from Adobe Stock and iStock; moving media and audio sit under different agreements the tool does not match."
+      "question": "Can I use an iStock standard-license image on a client's website?",
+      "answer": "Yes in the ordinary case: the standard license covers commercial use on a website, including one built for a client. The exceptions to check are editorial-only images, uses above the copy limits, and anything resembling merchandise for resale. Run the check with your exact planned use to get a cited answer."
     },
     {
-      "question": "Is the result a legal opinion?",
-      "answer": "No. The checker restates published license terms with their sources and dates so you can act and show your reasoning; it does not guarantee compliance and is not affiliated with any stock provider."
+      "question": "Do I need an extended license for a client website?",
+      "answer": "Usually no. An extended license is needed when the use exceeds the standard license's limits, such as large print runs or merchandise for resale. A normal marketing or e-commerce site under standard traffic levels does not require one."
+    },
+    {
+      "question": "How do I prove the license to my client?",
+      "answer": "Keep the license history: the image ID, the license type, the purchase date and the account that licensed it. A paid plan saves these as records and exports them as a PDF the client can file. The free tool shows the result on screen without saving anything."
+    },
+    {
+      "question": "What happens if my client edits the image?",
+      "answer": "Derivative works are permitted within the license's terms, but the underlying rights do not change: an editorial-only image stays restricted to editorial use no matter how it is edited. The checker accounts for planned edits as a condition of the result."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "iStock license for a client website: check before handoff",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/istock-license-client-website/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an extended license for a client website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually no. An extended license is needed when the use exceeds the standard license's limits, such as large print runs or merchandise for resale."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
