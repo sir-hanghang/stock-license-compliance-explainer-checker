@@ -56,7 +56,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 return (
                   <article className="outcome-card" key={item.title}>
                     {call ? <p className={`stamp-mini stamp-mini--${call}`}>{CALL_WORDS[call]}</p> : null}
-                    <h3>{rest}</h3>
+                    <h3>
+                      {rest.toLowerCase() === "istock image for a client website" ? (
+                        <a href="/istock-license-client-website">istock image for a client website</a>
+                      ) : rest}
+                    </h3>
                     <div className="prose-sm">
                       <Markdown text={item.body} />
                     </div>
