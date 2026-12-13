@@ -1,25 +1,39 @@
 {
-  "title": "Cookie Policy — Stock License Compliance Explainer Checker",
-  "description": "Cookie Policy for Stock License Compliance Explainer Checker: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Stock License Compliance Explainer Checker. Practices change only after this page is updated.",
+  "title": "Cookie Notice",
+  "description": "How this site uses cookies and browser storage, and how to control them.",
+  "h1": "Cookie notice",
+  "heroText": "This site uses as little browser storage as the service needs. This page says what is set, why, and how to control it.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What is stored",
+      "body": "The free checker runs in your browser and stores nothing about your check on our servers. If you sign in, your session uses a login cookie so your saved records load on your next visit. This notice sets no advertising or tracking cookies.",
+      "items": [
+        {
+          "title": "Login session",
+          "body": "A cookie that keeps you signed in between visits. Removed when you sign out."
+        },
+        {
+          "title": "Billing preference",
+          "body": "The pricing page can remember your monthly or yearly choice in local browser storage, on your device only."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "control",
+      "title": "Your controls",
+      "body": "You can clear cookies and site data in your browser settings at any time; the checker keeps working without them. Questions about this notice go through the contact form on the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-11"
+    "name": "Cookie notice",
+    "url": "https://stocklicensecomplianceexplainerchecker.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Stock License Compliance Explainer Checker"
+    }
   }
 }

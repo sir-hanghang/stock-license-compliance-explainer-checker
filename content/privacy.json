@@ -1,38 +1,29 @@
 {
   "title": "Privacy Policy — Stock License Compliance Checker",
-  "description": "How Stock License Compliance Explainer Checker handles the details you enter in the checker and the contact form, and what Stripe receives on payment.",
-  "h1": "Privacy Policy",
-  "heroText": "This site collects as little as the job allows. Here is exactly what is handled, where, and for how long.",
+  "description": "What this site processes: tool inputs that stay in your browser, account email, and payments handled by Stripe. Retention and your rights.",
+  "h1": "Privacy policy",
+  "heroText": "This site processes three kinds of data: what you type into the checker, an account email if you sign in, and a payment record if you subscribe.",
   "ctas": [],
   "sections": [
     {
-      "id": "checker-inputs",
-      "title": "What the checker handles",
-      "body": "The details you enter in the checker — provider, license, editorial status, planned use and conditions — are used to produce your result. No account is needed to run a check, and no image file is uploaded: the checker works from the details you type, not from your files."
+      "id": "data",
+      "title": "Data, processors, retention",
+      "body": "Tool inputs stay in your browser and are kept only for the request unless you save the check as a record. Account email is held by the site's sign-in provider for as long as the account is open, then deleted on request. Payment details go to the hosted checkout provider and are never held by this site. The site uses no advertising or tracking cookies; only the cookies sign-in and checkout need."
     },
     {
-      "id": "contact-form",
-      "title": "The contact form",
-      "body": "Messages sent through the contact form are kept by the site's own backend for the owner to read and answer. Include only what is needed for your message; for a correction, that is the inputs and the result you expected. Ask in a message and a stored message is deleted. Reach the form at [Contact & Corrections](/contact/), and read what the site does not do on [the about page](/about/)."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Paid plans are billed through Stripe. Payment card details go to Stripe, not to this site; this site receives the subscription status needed to apply your plan's limits. Stripe's own privacy policy covers its handling."
-    },
-    {
-      "id": "tracking",
-      "title": "Tracking and cookies",
-      "body": "The site runs no advertising trackers. Cookie use is limited to what keeps a signed-in plan working and basic, privacy-respecting measurement, described in the cookie notice."
+      "id": "rights",
+      "title": "Your rights",
+      "body": "You can ask for a copy of your data or for its deletion at any time through the [contact form](/contact/). The legal terms that govern use of the site are on [the terms page](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy Policy",
+    "headline": "Privacy policy",
     "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"
-    }
+    },
+    "url": "https://stocklicensecomplianceexplainerchecker.com/privacy/"
   }
 }

@@ -1,54 +1,34 @@
 {
   "title": "About the Stock License Checker",
-  "description": "Stock License Compliance Explainer Checker is an independent reference tool that matches a planned image use against published stock license terms.",
-  "h1": "About the Stock License Checker",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Run a free license check",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "An independent site that checks Adobe Stock and iStock image licenses against the providers' published terms. Who runs it and how a result is made.",
+  "h1": "About this site",
+  "heroText": "Stock License Compliance Explainer Checker is an independent site that checks whether an Adobe Stock or iStock image license covers a use you plan, before you publish or hand work to a client.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-this-is",
-      "title": "What this site is",
-      "body": "Stock License Compliance Explainer Checker is an independent reference site for designers, marketers and agency teams who need to know, before a campaign ships, whether a licensed stock image covers a planned use. You pick the provider, the license type, the editorial status, the planned use and any conditions you know; the checker matches that combination against the published terms and returns a proceed, replace or verify result with the clauses it relied on. It is run by its owner as an independent site and is not affiliated with any stock provider."
-    },
-    {
-      "id": "how-a-result-is-made",
+      "id": "how-made",
       "title": "How a result is made",
-      "body": "The tool works from the license terms the providers themselves publish. Adobe Stock's licensing information page defines standard, enhanced and extended licenses and the editorial use rules, and iStock's Content License Agreement defines its standard and extended licenses. The checker compares your stated use against the relevant clauses of those agreements and cites the clause it matched. It does not read your provider account, your invoice or your download receipt, so it cannot see the license history of a specific file you downloaded years ago. For that, keep the invoice and the license agreement you received at purchase; some providers let you retrieve them from your account.",
-      "items": [
-        {
-          "title": "What it reads",
-          "body": "The provider you name, the license you bought, whether the file is marked editorial, the planned use and the conditions you enter."
-        },
-        {
-          "title": "What it returns",
-          "body": "A conditional proceed, replace or verify result, the cited clause behind it, and the next steps to take when the answer is verify."
-        }
-      ]
+      "body": "The checker runs entirely in your browser. It reads the answers you give about the provider, license, editorial status and planned use, matches them against each provider's published license terms, and returns a proceed, replace or verify result with the clause cited and the check date. Nothing you type is uploaded; only a saved record, when you choose to keep one, is stored on the site's own server."
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What this site does not do",
-      "body": "It does not sell images, retrieve licenses, or contact a provider on your behalf. When a result says verify, the step is yours: write to the provider's support with the file ID and the planned use. The checker also does not give legal advice. It explains published terms; a lawyer is the right stop for a contract dispute or a claim that has already arrived."
+      "id": "not-do",
+      "title": "What it does not do",
+      "body": "It does not give legal advice, guarantee compliance, or read your invoice, order history or account with either provider. It covers static images from Adobe Stock and iStock only."
     },
     {
-      "id": "who-runs-it",
+      "id": "who-runs",
       "title": "Who runs it",
-      "body": "An independent site run by its owner. Corrections, a provider or license type the checker is missing, or a result that looks wrong can be sent any time through [the contact form](/contact/). The method behind a result, and its limits, are set out on [the methodology page](/methodology/)."
+      "body": "The site is run by its owner as an independent project. It is not affiliated with, endorsed by, or connected to Adobe, iStock or Getty Images. Corrections and questions go through the [contact form](/contact/), and the tool itself is on [the home page](/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "About the Stock License Checker",
+    "headline": "About this site",
     "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"
-    }
+    },
+    "url": "https://stocklicensecomplianceexplainerchecker.com/about/"
   }
 }

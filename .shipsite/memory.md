@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-11 · 保留原型的图库选项，但 Adobe Stock 与 iStock 必须能直接选择；只有核实适用条款的分支才能建议继续。 — why: 首页的广告与客户交接案例依赖可识别的图库和许可；选“其他”会丢失匹配依据。 (from run_7294e45f-396-design)
 
 ## Open issues
+- 2026-12-13 · 首页首屏草稿（含本轮修复：章形印记 logo、examples 区标题对齐冻结文案、进度条动画）已保存在 render_draft 工具内并通过 self_check_draft；实拍渲染仍欠。 — why: render_draft 三轮均被 owner_browser_unavailable:daily_allowance_spent 阻止；下一轮有浏览器额度时空 edits 重发当前草稿即可补渲染，不要重写。 (from run_520dd1d3-97f-design)
 - 2026-12-12 · QA keeps finding: commerce:site-payment-redirect: the site's checkout session (GET /api/pay/checkout) did not reach Stripe's hosted checkout (at https://stock-license-compliance-explainer-checke-preview.lihanghanger.work — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9b2b7b11-dd1-infra-qa)
 - 2026-12-12 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9b2b7b11-dd1-infra-qa)
 - 2026-12-12 · 首页首屏本轮已成功渲染（arrival/working/answered 三时刻，对照参考板），设计契约两次通过 check_design；渲染实测的缺陷已写回契约：表面一律用填充色阶不画 1px 描边盒、内容区无细线（细线只留给表格和表单字段）、手机页头收成一个菜单按钮且 390px 无横向滚动、working 时刻要有 role="status" 阶段行加进度条、error 时刻要画在结果面板并指向相关输入。 — why: 渲染额度已用完（renders_left 0），首页不再重画；构建与 QA 会按契约里这些写回的规范重新测量。 (from run_ca181e8e-7ec-design)

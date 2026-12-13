@@ -1,101 +1,171 @@
 {
-  "title": "Pricing — Stock License Compliance Explainer Checker",
-  "description": "Plans for Stock License Compliance Explainer Checker: a free checker, saved license records with Studio, and team seats with Team. Monthly or annual billing.",
-  "h1": "Pricing",
-  "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: freelancers on Studio, studios and agencies on Team.",
-  "ctas": [
-    {
-      "label": "Try Studio — $6 first month, then $12/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Team — $24/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team",
-      "provider": "stripe"
-    },
-    {
-      "label": "Studio annual — $120",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Team annual — $240",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team-yearly",
-      "provider": "stripe"
-    }
-  ],
+  "title": "Stock License Compliance Explainer Checker Pricing",
+  "description": "Plans for individuals, teams, agencies and enterprises. Compare seats, records and PDF exports, and pick the plan that fits how often you check licenses.",
+  "h1": "Plans and pricing",
+  "heroText": "Plans for anyone who checks stock licenses: one designer settling a client website question, a team keeping records in one place, or an agency running checks at scale. Pick the size that matches how many checks, records and exports your work needs.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "",
+      "title": "Choose your plan",
+      "body": "Every paid plan includes the full checker: standard license checks on every provider, and the same result quality. The plans differ in how many people can use the account, how many check records it keeps, and how many PDF exports it makes each month.",
       "items": [
         {
           "title": "Free",
-          "body": "Use the full checker on the home page. No account, no saved records."
+          "body": "$0. Run checks in the browser, no sign-up. See the result on screen. No saved records, no PDF export, no reminders. Suits a one-off question."
         },
         {
           "title": "Studio",
-          "body": "For a freelancer keeping one client list tidy: 50 saved license records, recheck alerts, 50 PDF exports a month. $12 a month."
-        },
-        {
-          "title": "Studio annual",
-          "body": "One charge covers the year: the next falls on the same date twelve months on, so nothing renews mid-project. $120 a year — $10 a month, save 17%."
+          "body": "$6 for your first month, then $12/month (or $120/year). 1 seat, 20 saved records, 20 PDF exports a month, and re-check reminders. Suits a freelance designer or marketer."
         },
         {
           "title": "Team",
-          "body": "For a studio sharing one library: 200 saved license records, 5 member seats, recheck alerts, 200 PDF exports a month. $24 a month."
+          "body": "$24/month (or $240/year). 5 seats, 200 saved records, 200 PDF exports a month, re-check reminders. Suits an in-house team that shares license decisions."
         },
         {
-          "title": "Team annual",
-          "body": "One invoice covers the whole studio for the year — a single receipt for every seat, filed once instead of twelve times. $240 a year — $20 a month, save 17%."
+          "title": "Agency",
+          "body": "$100/month (or $999/year, about 17% less than monthly). 20 seats, 1,000 saved records, 1,000 PDF exports a month, re-check reminders. Everything Team includes, at twenty seats. Suits an agency or studio handling many client accounts."
+        },
+        {
+          "title": "Enterprise",
+          "body": "$300/month (or $2999/year, about 17% less than monthly). 60 seats, 3,000 saved records, 3,000 PDF exports a month, re-check reminders. Everything Agency includes, at sixty seats. Suits a large organisation with many content producers."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What separates the plans",
+        "columns": [
+          "Free",
+          "Studio",
+          "Team",
+          "Agency",
+          "Enterprise"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$12/mo ($6 first month) or $120/yr",
+              "$24/mo or $240/yr",
+              "$100/mo or $999/yr"
+            ],
+            "status": "working",
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Seats",
+              "1",
+              "1",
+              "5",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "plan-seats",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Saved check records",
+              "None",
+              "20",
+              "200",
+              "1,000"
+            ],
+            "status": "working",
+            "recordKey": "plan-records",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "PDF exports a month",
+              "None",
+              "20",
+              "200",
+              "1,000"
+            ],
+            "status": "working",
+            "recordKey": "plan-exports",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Re-check reminders",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "plan-reminders",
+            "observedAt": "2026-12-11"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
     },
     {
-      "id": "studio-intro",
-      "title": "First month offer",
-      "body": "New customers get Studio for $6 for their first month, then $12 a month. It applies once, to the first subscription only."
+      "id": "billing-faq",
+      "title": "Billing questions",
+      "body": "The answers below cover what each plan charges, the Studio first-month offer, cancelling and refunds."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel any time?",
-      "answer": "Yes. Cancelling stops the next renewal and keeps your plan to the end of the period already paid for. The first-month offer is charged once and does not recur at that price."
+      "question": "What does a paid plan charge me?",
+      "answer": "Studio renews at $12 a month, or $120 a year. Team renews at $24 a month, or $240 a year. Agency renews at $100 a month, or $999 a year. Enterprise renews at $300 a month, or $2999 a year. The yearly price is billed once, up front."
     },
     {
-      "question": "What happens to my saved records when I cancel?",
-      "answer": "They stay readable until the paid period ends. After that, the plan returns to the free checker, which does not store records."
+      "question": "How does the Studio first-month offer work?",
+      "answer": "Your first Studio month costs $6 instead of $12. From the second month the regular $12 monthly price applies, unless you switch to the $120 yearly plan. The offer applies to Studio only, not to Team, Agency or Enterprise."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "Refund requests are reviewed case by case. Write through the contact form with the plan, the charge date and the email on your Stripe receipt; the refunds page sets out the terms."
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel in your account settings and the plan stays active until the end of the period you already paid for. Cancelling does not delete your saved records; export them before the period ends if you plan to drop below the free tier."
     },
     {
-      "question": "Can I switch between monthly and annual billing?",
-      "answer": "Yes. Start annual or move to it at any renewal; the annual price is charged once a year and the records and limits are the same on both."
+      "question": "Do you give refunds?",
+      "answer": "Refunds follow our refund and cancellation policy: if something in the service did not work as described, contact us through the contact page within 14 days of the charge and we will make it right, including a refund where that is the right fix. Yearly plans can be cancelled mid-term; see the refund policy for the details."
     },
     {
-      "question": "Is commercial use of my images affected by a plan here?",
-      "answer": "No. Plans on this site cover the checker only. What you may do with a licensed image, including commercial use, is decided by the stock provider's own license."
+      "question": "What payment methods do you accept?",
+      "answer": "Checkout runs on Stripe, which accepts the major credit and debit cards. Your payment details go to Stripe; this site never stores card numbers."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": []
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Plans and pricing",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/pricing/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Stock License Compliance Explainer Checker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a paid plan charge me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Studio renews at $12 a month, or $120 a year. Team renews at $24 a month, or $240 a year. Agency renews at $100 a month, or $999 a year. Enterprise renews at $300 a month, or $2999 a year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel in your account settings and the plan stays active until the end of the period you already paid for."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

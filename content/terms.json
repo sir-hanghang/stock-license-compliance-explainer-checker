@@ -1,43 +1,29 @@
 {
   "title": "Terms of Use — Stock License Compliance Checker",
-  "description": "Terms of use for Stock License Compliance Explainer Checker: informational purpose, no legal advice, subscription terms and limitations of liability.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you accept these terms. They are written plainly: what the tool is for, what it is not, and what a paid plan buys.",
+  "description": "Terms for using this checker: acceptable use, the boundary between published license terms and legal advice, liability, and independence from Adobe and iStock.",
+  "h1": "Terms of use",
+  "heroText": "By using this site you agree to the terms below. They are plain-language summaries of the rules that govern the service.",
   "ctas": [],
   "sections": [
     {
-      "id": "informational-purpose",
-      "title": "Informational purpose, not legal advice",
-      "body": "The checker explains published stock license terms and returns a result with the clauses it relied on. It is an explanation tool, not legal advice, and it does not decide disputes. A paid plan adds saved records and alerts, as [the pricing page](/pricing/) states. A result marked proceed is conditional: it holds only if the details you entered are accurate and complete, and the provider's own license agreement governs in every case. Where a plan names the buyer, the provider's terms are the contract that matters — for example, whether merchandise for resale or an extended license is required is stated by Adobe Stock and iStock in their own agreements, which this site cites but does not replace."
-    },
-    {
-      "id": "your-responsibility",
-      "title": "Your responsibility",
-      "body": "You are responsible for the details you enter and for the license you actually purchased. When a result says verify, contact the provider before you publish. Transferring a file to a client — a client transfer of the licensed file itself — is a use the providers' agreements treat specially, so the checker will often route it to verify; the provider's answer is the binding one. The same care applies to work delivered for a client website: the license must cover the client's use, not only yours."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "Paid plans are billed through Stripe and renew until cancelled. Cancelling stops the next renewal; [the refunds page](/refund/) sets out refund and cancellation terms, and [the privacy policy](/privacy/) covers billing data. Each plan's records, seats and export limits are as stated on the pricing page."
-    },
-    {
-      "id": "no-affiliation",
-      "title": "Independence and no affiliation",
-      "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Adobe, iStock or any other stock provider. Provider and license names are used to identify the terms the checker explains."
+      "id": "use",
+      "title": "Acceptable use and warranty boundary",
+      "body": "Use the checker for lawful purposes and enter only information you are entitled to enter. Results are readings of the license terms each provider publishes, not legal advice and not a compliance guarantee; the site offers the service as is, without a warranty that any result is complete or fit for your specific use."
     },
     {
       "id": "liability",
-      "title": "Limitation of liability",
-      "body": "The site is provided as is. To the extent permitted by law, its owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
+      "title": "Liability, termination, independence",
+      "body": "The site's owner is not liable for losses arising from a use made in reliance on a result. Accounts may be terminated for abuse. This site is independent and not affiliated with, endorsed by, or sponsored by Adobe, iStock or Getty Images; their names are used only to identify whose terms a check matches. Questions about these terms go through the [contact form](/contact/); refund and cancellation rules are on [the refunds page](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Use",
+    "headline": "Terms of use",
     "publisher": {
       "@type": "Organization",
       "name": "Stock License Compliance Explainer Checker"
-    }
+    },
+    "url": "https://stocklicensecomplianceexplainerchecker.com/terms/"
   }
 }
