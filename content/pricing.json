@@ -47,7 +47,8 @@
               "$0",
               "$12/mo ($6 first month) or $120/yr",
               "$24/mo or $240/yr",
-              "$100/mo or $999/yr"
+              "$100/mo or $999/yr",
+              "$300/mo or $2999/yr"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -59,7 +60,8 @@
               "1",
               "1",
               "5",
-              "20"
+              "20",
+              "60"
             ],
             "status": "working",
             "recordKey": "plan-seats",
@@ -71,7 +73,8 @@
               "None",
               "20",
               "200",
-              "1,000"
+              "1,000",
+              "3,000"
             ],
             "status": "working",
             "recordKey": "plan-records",
@@ -83,7 +86,8 @@
               "None",
               "20",
               "200",
-              "1,000"
+              "1,000",
+              "3,000"
             ],
             "status": "working",
             "recordKey": "plan-exports",
@@ -93,6 +97,7 @@
             "cells": [
               "Re-check reminders",
               "No",
+              "Yes",
               "Yes",
               "Yes",
               "Yes"

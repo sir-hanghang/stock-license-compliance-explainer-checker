@@ -50,8 +50,8 @@ const en = {
     fields: {
       provider: "Stock provider",
       license: "License on the image",
-      editorial: "Marked editorial use only?",
-      "planned-use": "Planned use",
+      editorial: "Editorial status of asset",
+      use: "Planned use",
       notes: "Known conditions or notes",
     },
     primaryReady: "Check compliance",

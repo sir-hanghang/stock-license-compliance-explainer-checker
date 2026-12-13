@@ -84,7 +84,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
               account control, so it never appears twice (P5). Signed in, the
               drawer repeats the account actions at a comfortable touch
               target. */}
-          {account.status === "signed-in" ? <AccountArea layout="list" /> : null}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
