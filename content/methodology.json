@@ -12,7 +12,7 @@
       "steps": [
         {
           "title": "Capture the inputs",
-          "body": "The provider, the license type named on your invoice (standard or extended), whether the image is flagged editorial use only, the planned use, and any condition you already know — audience size, print run, client handoff."
+          "body": "The provider, whether the image is flagged editorial use only, the planned use, and any condition you already know — audience size, print run, client handoff — typed into the notes field."
         },
         {
           "title": "Match against published terms",

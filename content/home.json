@@ -19,7 +19,7 @@
     {
       "id": "checker",
       "title": "What the checker asks and returns",
-      "body": "Tell it the provider (Adobe Stock or iStock), the license on your invoice — standard license or extended — whether the image is marked editorial use only, and the use you plan. It matches your answers against the provider's published license terms and returns one of three results: proceed, replace the image, or verify a named clause before you publish. Every result carries the clause it rests on, the date the terms were checked, and the next step."
+      "body": "Tell it the provider (Adobe Stock or iStock), whether the image is marked editorial use only, and the use you plan — a website or social post, paid advertising, a print run under 500,000 copies, merchandise for resale, logo use, or a template sold on. It matches your answers against the provider's published license terms and returns one of three results: proceed, replace the image, or verify a named clause before you publish. Every result carries the clause it rests on, the date the terms were checked, and the next step."
     },
     {
       "id": "examples",

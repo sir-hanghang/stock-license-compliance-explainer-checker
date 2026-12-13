@@ -1,7 +1,7 @@
 // /api/records: saved project records (paid tiers) and their PDF export.
 // Auth comes from the site's shipsite_session cookie. Quotas come from the
-// pricing contract: free saves 0 records and 0 exports; Pro 100/100;
-// Studio 500/500 per calendar month.
+// pricing contract via TIERS in pay.mjs: Free saves 0 records and 0 exports;
+// Studio 20/20 a month; Team 200/200; Agency 1,000/1,000; Enterprise 3,000/3,000.
 
 import {
   json,
@@ -38,8 +38,8 @@ const PROVIDER_NAMES = {
   other: "Another provider",
 };
 
-async function limitsFor(env, userSub) {
-  const order = await currentPlanFor(env, userSub);
+async function limitsFor(env, userSub, email) {
+  const order = await currentPlanFor(env, userSub, email);
   const tier = order ? baseTier(String(order.tier_id)) : "free";
   return { tier, limits: TIERS[tier]?.limits ?? TIERS.free.limits };
 }
@@ -70,7 +70,7 @@ export async function handleRecords(request, env, segments, method) {
     const badField = invalidBody(body);
     if (badField) return json({ error: "invalid_request", detail: badField }, 400);
 
-    const { tier, limits } = await limitsFor(env, session.user_sub);
+    const { tier, limits } = await limitsFor(env, session.user_sub, session.user_email);
     const month = monthKey();
     const savedSoFar = await env.DB
       .prepare("SELECT COUNT(*) AS n FROM check_records WHERE user_sub = ? AND created_month = ?")
@@ -115,7 +115,7 @@ export async function handleRecords(request, env, segments, method) {
   }
 
   if (segments.length === 0 && method === "GET") {
-    const { tier, limits } = await limitsFor(env, session.user_sub);
+    const { tier, limits } = await limitsFor(env, session.user_sub, session.user_email);
     const month = monthKey();
     const rows = await env.DB
       .prepare("SELECT id, input, decision, created_at FROM check_records WHERE user_sub = ? ORDER BY created_at DESC LIMIT 500")
@@ -146,7 +146,7 @@ export async function handleRecords(request, env, segments, method) {
       .bind(recordId, session.user_sub)
       .first();
     if (!record) return json({ error: "not_found" }, 404);
-    const { tier, limits } = await limitsFor(env, session.user_sub);
+    const { tier, limits } = await limitsFor(env, session.user_sub, session.user_email);
     if (limits.pdf_exports_per_month === 0) {
       return json({ error: "quota_exhausted", detail: "tier allows 0 exports", plan: tier }, 403);
     }

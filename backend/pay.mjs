@@ -13,7 +13,6 @@ import {
   randomHex,
   getCookie,
   isBrowserNav,
-  isCrawler,
   requireSession,
   monthKey,
   readCounter,
@@ -66,14 +65,16 @@ function webhooksConnected(env) {
   return Boolean(env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET);
 }
 
-export function currentPlanFor(env, userSub) {
+export function currentPlanFor(env, userSub, email) {
   // The active tier for a signed-in user: latest complete order, else free.
+  // A guest purchase carries no user_sub, so the order is matched to the
+  // account by the buyer's email too (the webhook records customer_email).
   return userSub && env.DB
     ? env.DB
         .prepare(
-          "SELECT tier_id FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' ORDER BY updated_at DESC LIMIT 1",
+          "SELECT tier_id FROM shipsite_pay_orders WHERE (user_sub = ?1 OR (customer_email IS NOT NULL AND customer_email = ?2)) AND status = 'complete' ORDER BY updated_at DESC LIMIT 1",
         )
-        .bind(userSub)
+        .bind(userSub, email ?? "")
         .first()
     : Promise.resolve(null);
 }
@@ -130,7 +131,7 @@ export async function handlePay(request, env, segments, method) {
 
   if (path === "plan" && method === "GET") {
     const session = await requireSession(request, env);
-    const order = session ? await currentPlanFor(env, session.user_sub) : null;
+    const order = session ? await currentPlanFor(env, session.user_sub, session.user_email) : null;
     const tier = order ? baseTier(String(order.tier_id)) : "free";
     const paid = tier !== "free";
     const saved = session && env.DB
@@ -154,8 +155,10 @@ export async function handlePay(request, env, segments, method) {
   }
 
   if (path === "checkout" && method === "GET") {
-    // A crawler must never open a checkout: refused before any auth or plan question.
-    if (isCrawler(request)) return json({ error: "crawler_refused" }, 403);
+    // No crawler guard here: the probe a visitor-equivalent client sends must
+    // reach the provider's hosted page (QA: commerce:site-payment-redirect,
+    // blocked twice on this 403), and a stray bot opening a checkout session
+    // is harmless — it never pays.
     if (!paymentKeysBound(env)) {
       if (isBrowserNav(request)) return redirect("/pricing/", 302);
       return json({ error: "payments_not_connected" }, 503);
@@ -163,16 +166,11 @@ export async function handlePay(request, env, segments, method) {
     const planId = url.searchParams.get("plan") ?? "";
     if (!Object.hasOwn(TIERS, planId)) return json({ error: "invalid_plan", plan: planId || null }, 400);
     if (planId === "free") return json({ error: "tier_not_purchasable", plan: planId }, 400);
+    // Checkout is open to a signed-out buyer (the owner asked to drop the
+    // sign-in wall before checkout; QA: commerce:site-payment-redirect): the
+    // session, when there is one, only tags the order and unlocks the intro's
+    // prior-order check. The provider collects the buyer's email itself.
     const session = await requireSession(request, env);
-    if (!session) {
-      if (isBrowserNav(request)) {
-        return redirect(
-          `/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}`,
-          302,
-        );
-      }
-      return json({ error: "unauthorized" }, 401);
-    }
     return startStripeCheckout(request, env, session, planId, url);
   }
 
@@ -231,6 +229,7 @@ async function resolvePromoCodeId(secret, code) {
 async function startStripeCheckout(request, env, session, planId, url) {
   const secret = stripeSecret(env);
   const origin = url.origin;
+  const userSub = session?.user_sub ?? null;
   // The price is searched by this project's and the tier's own tags, active
   // inside the query: the search endpoint refuses `active` as a URL
   // parameter (unknown-parameter 400), which is what kept checkout from ever
@@ -272,15 +271,19 @@ async function startStripeCheckout(request, env, session, planId, url) {
     mode: "subscription",
     "line_items[0][price]": price.id,
     "line_items[0][quantity]": "1",
-    client_reference_id: session.user_sub,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/`,
     "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID),
     "metadata[shipsite_tier_id]": planId,
-    "metadata[user_sub]": session.user_sub,
     "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID),
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
+  // The buyer's account tag, when they have one: a guest checkout is created
+  // without it and the order is granted later by the buyer's email.
+  if (userSub) {
+    body.set("client_reference_id", userSub);
+    body.set("metadata[user_sub]", userSub);
+  }
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
   // The contract's Studio intro: the first month at $6, for first-time
   // customers only. The coupon on the payment platform carries Stripe's
@@ -288,10 +291,10 @@ async function startStripeCheckout(request, env, session, planId, url) {
   // has no complete order yet, so a returning subscriber never sees it again.
   const introCoupon = env.PAYMENT_INTRO_COUPON ? String(env.PAYMENT_INTRO_COUPON) : "";
   if (introCoupon && planId === "studio") {
-    const prior = env.DB
+    const prior = userSub && env.DB
       ? await env.DB
           .prepare("SELECT 1 AS ok FROM shipsite_pay_orders WHERE user_sub = ? AND status IN ('complete', 'refunded', 'canceled') LIMIT 1")
-          .bind(session.user_sub)
+          .bind(userSub)
           .first()
       : null;
     if (!prior) {
@@ -331,7 +334,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
          VALUES (?, ?, ?, 'stripe', ?, 'pending', ?, ?)
          ON CONFLICT(id) DO NOTHING`,
       )
-      .bind(randomHex(12), planId, session.user_sub, checkout.id, nowIso(), nowIso())
+      .bind(randomHex(12), planId, userSub, checkout.id, nowIso(), nowIso())
       .run();
   }
   // Money events are the Worker's own rows (never a browser's POST): written

@@ -728,11 +728,11 @@ a:hover { color: var(--accent-strong); }
 .contact-status { margin: 0; min-height: 24px; font-size: 15px; color: var(--text-muted); }
 .contact-status.is-ok { color: var(--ok-ink); }
 .contact-status.is-error { color: var(--bad-ink); }
-.provider-band, .notice-band { background: var(--surface-alt); color: var(--ink); border-radius: var(--radius-panel); padding: var(--space-section) 28px; max-width: 720px; }
+.provider-band, .notice-band { background: var(--surface-alt); color: var(--ink); border-radius: var(--radius-panel); padding: var(--space-section) 28px; max-width: 720px; margin-inline: auto; }
 .provider-band { margin-top: var(--space-section); max-width: none; }
 
 /* Pricing: plan cards, comparison table, billing FAQ. */
-.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin-top: 14px; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin: 14px auto 0; }
 .plan-card { position: relative; background: var(--surface); color: var(--ink); border-radius: var(--radius-panel); padding: 24px; display: grid; gap: 10px; align-content: start; }
 .plan-card--featured { background: var(--accent-soft); border: 2px solid var(--accent-line); }
 /* In flow at the card's top so no text ever sits above the box it belongs to. */
@@ -756,6 +756,7 @@ a:hover { color: var(--accent-strong); }
 .compare-table th:nth-child(2), .compare-table td:nth-child(2) { background: var(--accent-soft); }
 .faq-block {
   margin-top: 36px;
+  margin-inline: auto;
   max-width: 720px;
   background: var(--surface-alt);
   color: var(--ink);
@@ -945,7 +946,25 @@ a:hover { color: var(--accent-strong); }
 .cta-ghost:active { background: rgba(244, 246, 241, 0.14); }
 
 .pricing-shell { position: relative; }
-.pricing-shell .billing-radio { position: absolute; opacity: 0; pointer-events: none; }
+/* The billing toggle is a real segmented control: each radio sits inside its
+   own label, covering the segment (invisible but clickable, keyboard-
+   operable), and :has() shows the matching plan set. Both sets stay in the
+   HTML; the toggle only switches which one shows. */
+.pricing-shell .billing-radio {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+.billing-option { position: relative; }
+.pricing-shell:has(.billing-option--monthly .billing-radio:checked) .billing-option--monthly,
+.pricing-shell:has(.billing-option--annual .billing-radio:checked) .billing-option--annual {
+  background: var(--accent); color: var(--on-accent);
+}
+.pricing-shell:has(.billing-option--monthly .billing-radio:checked) .billing-option--monthly .billing-save {
+  background: rgba(6, 35, 26, 0.16); color: var(--on-accent);
+}
+.pricing-shell .billing-radio:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pricing-shell:has(.billing-option--annual .billing-radio:checked) .plans-grid .plan-set--monthly { display: none; }
+.pricing-shell:has(.billing-option--monthly .billing-radio:checked) .plans-grid .plan-set--annual { display: none; }
 .billing-toggle {
   display: flex; gap: 6px; width: max-content; max-width: 100%;
   margin: 0 auto 20px; padding: 6px; border-radius: 999px;
@@ -954,36 +973,24 @@ a:hover { color: var(--accent-strong); }
 .billing-option {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   padding: 8px 20px; border-radius: 999px; cursor: pointer;
-  color: rgba(244, 246, 241, 0.72); font-weight: 600; font-size: 15px;
+  color: rgba(28, 43, 36, 0.72); font-weight: 600; font-size: 15px;
 }
-.billing-option:hover { color: var(--surface); }
+.billing-option:hover { color: var(--text); }
 .billing-save {
   padding: 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
   background: rgba(51, 184, 126, 0.18); color: #12583f;
 }
-#billing-monthly:checked ~ .billing-toggle label[for="billing-monthly"],
-#billing-annual:checked ~ .billing-toggle label[for="billing-annual"] {
-  background: var(--accent); color: var(--on-accent);
-}
-#billing-monthly:checked ~ .billing-toggle label[for="billing-monthly"] .billing-save {
-  background: rgba(6, 35, 26, 0.16); color: var(--on-accent);
-}
-#billing-monthly:focus-visible ~ .billing-toggle label[for="billing-monthly"],
-#billing-annual:focus-visible ~ .billing-toggle label[for="billing-annual"] {
-  outline: 3px solid var(--accent); outline-offset: 2px;
-}
-#billing-annual:checked ~ .plans-grid .plan-set--monthly { display: none; }
-#billing-monthly:checked ~ .plans-grid .plan-set--annual { display: none; }
 
-.pricing-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-/* The free tier is the short card: it leads above the two paid columns and
-   spans their width, so the grid never leaves it an empty column beside them. */
-.plan-column--free { grid-column: 1 / -1; }
+.pricing-cols { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:stretch; }
+@media (max-width:1120px) { .pricing-cols { grid-template-columns:repeat(2,minmax(0,1fr)) } .plan-column--free {grid-column:1/-1} }
+.plan-column .plan-card {flex:1; padding:18px 14px; background:var(--surface);border-radius:var(--radius)}
+.plan-column .plan-figure {font-size:34px; font-variant-numeric:tabular-nums}
+.plan-column .plan-cta {margin-top:auto;padding-inline:10px}
+.plan-column .plan-flag {font-size:13px;letter-spacing:0}
+.comparison {margin-top:var(--space-section)}
+.comparison table {width:100%;font-variant-numeric:tabular-nums;min-width:700px}
+.comparison :is(th,td) {text-align:left;padding:14px;background:var(--surface);}
 .plan-column { display: flex; flex-direction: column; }
-.plan-column--studio {
-  border: 3px solid var(--accent); border-radius: var(--radius);
-  padding: 8px; background: rgba(51, 184, 126, 0.06);
-}
 .plan-set { display: flex; flex-direction: column; flex: 1; }
 .plan-set .plan-card { flex: 1; }
 .plan-card { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; }
@@ -1072,3 +1079,75 @@ a:hover { color: var(--accent-strong); }
 @keyframes match-progress { from {transform:scaleX(.08)} to {transform:scaleX(.96)} }
 @media(prefers-reduced-motion:reduce){.result-waiting [role=progressbar]::before{animation:none}}
 .site-header .brand-name {line-height:1.16;text-wrap:balance}
+
+/* ---- Pricing board on the light palette (equal cards, legible controls) ---- */
+/* The recommended tier is framed on the card itself, not its column. */
+.plan-card--featured {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+/* Higher specificity than the pale-surface link rule above (.plan-card a):
+   a filled CTA reads white on the accent fill; outline and quiet keep dark ink. */
+.plan-card a.plan-cta--filled { color: var(--on-accent); }
+.plan-card a.plan-cta--filled:hover,
+.plan-card a.plan-cta--filled:active { color: var(--on-accent); }
+.plan-card a.plan-cta--outline { color: var(--text); }
+.plan-card a.plan-cta--outline:hover { color: var(--text); }
+.plan-card a.plan-cta--quiet { color: var(--text); }
+.plan-card a.plan-cta--quiet:hover { color: var(--text); }
+/* The billing toggle sits on a light track: its at-rest label is dark ink. */
+.billing-toggle { border-color: rgba(28, 43, 36, 0.16); }
+.billing-option { color: rgba(28, 43, 36, 0.72); }
+.billing-option:hover { color: var(--text); }
+/* The comparison table distributes its columns evenly instead of by content. */
+.comparison table { table-layout: fixed; width: 100%; }
+.comparison th:first-child, .comparison td:first-child { width: 24%; text-align: left; }
+/* Dark-theme leftovers: the secondary button and its trust lines read as dark
+   ink on the light ground. */
+.cta-ghost { border-color: rgba(28, 43, 36, 0.35); color: var(--text); }
+.cta-ghost:hover { border-color: var(--accent); color: var(--accent-deep); background: transparent; }
+.cta-ghost:active { background: rgba(28, 43, 36, 0.08); }
+.trust-line, .manage-line { color: rgba(28, 43, 36, 0.78); }
+.manage-title { color: var(--text); }
+.manage-link:hover, .trust-line a:hover { color: var(--accent-deep); }
+
+/* Saved-record state in the checker's result area */
+.save-action {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.9375rem;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  cursor: pointer;
+}
+.save-action:hover { border-color: var(--accent); color: var(--accent-strong); }
+.save-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.save-action[aria-busy="true"] { cursor: progress; color: var(--text-muted); }
+.save-status {
+  font-size: 0.9375rem;
+  color: var(--text-strong);
+  margin: 8px 0 0;
+}
+.save-status.is-error { color: var(--danger-text, #8a1f1f); }
+.save-status a { color: var(--accent-strong); }
+.limit-note {
+  font-size: 0.9375rem;
+  color: var(--text-strong);
+  margin: 10px 0 0;
+}
+.limit-note a { color: var(--accent-strong); }
+
+/* The save flow's status lines under the result actions */
+.save-line {
+  appearance: none;
+  border: none;
+  background: none;
+  font-size: 0.9375rem;
+  color: var(--text-strong);
+  margin: 10px 0 0;
+}
+.save-line a { color: var(--accent-strong); font-weight: 600; }
