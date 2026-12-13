@@ -396,7 +396,7 @@ export default function LicenseChecker({
           {offer ? (
             <OfferCard
               compact
-              moment="result"
+              moment="export"
               offer={offer}
               title={s.tool.offerTitle}
               bullets={s.tool.offerBullets}

@@ -24,27 +24,11 @@ function isCurrent(path: string, href: string): boolean {
 
 import { AccountArea, useAccount } from "@/components/AccountArea";
 import { SiteEvents } from "../SiteEvents";
-import { track } from "../../lib/shipsite-events";
-
-// The site reports the buyer's own key event where it happens: a press of any
-// buy control (data-shipsite-checkout) reports "checkout" to the Worker at
-// once, so the navigation to the payment platform cannot swallow it. The
-// tool's task_start/task_complete/export are reported in the tool itself.
-function watchCheckout(): void {
-  const w = window as any;
-  if (w.__siteCheckoutWatch) return;
-  w.__siteCheckoutWatch = true;
-  document.addEventListener(
-    "click",
-    (event) => {
-      const el = (event.target as Element | null)?.closest?.("[data-shipsite-checkout]");
-      if (!el) return;
-      const plan = el.getAttribute("data-product");
-      track("checkout", plan ? { plan } : {});
-    },
-    true,
-  );
-}
+// The buyer's key event is reported once by the selling funnel kit
+// (lib/shipsite-funnel.js): a press of any buy control (data-shipsite-checkout)
+// reports cta_click with the offer's moment, plan and offer id from the
+// control's own marks. The site adds no second listener of its own — a
+// duplicate event would count one press twice and lose the source tags.
 
 export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
@@ -52,7 +36,6 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
   const strings = uiStringsFor(config.language);
   const account = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => { watchCheckout(); }, []);
 
   return (
     <header className="site-header">

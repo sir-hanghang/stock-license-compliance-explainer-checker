@@ -245,15 +245,23 @@ async function startStripeCheckout(request, env, session, planId, url) {
   // plain, passed into the provider's metadata, and recorded with
   // checkout_started once the provider's checkout actually exists.
   const sid = getCookie(request, "shipsite_sid");
-  const props = { plan_id: planId };
+  const props = { plan_id: planId, period: /annual/.test(planId) ? "annual" : "monthly" };
   if (request.headers.get("x-shipsite-probe")) props.probe = 1;
   const metadata = sid ? { shipsite_sid: sid } : {};
-  for (const key of ["offer_id", "variant", "moment", "ref"]) {
+  for (const key of ["offer_id", "variant", "moment"]) {
     const value = url.searchParams.get(key);
     if (value && /^[\w.:@+-]{1,80}$/.test(value)) {
       props[key] = value;
       metadata[`shipsite_${key}`] = value;
     }
+  }
+  // The funnel marks the buyer's own click with its anonymous attempt token
+  // as ?sfr=; carry it as ref so checkout_started links the payment page
+  // open back to that click without any identifying field.
+  const ref = url.searchParams.get("sfr") ?? url.searchParams.get("ref");
+  if (ref && /^[\w.:@+-]{1,80}$/.test(ref)) {
+    props.ref = ref;
+    metadata.shipsite_ref = ref;
   }
   const body = new URLSearchParams({
     mode: "subscription",

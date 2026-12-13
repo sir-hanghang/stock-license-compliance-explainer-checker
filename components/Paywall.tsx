@@ -35,6 +35,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { trackSeen } from "../lib/shipsite-events";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -235,14 +236,34 @@ const compactLook = {
   aside: { ...look.aside, fontSize: "0.8125rem" },
 } satisfies Record<string, CSSProperties>;
 
+const priceViewSeen = new Set<string>();
+
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, compact = false, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
-  if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
+  const visible = Boolean(mine) && offerIsShowable(offer) && Boolean(title.trim());
+  const price = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = price.current?.querySelector('[data-shipsite-checkout]');
+    if (!visible || !el) return;
+    const key = `${location.pathname}:${moment}:${offer.tierId}`;
+    if (priceViewSeen.has(key)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5 || document.hidden || priceViewSeen.has(key)) return;
+      priceViewSeen.add(key);
+      trackSeen("price_view", { where: moment, plan: offer.tierId, period: offer.tierId.endsWith('-annual') ? 'annual' : 'monthly' });
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    const observe = () => { observer.disconnect(); if (!document.hidden) observer.observe(el); };
+    observe();
+    document.addEventListener('visibilitychange', observe);
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', observe); };
+  }, [visible, moment, offer.tierId]);
+  if (!visible) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   const look2 = compact ? compactLook : look;
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look2.card}>
+    <section ref={price} aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look2.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} look2={compact ? compactLook : undefined} />
