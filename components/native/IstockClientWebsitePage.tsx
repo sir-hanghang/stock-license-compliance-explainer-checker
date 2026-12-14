@@ -102,6 +102,23 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
               </div>
             </section>
           ) : null}
+          <section className="doc-section" aria-label="Related pages">
+            <h2>Related pages</h2>
+            <ul className="quiet-list">
+              <li>
+                <h3>
+                  <a href="/adobe-stock-license-for-merchandise/">Adobe Stock license for merchandise</a>
+                </h3>
+                <div className="prose-sm">The same preset for the Adobe Stock side: whether standard, enhanced or extended covers a mug for resale, and what an editorial-only mark changes.</div>
+              </li>
+              <li>
+                <h3>
+                  <a href="/#checker">The full checker</a>
+                </h3>
+                <div className="prose-sm">Any provider, any license, any planned use — start from the tool itself.</div>
+              </li>
+            </ul>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} />

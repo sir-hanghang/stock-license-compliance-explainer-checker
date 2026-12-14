@@ -1,0 +1,67 @@
+{
+  "title": "Adobe Stock License for Merchandise: Mug Resale Check",
+  "description": "Selling a mug with an Adobe Stock image? Check whether standard, enhanced or extended covers merchandise for resale, and what an editorial-only mark changes.",
+  "h1": "Can you sell a mug with an Adobe Stock image?",
+  "heroText": "Yes — if the license on the order covers merchandise for resale. The photo itself decides nothing; the license attached to your purchase does. The checker below is already set to Adobe Stock and a resale product, so you can match your order in a minute.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "checker",
+      "title": "Check your mug against the order's license",
+      "body": "The checker is preselected to Adobe Stock and merchandise for resale, so the preset already fits a mug you intend to sell. Pick the license named on your order, set whether the image is marked editorial use only, and run the check to see the conditions, the cited official terms and your next step. Two honest limits, stated here so they don't surprise you: the checker cannot see your order or verify the purchase, and it gives no legal opinion — it restates the published terms with their sources. The free check needs no account; the paid tier only adds saved, versioned check records per project for review and handoff."
+    },
+    {
+      "id": "finding-the-license",
+      "title": "Find the exact license name on the order",
+      "body": "Open the order or receipt in the Adobe Stock purchase history of the account that bought the image. The line you need names the license level — Standard, Enhanced or Extended — next to the asset ID of the photo you're putting on the mug. If the order shows only a price and a credit count, don't guess the level from it: check the account's license history for that asset ID, or ask Adobe Stock support to confirm which terms the purchase carries. A verdict built on the wrong license level is worse than no verdict."
+    },
+    {
+      "id": "main-image-vs-listing",
+      "title": "The mug's main image and a listing promo shot are different questions",
+      "body": "The same photo plays two very different roles on a product listing, and the license question changes with the role. If the image is printed on the mug itself — the thing the customer receives — the reproduction is the product, and the license must expressly allow merchandise for resale. If the image appears only as a promo shot in the listing — say, a lifestyle photo showing the mug in use, while the mug itself carries a different design — you're licensing the image for marketing material, which is a use the standard license is written for. Check the role your photo actually plays before reading any verdict; a check run for the wrong role points you at terms that never applied."
+    },
+    {
+      "id": "enhanced-vs-extended",
+      "title": "When the image is why the customer buys",
+      "body": "Enhanced and Extended are not two names for the same thing, and the difference decides the mug. The line the official Adobe Stock terms draw is whether the image is the main reason a customer buys the product: when a design on the merchandise is a substantial part of what the buyer is paying for, that resale use calls for the Extended license, while Enhanced raises the usage scope of ordinary licensed uses without opening resale goods. The checker's verdict cites the specific clause and links the official wording, so you can read the distinction in Adobe's own terms rather than take this page's word for it."
+    },
+    {
+      "id": "editorial-only",
+      "title": "An editorial-only mark blocks the mug at any license level",
+      "body": "Some Adobe Stock images carry an editorial-use-only mark. For merchandise the consequence is absolute: an editorial-only image cannot be used commercially, and paying for the Extended license does not lift that bar — the mark and the license level are separate restrictions, and the editorial one wins. Merging options on an order cannot prove resale rights either; no combination of licenses converts an editorial-only image into one you may sell on a product. If the photo you planned for the mug is marked editorial only, the fix is a different image, not a different license."
+    },
+    {
+      "id": "checklist",
+      "title": "Checklist: match the mug to the terms",
+      "body": "Work down the list, then let the checker turn the answers into a verdict with its official source:",
+      "items": [
+        {
+          "title": "License level on the order",
+          "body": "Standard, Enhanced or Extended, named next to the asset ID in the purchase history — not inferred from the price or the credits."
+        },
+        {
+          "title": "Editorial marking",
+          "body": "Whether the image is flagged editorial use only, checked on the image's own page before anything else on the list matters."
+        },
+        {
+          "title": "Role of the photo",
+          "body": "Printed on the mug the customer receives, or only a promo image in the listing — decided before the check, so the preset matches reality."
+        },
+        {
+          "title": "Run the check",
+          "body": "With the three answers in hand, [run the check](#checker) at the top of the page. The verdict comes back in one of three forms: continue under the conditions shown, swap the image because the license or the editorial mark blocks this mug, or gather the missing evidence the result names before treating the use as covered."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this check apply to other resale products, like shirts or posters?",
+      "answer": "Yes. The preset covers merchandise for resale as a use, not mugs specifically — a printed shirt, poster or sticker with an Adobe Stock image raises the same license question, and the checker treats them the same way."
+    },
+    {
+      "question": "Is the verdict a legal opinion?",
+      "answer": "No. The checker restates published license terms with their sources and dates so you can act and show your reasoning; it does not guarantee compliance and is not affiliated with Adobe."
+    }
+  ]
+}

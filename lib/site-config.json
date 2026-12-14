@@ -279,6 +279,17 @@
       "navLabel": "iStock client website",
       "lastModified": "2026-12-13",
       "canonical": "/istock-license-client-website/"
+    },
+    {
+      "path": "/adobe-stock-license-for-merchandise/",
+      "contentKey": "adobe-stock-license-for-merchandise",
+      "role": "landing_variant",
+      "title": "Adobe Stock License for Merchandise: Mug Resale Check",
+      "description": "Selling a mug with an Adobe Stock image? Check whether standard, enhanced or extended covers merchandise for resale, and what an editorial-only mark changes.",
+      "index": true,
+      "navLabel": "Adobe Stock for merchandise",
+      "lastModified": "2026-12-14",
+      "canonical": "/adobe-stock-license-for-merchandise/"
     }
   ],
   "nav": [
@@ -297,6 +308,10 @@
     {
       "label": "iStock client website",
       "href": "/istock-license-client-website/"
+    },
+    {
+      "label": "Adobe Stock for merchandise",
+      "href": "/adobe-stock-license-for-merchandise/"
     }
   ],
   "navGroups": [],
@@ -1115,6 +1130,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Adobe Stock for merchandise",
+          "href": "/adobe-stock-license-for-merchandise/"
         },
         {
           "label": "About",
