@@ -372,7 +372,19 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
-  const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+  const pageGraph = mergeJsonLdGraph(ownSchema, [
+    // An inner page whose own schema is not a WebPage (a pricing page's
+    // FAQPage, say) still needs the WebPage node that carries its
+    // dateModified; without it the page commits show_last_updated but no
+    // machine-readable last-updated date renders (post-launch, 2026-12-14).
+    !isHome && !jsonLdDeclares(ownSchema, "WebPage") && lastChecked ? {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: content.h1,
+      url: canonical,
+      dateModified: lastChecked,
+    } : null,
+    faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (

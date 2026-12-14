@@ -166,6 +166,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </a>
             ) : null}
           </div>
+          {pageContent.dateModified ? (
+            <p className="reviewed-line">
+              {strings.pricing.lastUpdated}{" "}
+              <time dateTime={pageContent.dateModified}>{pageContent.dateModified}</time>
+            </p>
+          ) : null}
           {free && studio && studioAnnual && team && teamAnnual ? (
             <section id="plans" className="doc-section pricing-board">
               <div className="section-head">

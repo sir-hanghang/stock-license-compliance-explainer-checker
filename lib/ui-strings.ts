@@ -121,6 +121,7 @@ const en = {
     manageTitle: "Already on a paid plan?",
     manageLabel: "Manage your plan",
     manageLine: "Change billing details or cancel with Stripe, any time. Cancelling stops the next renewal; the plan stays active to the end of the period already paid for.",
+    lastUpdated: "Prices last updated",
   },
   doc: {
     onThisPage: "On this page",
