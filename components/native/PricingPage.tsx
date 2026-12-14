@@ -10,7 +10,6 @@ import { ResultsCount } from "./ResultsCount";
 import { SectionTable } from "./SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
-import { RULE_REVIEWED } from "../../lib/license-docs";
 import type { NativeRouteProps } from "./registry";
 import type { PageContent, PageSection } from "../../lib/content";
 
@@ -287,10 +286,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <SectionTable table={plans.table} tableClass="compare-table--plans" />
               ) : null}
               <div className="offer-trust">
-                <p className="trust-line">
-                  {strings.pricing.pricesUpdated}{" "}
-                  <time dateTime={RULE_REVIEWED}>{RULE_REVIEWED}</time>
-                </p>
                 <p className="trust-line">
                   {strings.pricing.trustLead}
                   <a href="/refund/">{strings.pricing.refundLink}</a>

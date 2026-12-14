@@ -112,8 +112,7 @@ const en = {
   pricing: {
     recommended: "Recommended",
     freeCta: "Use the free checker",
-    pricesUpdated: "Prices last reviewed",
-    toggleMonthly: "Monthly",
+      toggleMonthly: "Monthly",
     toggleAnnual: "Annual",
     toggleSave: "save 17%",
     trustLead: "Checkout is hosted by Stripe. Cancel before the renewal date to stop the next charge; refunds follow the ",
