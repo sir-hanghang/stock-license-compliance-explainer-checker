@@ -283,6 +283,14 @@ async function startStripeCheckout(request, env, session, planId, url) {
     "subscription_data[metadata][shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
     "subscription_data[metadata][shipsite_tier_id]": planId,
   });
+  // The contract's abandoned-checkout rule (owner-accounts.md): the session
+  // is left to expire in 2 hours (Stripe's least is 30 minutes, its most a
+  // day), Stripe's own consent box asks the buyer whether they want a
+  // reminder, and recovery stays off until the session expires so an unpaid
+  // checkout is identifiable in the funnel totals rather than silently lost.
+  body.set("expires_at", String(Math.floor(Date.now() / 1000) + 2 * 60 * 60));
+  body.set("consent_collection[promotions]", "auto");
+  body.set("after_expiration[recovery][enabled]", "true");
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
   // The contract's Studio intro: the first month at $6, for first-time
   // customers only. The coupon on the payment platform carries Stripe's
@@ -443,6 +451,45 @@ async function handleStripeWebhook(request, env) {
         .prepare("UPDATE shipsite_pay_orders SET status = 'refunded', updated_at = ? WHERE session_id = ?")
         .bind(nowIso(), String(object?.metadata?.checkout_session ?? ""))
         .run();
+    } else if (type === "checkout.session.expired") {
+      // The owner's recovery rule (orq_r3on6dyfv1): an abandoned checkout is
+      // identifiable in the funnel totals, and a reminder happens only when
+      // Stripe's own consent box said the buyer opted in — and the provider's
+      // own recovery, never a message of ours. There is no email provider on
+      // this site at all, so nothing is sent from here: this row is the
+      // verified record (expired + unpaid + consent) that the funnel reads,
+      // and reminder_sent_at stays null until a provider exists and sends the
+      // single consented reminder the rule allows.
+      const consent = object?.consent?.promotions ? String(object.consent.promotions) : null;
+      const recoveryUrl = object?.after_expiration?.recovery?.url
+        ? String(object.after_expiration.recovery.url)
+        : null;
+      const sessionId = String(object?.id ?? "");
+      const result = await env.DB
+        .prepare(
+          `UPDATE shipsite_pay_orders
+           SET status = 'expired', updated_at = ?,
+               recovery_url = ?, recovery_consent = ?
+           WHERE session_id = ? AND status = 'pending'`,
+        )
+        .bind(nowIso(), recoveryUrl, consent, sessionId)
+        .run();
+      if ((result.meta?.changes ?? 0) > 0) {
+        // Verified abandonment, once per checkout session (recordServerEvent
+        // dedupes on name+key), with the funnel keys back from the metadata.
+        const props = {
+          plan: String(object?.metadata?.shipsite_tier_id ?? ""),
+          consent: consent ?? "none",
+          recovery: recoveryUrl ? 1 : 0,
+        };
+        for (const key of ["offer_id", "variant", "moment", "ref"]) {
+          const value = object?.metadata?.[`shipsite_${key}`];
+          if (value) props[key] = String(value);
+        }
+        if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
+        await recordServerEvent(env, "checkout_expired", sessionId, "/api/pay/webhook", props,
+          object?.metadata?.shipsite_sid ? String(object.metadata.shipsite_sid) : null);
+      }
     }
   }
   return json({ received: true }, 200);
