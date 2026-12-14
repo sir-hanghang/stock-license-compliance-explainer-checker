@@ -13,7 +13,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Start Team — $24/mo",
+      "label": "Start Team",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -57,6 +57,18 @@
     {
       "id": "plans",
       "title": "Plans",
+      "table": {
+        "caption": "Plan allowances side by side",
+        "columns": ["", "Free", "Studio", "Team", "Agency", "Enterprise"],
+        "rows": [
+          { "cells": ["Saved license records", "None", "50", "200", "1,000", "3,000"] },
+          { "cells": ["PDF exports a month", "—", "50", "200", "1,000", "3,000"] },
+          { "cells": ["Member seats", "—", "—", "5", "20", "60"] },
+          { "cells": ["Recheck alerts", "—", "Included", "Included", "Included", "Included"] },
+          { "cells": ["Monthly price", "$0", "$12", "$24", "$100", "$300"] },
+          { "cells": ["Annual billing", "—", "$120 a year ($10/mo)", "$240 a year ($20/mo)", "$999 a year ($83.25/mo)", "$2,999 a year ($249.92/mo)"] }
+        ]
+      },
       "body": "",
       "items": [
         {

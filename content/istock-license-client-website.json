@@ -2,7 +2,7 @@
   "title": "iStock License for a Client Website: Check Before Handoff",
   "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
   "h1": "Whose account licensed the iStock image for your client’s website?",
-  "heroText": "Check the account on the order first. Then use the preset below to check the image and its intended placement before handoff.",
+  "heroText": "Check the account on the order first. Then use the preset above to check the image and its intended placement before handoff.",
   "ctas": [],
   "sections": [
     {
@@ -15,16 +15,14 @@
       "id": "homepage-photo-handoff",
       "title": "Worked example: a homepage photo and a request for the original",
       "body": "You’ve cropped a café photo for your client’s homepage. At handoff, the café owner asks for the full-size file to make flyers.",
-      "items": [
-        {
-          "title": "For the homepage",
-          "body": "Suppose the order shows an iStock Standard license and the photo isn’t marked editorial only. In the checker above, keep iStock, Standard, No for editorial only, and Company website. If your records differ, change the fields to match. Run the check and read the verdict, cited clause and next step for the homepage placement."
-        },
-        {
-          "title": "For the flyer request",
-          "body": "Even a “Proceed” result for the homepage doesn’t clear the original for handoff. Look up the photo’s asset ID on the order. Who holds the license? Do the terms for that purchase let the café receive the file and reuse it in print? If either point is unclear, leave the original out of the delivery and ask iStock to confirm."
-        }
-      ]
+      "table": {
+        "caption": "Two placements, two different checks",
+        "columns": ["Placement", "What to run and read"],
+        "rows": [
+          { "cells": ["For the homepage", "Suppose the order shows an iStock Standard license and the photo isn’t marked editorial only. In the checker above, keep iStock, Standard, No for editorial only, and Company website. If your records differ, change the fields to match. Run the check and read the verdict, cited clause and next step for the homepage placement."] },
+          { "cells": ["For the flyer request", "Even a “Proceed” result for the homepage doesn’t clear the original for handoff. Look up the photo’s asset ID on the order. Who holds the license? Do the terms for that purchase let the café receive the file and reuse it in print? If either point is unclear, leave the original out of the delivery and ask iStock to confirm."] }
+        ]
+      }
     },
     {
       "id": "client-authorization",
@@ -44,7 +42,15 @@
     {
       "id": "what-standard-covers",
       "title": "What the standard license allows on a client website",
-      "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. The client's own use is a separate question from your design work: what your license lets you deliver is not automatically what lets the client keep using, reusing or moving that image after delivery. One marking overrides both questions: an image licensed for editorial use only cannot take commercial placement anywhere on the client's site, whatever license level it sits on."
+      "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. Three questions decide the rest:",
+      "table": {
+        "caption": "What the standard license decides on a client website",
+        "columns": ["The question", "What decides it"],
+        "rows": [
+          { "cells": ["Is the client's own use covered?", "What your license lets you deliver is not automatically what lets the client keep using, reusing or moving that image after delivery — the terms attached to the order decide that."] },
+          { "cells": ["Does an editorial-only mark change anything?", "Yes: an image licensed for editorial use only cannot take commercial placement anywhere on the client's site, whatever license level it sits on."] }
+        ]
+      }
     },
     {
       "id": "extended-triggers",

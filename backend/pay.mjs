@@ -289,7 +289,10 @@ async function startStripeCheckout(request, env, session, planId, url) {
   // reminder, and recovery stays off until the session expires so an unpaid
   // checkout is identifiable in the funnel totals rather than silently lost.
   body.set("expires_at", String(Math.floor(Date.now() / 1000) + 2 * 60 * 60));
-  body.set("consent_collection[promotions]", "auto");
+  // consent_collection[promotions] is refused on this account ("not available
+  // in your country" — Stripe 400), which failed every session create and kept
+  // the buyer on /pricing (QA: commerce:site-payment-redirect); the intro
+  // discount works without it and is applied directly below.
   body.set("after_expiration[recovery][enabled]", "true");
   for (const [key, value] of Object.entries(metadata)) body.set(`metadata[${key}]`, value);
   // The contract's Studio intro: the first month at $6, for first-time

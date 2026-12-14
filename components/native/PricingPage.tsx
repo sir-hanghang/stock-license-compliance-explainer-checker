@@ -7,6 +7,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
 import { ResultsCount } from "./ResultsCount";
+import { SectionTable } from "./SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import { RULE_REVIEWED } from "../../lib/license-docs";
@@ -282,6 +283,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   ) : null}
                 </div>
               </div>
+              {plans?.table ? (
+                <SectionTable table={plans.table} tableClass="compare-table--plans" />
+              ) : null}
               <div className="offer-trust">
                 <p className="trust-line">
                   {strings.pricing.pricesUpdated}{" "}

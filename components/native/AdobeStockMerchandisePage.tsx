@@ -8,6 +8,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import LicenseChecker, { type CheckerPreset } from "./LicenseChecker";
 import { Markdown } from "./Markdown";
+import { SectionTable } from "./SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
@@ -35,7 +36,9 @@ export default function AdobeStockMerchandisePage({ content, config }: NativeRou
             <Markdown text={section.body} />
           </div>
         ) : null}
-        {section.items && section.items.length > 0 ? (
+        {section.table ? (
+          <SectionTable table={section.table} />
+        ) : section.items && section.items.length > 0 ? (
           <ol className="steps-doc">
             {section.items.map((item) => (
               <li key={item.title}>
@@ -59,11 +62,6 @@ export default function AdobeStockMerchandisePage({ content, config }: NativeRou
           <div className="title-band">
             <h1>{content.h1}</h1>
           </div>
-          {content.heroText ? (
-            <div className="section-head lede-band">
-              <Markdown text={content.heroText} className="lede" />
-            </div>
-          ) : null}
           {before.map(renderSection)}
         </div>
         {checker ? (
@@ -86,6 +84,11 @@ export default function AdobeStockMerchandisePage({ content, config }: NativeRou
               </ul>
             </div>
           </section>
+        ) : null}
+        {content.heroText ? (
+          <div className="container tool-follow">
+            <Markdown text={content.heroText} className="lede" />
+          </div>
         ) : null}
         <div className="container">
           {after.map(renderSection)}

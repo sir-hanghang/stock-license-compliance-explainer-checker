@@ -18,7 +18,15 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions",
-      "body": "Paid plans are billed through Stripe and renew until cancelled. You can cancel any time in the [billing portal](/api/pay/portal) — the Manage subscription link on the pricing page and in the site footer. Cancelling stops the next renewal; [the refunds page](/refund/) sets out refund and cancellation terms, and [the privacy policy](/privacy/) covers billing data. Each plan's records, seats and export limits are as stated on the pricing page."
+      "body": "Paid plans are billed through Stripe and renew until cancelled. You can cancel any time in the [billing portal](/api/pay/portal) — the Manage subscription link on the pricing page and in the site footer.",
+      "table": {
+        "caption": "What cancelling changes",
+        "columns": ["Question", "Answer"],
+        "rows": [
+          { "cells": ["What does cancelling stop?", "The next renewal. [The refunds page](/refund/) sets out refund and cancellation terms."] },
+          { "cells": ["Where is billing data covered?", "[The privacy policy](/privacy/) covers billing data. Each plan's records, seats and export limits are as stated on the pricing page."] }
+        ]
+      }
     },
     {
       "id": "no-affiliation",

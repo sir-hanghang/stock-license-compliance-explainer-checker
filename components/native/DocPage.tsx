@@ -5,6 +5,7 @@
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
+import { SectionTable } from "./SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -38,6 +39,7 @@ export function DocPage({ content, config, withAside }: NativeRouteProps & { wit
                   <div className="prose">
                     <Markdown text={section.body} />
                   </div>
+                  {section.table ? <SectionTable table={section.table} /> : null}
                 </section>
               ))}
             </article>

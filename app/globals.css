@@ -267,10 +267,13 @@ a:hover { color: var(--accent-strong); }
   /* Phone widths: the wordmark yields so brand, account and menu share one
      row without horizontal overflow. */
   .brand-name { display: none; }
+  /* Narrow phones: a row-header column keeps enough width to hold its
+     heading on one or two lines instead of one word per line. */
+  .ask-return .compare-table th[scope="row"] { width: 40%; }
 }
 
 /* ---- Page title band ---- */
-.title-band { padding: 28px 0 8px; }
+.title-band { padding: 28px 0 0; }
 .title-band h1 {
   font-size: clamp(30px, 4vw, 44px);
   letter-spacing: -0.015em;
@@ -299,7 +302,7 @@ a:hover { color: var(--accent-strong); }
 .prose { max-width: 68ch; }
 .prose p + p { margin-top: 12px; }
 .lede { font-size: 19px; color: var(--text); }
-.lede-band { padding-top: 0; }
+.lede-band { padding-top: var(--space-section); }
 
 /* Item grids: tone-step blocks, no outline boxes */
 .items-grid {
@@ -447,8 +450,9 @@ a:hover { color: var(--accent-strong); }
 
 .limit-wrap { margin-top: 14px; display: grid; gap: 10px; }
 
+.tool-follow { margin-top: var(--space-section); }
 .tool-follow .lede,
-.tool-follow .cta-line { max-width: 68ch; }
+.tool-follow .cta-line { max-width: 640px; }
 .tool-intro p + p { margin-top: 10px; }
 .cta-line {
   margin-top: 12px;
@@ -722,8 +726,8 @@ a:hover { color: var(--accent-strong); }
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .contact-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.contact-item { background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 16px 18px; }
-.contact-item h3 { margin: 0 0 6px; font-size: 15px; }
+.contact-item { background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 16px 18px; display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 2px 22px; align-content: start; }
+.contact-item h3 { margin: 0; font-size: 15px; }
 .contact-item .prose { font-size: 15px; color: var(--ink-muted); }
 .contact-status { margin: 0; min-height: 24px; font-size: 15px; color: var(--text-muted); }
 .contact-status.is-ok { color: var(--ok-ink); }
@@ -757,6 +761,9 @@ a:hover { color: var(--accent-strong); }
 .compare-table thead th { background: var(--surface-alt); color: var(--ink); }
 .compare-table tbody th { font-weight: 600; }
 .compare-table th:nth-child(2), .compare-table td:nth-child(2) { background: var(--accent-soft); }
+/* The plan comparison table has no single highlighted column. */
+.compare-table--plans th:nth-child(2), .compare-table--plans td:nth-child(2) { background: transparent; }
+#plans .ask-return { max-width: none; margin-top: 28px; }
 .faq-block {
   margin-top: 36px;
   max-width: 720px;
@@ -917,6 +924,9 @@ a:hover { color: var(--accent-strong); }
 .faq-item .prose { padding-bottom: 18px; color: var(--ink); }
 
 .home-body { padding-bottom: 24px; }
+/* One reading measure on the home page: every prose block tops out at the
+   same width; headings keep the container's full width. */
+.home-body .prose, .home-body .prose-sm { max-width: 640px; }
 
 /* Links on pale surfaces read in the deep accent, not the button green. */
 .tool a, .band-alt a, .doc-sheet a, .item a, .outcome-card a, .plan-card a,
@@ -1055,7 +1065,10 @@ a:hover { color: var(--accent-strong); }
 .faq-block .faq-entry summary::after { color: inherit; }
 
 /* ---- Reading pages (/methodology/, /about/): heading rail + content column ---- */
-.doc-split { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: 4px 48px; align-items: start; }
+.doc-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: start; }
+/* Scan structure for titled item lists: title leads left, body right. */
+.quiet-list li, .steps-doc li { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 2px 22px; align-content: start; }
+.quiet-list li > h3, .steps-doc li > h3 { margin: 0; }
 .doc-split > h2, .doc-split > .section-head { margin: 0; }
 .doc-body { max-width: 72ch; }
 .doc-body > .prose { margin: 0; }
@@ -1068,7 +1081,7 @@ a:hover { color: var(--accent-strong); }
 .method-figure { margin: 0; padding: 20px 20px 16px; background: var(--paper-soft, #eef6f2); border-radius: var(--radius, 12px); }
 .method-figure svg { display: block; width: 100%; height: auto; }
 .method-figure figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft, #4e6b5d); }
-.method-close { margin-top: 4px; padding: 28px; border-radius: var(--radius, 12px); background: var(--paper-soft, #eef6f2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.method-close { margin-top: var(--space-section); padding: 28px; border-radius: var(--radius, 12px); background: var(--paper-soft, #eef6f2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
 .method-close p { margin: 0; max-width: 44ch; line-height: 1.5; color: var(--ink, #233a2e); }
 .title-band .about-cta { margin-top: 18px; }
-@media (max-width: 820px) { .doc-split { grid-template-columns: 1fr; gap: 10px; } .doc-body--split { grid-template-columns: 1fr; } .method-close { padding: 22px; } .method-close .cta-button { width: 100%; } }
+@media (max-width: 820px) { .doc-split { grid-template-columns: 1fr; gap: 10px; } .doc-body--split { grid-template-columns: 1fr; } .method-close { padding: 22px; } .method-close .cta-button { width: 100%; } .quiet-list li, .steps-doc li, .contact-item { grid-template-columns: 1fr; gap: 4px; } }

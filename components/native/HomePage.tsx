@@ -50,6 +50,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <Markdown text={section.body} />
               </div>
             ) : null}
+            <figure className="ask-return">
+              <div className="table-scroll">
+                <table className="compare-table">
+                  <thead>
+                    <tr><th scope="col">The check</th><th scope="col">The outcome</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">A social post on a Standard license</th><td><span className="stamp-mini stamp-mini--proceed">Proceed</span> — ordinary posting is covered by the license itself</td></tr>
+                    <tr><th scope="row">An editorial-only image in a campaign</th><td><span className="stamp-mini stamp-mini--replace">Replace</span> — no license tier lifts the editorial-only restriction</td></tr>
+                    <tr><th scope="row">An iStock image delivered on a client website</th><td><span className="stamp-mini stamp-mini--verify">Verify</span> — confirm what the non-transferable rights let the handoff carry</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
             <div className="outcome-grid">
               {(section.items ?? []).map((item) => {
                 const { rest, call } = callOf(item.title);
@@ -75,16 +89,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <div className="prose on-ground">
                 <Markdown text={limits.body} />
               </div>
-              <ul className="quiet-list">
-                {(limits.items ?? []).map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <div className="prose-sm">
-                      <Markdown text={item.body} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <figure className="ask-return">
+                <div className="table-scroll">
+                  <table className="compare-table">
+                    <thead>
+                      <tr><th scope="col">The boundary</th><th scope="col">What a check does instead</th></tr>
+                    </thead>
+                    <tbody>
+                      {(limits.items ?? []).map((item) => (
+                        <tr key={item.title}>
+                          <th scope="row">{item.title}</th>
+                          <td><Markdown text={item.body} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
             </aside>
           ) : null}
         </div>,

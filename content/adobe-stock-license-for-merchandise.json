@@ -2,13 +2,13 @@
   "title": "Adobe Stock License for Merchandise: Mug Resale Check",
   "description": "Selling a mug with an Adobe Stock image? Check whether standard, enhanced or extended covers merchandise for resale, and what an editorial-only mark changes.",
   "h1": "Can you sell a mug with an Adobe Stock image?",
-  "heroText": "Yes — if the license on the order covers merchandise for resale. The photo itself decides nothing; the license attached to your purchase does. The checker below is already set to Adobe Stock and a resale product, so you can match your order in a minute.",
+  "heroText": "Yes — if the license on the order covers merchandise for resale. The photo itself decides nothing; the license attached to your purchase does. The checker above is already set to Adobe Stock and a resale product, so you can match your order in a minute.",
   "ctas": [],
   "sections": [
     {
       "id": "checker",
       "title": "Check your mug against the order's license",
-      "body": "The checker is preselected to Adobe Stock and merchandise for resale, so the preset already fits a mug you intend to sell. Pick the license named on your order, set whether the image is marked editorial use only, and run the check to see the conditions, the cited official terms and your next step. Two honest limits, stated here so they don't surprise you: the checker cannot see your order or verify the purchase, and it gives no legal opinion — it restates the published terms with their sources. The free check needs no account; the paid tier only adds saved, versioned check records per project for review and handoff."
+      "body": "The checker is preselected to Adobe Stock and merchandise for resale, so the preset already fits a mug you intend to sell. Pick the license named on your order, set whether the image is marked editorial use only, and run the check to see the conditions, the cited official terms and your next step.\n\nTwo honest limits, stated here so they don't surprise you: the checker cannot see your order or verify the purchase, and it gives no legal opinion — it restates the published terms with their sources.\n\nThe free check needs no account; the paid tier only adds saved, versioned check records per project for review and handoff."
     },
     {
       "id": "finding-the-license",
@@ -18,7 +18,15 @@
     {
       "id": "main-image-vs-listing",
       "title": "The mug's main image and a listing promo shot are different questions",
-      "body": "The same photo plays two very different roles on a product listing, and the license question changes with the role. If the image is printed on the mug itself — the thing the customer receives — the reproduction is the product, and the license must expressly allow merchandise for resale. If the image appears only as a promo shot in the listing — say, a lifestyle photo showing the mug in use, while the mug itself carries a different design — you're licensing the image for marketing material, which is a use the standard license is written for. Check the role your photo actually plays before reading any verdict; a check run for the wrong role points you at terms that never applied."
+      "body": "The same photo plays two very different roles on a product listing, and the license question changes with the role. Check the role your photo actually plays before reading any verdict; a check run for the wrong role points you at terms that never applied.",
+      "table": {
+        "caption": "The role decides the question",
+        "columns": ["If the photo is…", "The license question is…"],
+        "rows": [
+          { "cells": ["Printed on the mug itself — the thing the customer receives", "The reproduction is the product, and the license must expressly allow merchandise for resale."] },
+          { "cells": ["Only a promo shot in the listing — say, a lifestyle photo showing the mug in use, while the mug itself carries a different design", "You're licensing the image for marketing material, which is a use the standard license is written for."] }
+        ]
+      }
     },
     {
       "id": "enhanced-vs-extended",
@@ -34,24 +42,16 @@
       "id": "checklist",
       "title": "Checklist: match the mug to the terms",
       "body": "Work down the list, then let the checker turn the answers into a verdict with its official source:",
-      "items": [
-        {
-          "title": "License level on the order",
-          "body": "Standard, Enhanced or Extended, named next to the asset ID in the purchase history — not inferred from the price or the credits."
-        },
-        {
-          "title": "Editorial marking",
-          "body": "Whether the image is flagged editorial use only, checked on the image's own page before anything else on the list matters."
-        },
-        {
-          "title": "Role of the photo",
-          "body": "Printed on the mug the customer receives, or only a promo image in the listing — decided before the check, so the preset matches reality."
-        },
-        {
-          "title": "Run the check",
-          "body": "With the three answers in hand, [run the check](#checker) at the top of the page. The verdict comes back in one of three forms: continue under the conditions shown, swap the image because the license or the editorial mark blocks this mug, or gather the missing evidence the result names before treating the use as covered."
-        }
-      ]
+      "table": {
+        "caption": "The four answers that decide the mug",
+        "columns": ["What to settle", "How"],
+        "rows": [
+          { "cells": ["License level on the order", "Standard, Enhanced or Extended, named next to the asset ID in the purchase history — not inferred from the price or the credits."] },
+          { "cells": ["Editorial marking", "Whether the image is flagged editorial use only, checked on the image's own page before anything else on the list matters."] },
+          { "cells": ["Role of the photo", "Printed on the mug the customer receives, or only a promo image in the listing — decided before the check, so the preset matches reality."] },
+          { "cells": ["Run the check", "With the three answers in hand, [run the check](#checker) at the top of the page. The verdict comes back in one of three forms: continue under the conditions shown, swap the image because the license or the editorial mark blocks this mug, or gather the missing evidence the result names before treating the use as covered."] }
+        ]
+      }
     }
   ],
   "faq": [
