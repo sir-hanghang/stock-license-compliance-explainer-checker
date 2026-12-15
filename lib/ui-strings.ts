@@ -123,6 +123,7 @@ const en = {
     manageLine: "Change billing details or cancel with Stripe, any time. Cancelling stops the next renewal; the plan stays active to the end of the period already paid for.",
     lastUpdated: "Prices last updated",
   },
+  rulesUpdated: "Rules last updated",
   doc: {
     onThisPage: "On this page",
   },
