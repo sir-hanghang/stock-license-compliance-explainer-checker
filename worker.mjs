@@ -157,8 +157,69 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// - In production a visitor or crawler on the non-canonical twin of the
+//   owner's domain (www.example.com when example.com is canonical, or the
+//   other way round) is sent to the canonical host once, permanently, so the
+//   site does not live at two hostnames. Static public pages only; robots.txt
+//   and sitemap.xml are pages for this purpose. Every uncertain or conflicting
+//   case declines: anything but https, an explicit port, a workers.dev /
+//   pages.dev / localhost canonical host, canonical paths that are not a
+//   plain page tree, API / auth / payment / account paths, and URLs carrying
+//   code / token / state / session_id (an OAuth or checkout return that must
+//   land where the provider sent it). The preview never redirects, so QA and
+//   dev Workers keep their own address.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A hashed public stylesheet (Next's /_next/static/{chunks,css} and the
+//   platform files /__shipsite/static) never changes under its name, so a
+//   deployment race that briefly 404s one is recovered from the edge cache:
+//   the exact CSS this build served before is restored on a production 404,
+//   and every 200 answer is copied into the cache after the response goes
+//   out (waitUntil, never delaying delivery). The cached copy is matched by
+//   the full URL and only trusted when it was stored by this helper
+//   (X-Shipsite-Style) as a 200 text/css answer. Caching never blocks the
+//   asset itself: any failure returns the response untouched, and every
+//   caller of fetch() still applies the security headers to whatever comes
+//   back, restored copy included. Preview and dev Workers never touch the
+//   cache, so QA's builds cannot seed or read production's.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestPath = new URL(request.url).pathname;
@@ -174,7 +235,19 @@ export default {
       if (!key) return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       return new Response(`${key}\n`, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     }
-    const response = await env.ASSETS.fetch(request);
+
+    // Static public pages on the non-canonical twin of the owner's domain
+    // (production only) go to the canonical host once, permanently. The
+    // helper itself declines API, auth, payment, checkout, OAuth-return,
+    // workers.dev and preview traffic; custom routes above never reach it.
+    const canonicalUrl = publicHostRedirect(request, env);
+    if (canonicalUrl) return new Response(null, { status: 301, headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+
+    // The public asset response. retainedStyle awaits its exact cached
+    // hashed-CSS restore (production 404s only) before headers are applied,
+    // so a restored response keeps every security header below; the cache
+    // write runs under waitUntil and never delays delivery.
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
