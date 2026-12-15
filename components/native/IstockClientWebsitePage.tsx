@@ -62,7 +62,7 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
             <h1>{content.h1}</h1>
             {content.dateModified ? (
               <p className="reviewed-line">
-                {s.rulesUpdated} <time dateTime={content.dateModified}>{content.dateModified}</time>
+                {strings.rulesUpdated} <time dateTime={content.dateModified}>{content.dateModified}</time>
               </p>
             ) : null}
           </div>
