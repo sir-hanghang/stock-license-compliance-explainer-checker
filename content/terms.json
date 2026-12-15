@@ -51,7 +51,12 @@
     {
       "id": "warranty-boundary",
       "title": "Provided as is, no warranty",
-      "body": "Results are readings of the license terms each provider publishes, not legal advice and not a compliance guarantee. The site is provided as is: to the extent permitted by law, its owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
+      "body": "Results are readings of the license terms each provider publishes, not legal advice and not a compliance guarantee. The site is provided as is."
+    },
+    {
+      "id": "liability",
+      "title": "Limitations of liability",
+      "body": "To the extent permitted by law, the site's owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
     },
     {
       "id": "non-affiliation",

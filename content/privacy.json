@@ -28,12 +28,31 @@
     {
       "id": "processors",
       "title": "Processors",
-      "body": "The site uses a sign-in provider for plan accounts, a hosted checkout provider for payments, and its own hosting for everything else. Each processor handles only the data its job needs, and each provider's own privacy policy covers its handling."
+      "body": "Each processor handles only the data its job needs, and each provider's own privacy policy covers its handling.",
+      "table": {
+        "caption": "Who handles what",
+        "columns": ["Processor", "Handles"],
+        "rows": [
+          { "cells": ["Sign-in provider", "Plan accounts"] },
+          { "cells": ["Hosted checkout provider", "Payments"] },
+          { "cells": ["This site's own hosting", "Everything else"] }
+        ]
+      }
     },
     {
       "id": "retention",
       "title": "How long data is kept",
-      "body": "Contact messages are kept until they are answered, and are deleted on request. Account email is held while the account is open, then deleted on request. A plan's subscription status is kept while the plan is active. Saved records are kept for as long as your plan covers them."
+      "body": "Each kind of data has its own keeping time, below.",
+      "table": {
+        "caption": "How long each kind is kept",
+        "columns": ["Data", "How long it is kept"],
+        "rows": [
+          { "cells": ["Contact messages", "Until they are answered; deleted on request."] },
+          { "cells": ["Account email", "While the account is open; deleted on request."] },
+          { "cells": ["Plan subscription status", "While the plan is active."] },
+          { "cells": ["Saved records", "For as long as your plan covers them."] }
+        ]
+      }
     },
     {
       "id": "tracking",
