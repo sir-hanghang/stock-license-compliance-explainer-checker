@@ -117,6 +117,12 @@ export default function AdobeStockMerchandisePage({ content, config }: NativeRou
               </li>
               <li>
                 <h3>
+                  <a href="/adobe-stock-license-social-media-ads/">Adobe Stock license for paid social media ads</a>
+                </h3>
+                <div className="prose-sm">Boosting a post or running paid Instagram and Facebook ads reads a different Standard condition — check it before you spend.</div>
+              </li>
+              <li>
+                <h3>
                   <a href="/methodology/">How the check works</a>
                 </h3>
                 <div className="prose-sm">The rules the engine reads, in order, and where each clause comes from.</div>

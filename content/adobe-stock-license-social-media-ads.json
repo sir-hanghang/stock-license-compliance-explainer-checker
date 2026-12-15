@@ -1,0 +1,76 @@
+{
+  "title": "Adobe Stock License for Social Media Ads: Check First",
+  "description": "Before you boost a post, check whether your Adobe Stock Standard or Enhanced license covers paid social media ads — with cited terms and a clear next step.",
+  "h1": "Can You Use Adobe Stock Images in Paid Social Media Ads?",
+  "heroText": "If the post is about to be promoted, the answer depends on which license tier your order granted and how the image is marked. The check below is preset to Adobe Stock, Standard, and paid advertising — so you get a verdict, the clause behind it, and the next step in one pass.",
+  "ctas": [
+    {
+      "label": "Check your ad image",
+      "href": "/adobe-stock-license-social-media-ads/#checker",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "The short answer",
+      "body": "Yes — Adobe Stock images can be used in paid social media advertising, including boosted posts and paid placements on Facebook and Instagram, but only under the license your purchase actually granted and only if the image is not flagged Editorial Use Only. Two things decide it: the tier on your invoice (Standard or Enhanced) and the image's markings. The sections below walk through each, and the checker halfway down the page turns them into a verdict for your specific image."
+    },
+    {
+      "id": "which-license",
+      "title": "First, confirm which license you actually hold",
+      "body": "The check depends entirely on the tier your order granted, so confirm it before anything else. Adobe Stock sells two image licenses: Standard, the default tier included with credits and subscriptions, and Enhanced, a separate purchase that carries wider rights. Your invoice or order history names the license type on each download — if the line says Standard, every Standard-only condition below applies to that file, whatever your account or plan is. An Enhanced purchase only covers the images you bought under it, not the rest of your lightbox.",
+      "items": [
+        {
+          "title": "Where to look",
+          "body": "Open your Adobe Stock order history and read the license type listed beside the image in question. That named tier is the one the terms apply to — not the tier you assume a subscription includes."
+        }
+      ]
+    },
+    {
+      "id": "standard-conditions",
+      "title": "When the Standard license covers paid social ads",
+      "body": "Under Adobe's current published terms, the Standard license permits advertising uses — and a promoted Facebook or Instagram post is advertising — as long as your use stays within the reproduction limits the Standard tier sets and the image carries no editorial restriction. The conditions live in [Adobe's license information](https://stock.adobe.com/license-terms), and the checker cites the exact clause a verdict rests on rather than paraphrasing it. If your ad campaign is a normal social placement with no extraordinary print or reproduction scale, Standard is the tier the terms speak to."
+    },
+    {
+      "id": "upgrade",
+      "title": "When paid social use needs Enhanced instead",
+      "body": "Two situations push the same use out of Standard. The first is scale: if your campaign's reproduction numbers run past what the Standard tier allows under the published terms, the use requires upgrading that image to an Enhanced license. The second is scope: Enhanced grants rights Standard does not, so if the campaign's terms of use call for more than Standard covers, the upgrade is the fix. The upgrade applies per image — buying one Enhanced license does not retroactively widen the Standard files already in the campaign."
+    },
+    {
+      "id": "editorial",
+      "title": "Editorial Use Only: the hard stop",
+      "body": "Images marked Editorial Use Only cannot be used in advertising of any kind — and no upgrade lifts that restriction. An Extended or Enhanced license does not make an editorial image suitable for ads; the marking exists because the image was cleared for news and commentary contexts, not commercial promotion. If the promotional image you were about to boost carries that flag, the correct move is to replace it, not to buy your way around the term."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: the boost in doubt",
+      "body": "Say a studio has one promotional image slotted into a paid Instagram post for a client launch. The image came from a Standard-tier credit purchase, nothing on it says Editorial, and the campaign is a straightforward paid placement. That is exactly the combination the embedded checker below is preset for: Adobe Stock, Standard license, paid advertising use. Run it with those values and it matches the use against Adobe's published terms, returns the verdict with the clause it rests on, and states what to confirm next if anything is missing."
+    },
+    {
+      "id": "checker",
+      "title": "Run the check, preset for paid social",
+      "body": "The checker is live below with this page's preset already chosen — provider: Adobe Stock; license: Standard; use: paid advertising. Change a value only if your situation differs from the example above, and the result updates with you. As with every check on this site, it does not access your purchase records: it matches the inputs you give it against the published terms and tells you what remains for you to confirm."
+    },
+    {
+      "id": "reading-result",
+      "title": "How to read the checker's result",
+      "body": "Every result has three parts. The verdict — proceed, replace, or verify — is the action, not a legal guarantee. The citation names the published clause the verdict rests on, so you can open Adobe's license information and read the wording yourself before the campaign goes live. And when the result comes back as verify, it is telling you a fact only you can confirm decides the call — usually the license tier on the invoice or a detail of the placement — and the result names exactly which one. Treat a verify as homework, not as permission."
+    },
+    {
+      "id": "next-checks",
+      "title": "The neighbouring checks",
+      "body": "Paid social is one delivery among several a studio hands off. If the same campaign includes imagery placed on a client's website, the question shifts to who holds the license versus who uses it — the [iStock client website authorization page](/istock-license-client-website/) walks that handoff through with its own preset. And if a campaign asset ever drifts toward printed goods you intend to sell, that reads a different condition entirely — the [Adobe Stock merchandise page](/adobe-stock-license-for-merchandise/) answers the resale question. For the ad in front of you now, [check your image with the preset](/adobe-stock-license-social-media-ads/#checker) and take the verdict it gives."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the checker read my Adobe invoice or connect to my account?",
+      "answer": "No. The tool never reads orders or asks for credentials. You enter the license tier yourself — the invoice reading in the section above is how you find it — and the checker matches your inputs against Adobe's published terms."
+    },
+    {
+      "question": "Is a proceed verdict a legal guarantee that the ad is compliant?",
+      "answer": "No. A verdict states that the current published terms cover the use you described, with the clause cited so you can verify it. It does not guarantee compliance, and it is not an official Adobe service — when a result says verify, the missing fact is yours to confirm."
+    }
+  ]
+}

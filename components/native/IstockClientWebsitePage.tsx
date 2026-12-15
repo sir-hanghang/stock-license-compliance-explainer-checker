@@ -116,6 +116,12 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
               </li>
               <li>
                 <h3>
+                  <a href="/adobe-stock-license-social-media-ads/">Adobe Stock license for paid social media ads</a>
+                </h3>
+                <div className="prose-sm">Boosting a post or running paid Instagram and Facebook ads reads a different Standard condition — check it before you spend.</div>
+              </li>
+              <li>
+                <h3>
                   <a href="/#checker">The full checker</a>
                 </h3>
                 <div className="prose-sm">Any provider, any license, any planned use — start from the tool itself.</div>

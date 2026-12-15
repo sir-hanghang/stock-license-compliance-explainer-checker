@@ -290,6 +290,17 @@
       "navLabel": "Adobe Stock for merchandise",
       "lastModified": "2026-12-14",
       "canonical": "/adobe-stock-license-for-merchandise/"
+    },
+    {
+      "path": "/adobe-stock-license-social-media-ads/",
+      "contentKey": "adobe-stock-license-social-media-ads",
+      "role": "tool_variant",
+      "title": "Adobe Stock License for Social Media Ads: Check First",
+      "description": "Before you boost a post, check whether your Adobe Stock Standard or Enhanced license covers paid social media ads — with cited terms and a clear next step.",
+      "index": true,
+      "navLabel": "Social Media Ads Check",
+      "lastModified": "2026-12-15",
+      "canonical": "/adobe-stock-license-social-media-ads/"
     }
   ],
   "nav": [
@@ -312,6 +323,10 @@
     {
       "label": "Adobe Stock for merchandise",
       "href": "/adobe-stock-license-for-merchandise/"
+    },
+    {
+      "label": "Social Media Ads Check",
+      "href": "/adobe-stock-license-social-media-ads/"
     }
   ],
   "navGroups": [],

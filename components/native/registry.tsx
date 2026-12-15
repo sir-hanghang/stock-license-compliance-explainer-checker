@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import AdobeStockMerchandisePage from "./AdobeStockMerchandisePage";
+import AdobeStockSocialMediaAdsPage from "./AdobeStockSocialMediaAdsPage";
 import CookiesPage from "./CookiesPage";
 import IstocClientWebsitePage from "./IstockClientWebsitePage";
 import MethodologyPage from "./MethodologyPage";
@@ -29,6 +30,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/adobe-stock-license-for-merchandise/": AdobeStockMerchandisePage,
+  "/adobe-stock-license-social-media-ads/": AdobeStockSocialMediaAdsPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
