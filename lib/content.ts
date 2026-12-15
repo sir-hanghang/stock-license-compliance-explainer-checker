@@ -57,6 +57,8 @@ export type PageVideo = { src: string; title: string };
 export type PageSection = {
   id: string;
   title: string;
+  /** Extra jump-target ids the approved plan's index promises for this section. */
+  anchors?: string[];
   body: string;
   items?: { title: string; body: string }[];
   image?: PageImage;

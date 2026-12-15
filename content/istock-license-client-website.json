@@ -1,6 +1,7 @@
 {
   "title": "iStock License for a Client Website: Check Before Handoff",
   "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
+  "dateModified": "2026-12-13",
   "h1": "Whose account licensed the iStock image for your client’s website?",
   "heroText": "Check the account on the order first. Then use the preset above to check the image and its intended placement before handoff.",
   "ctas": [],
@@ -27,10 +28,19 @@
     {
       "id": "client-authorization",
       "title": "Did the client buy the image, or did your studio buy it for them?",
-      "body": "If the client bought it, match the image to the order in their account and check that the intended use fits those terms. If your studio bought it on their behalf, keep the order and the written authority to bind the client to the applicable terms. Naming the project on an invoice alone does not establish that authority."
+      "body": "If the client bought it, match the image to the order in their account and check that the intended use fits those terms. If your studio bought it on their behalf, keep the order and the written authority to bind the client to the applicable terms. Naming the project on an invoice alone does not establish that authority.",
+      "table": {
+        "caption": "Who bought the image decides what to keep",
+        "columns": ["Who bought it", "What to keep"],
+        "rows": [
+          { "cells": ["The client", "The order in their account, matched to the image, with the intended use checked against those terms."] },
+          { "cells": ["Your studio, on their behalf", "The order plus the written authority to bind the client to the applicable terms — a project name on an invoice alone does not establish that authority."] }
+        ]
+      }
     },
     {
       "id": "purchase-account",
+      "anchors": ["transfer"],
       "title": "Displaying the image is not the same as delivering the original",
       "body": "Embedding an image in the finished site and giving the client a full-resolution file for independent reuse are different uses. Before including an original in the handoff, check who may access it and whether the order permits the proposed transfer and reuse."
     },
@@ -41,6 +51,7 @@
     },
     {
       "id": "what-standard-covers",
+      "anchors": ["standard-vs-extended"],
       "title": "What the standard license allows on a client website",
       "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. Three questions decide the rest:",
       "table": {
@@ -54,6 +65,7 @@
     },
     {
       "id": "extended-triggers",
+      "anchors": ["when-extended"],
       "title": "When the standard license is not enough",
       "body": "Some uses that reach a client website brief are outside the standard license entirely. The site's rules cover these extended-license triggers — if the plan includes one, the standard level will not carry the delivery. A different planned use reads a different clause: if the image is Adobe Stock and the job is a boosted post or a paid Instagram or Facebook ad, check [Adobe Stock images in paid social media ads](/adobe-stock-license-social-media-ads/) first.",
       "items": [

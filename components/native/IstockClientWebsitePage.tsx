@@ -28,7 +28,7 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
 
   const renderSection = (section: PageSection) => (
     <section className="doc-section doc-split" id={section.id} key={section.id}>
-      <h2>{section.title}</h2>
+      <h2 id={section.anchors?.[0]}>{section.title}</h2>
       <div className="doc-body">
         {section.body ? (
           <div className="prose">
@@ -60,13 +60,18 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
         <div className="container">
           <div className="title-band">
             <h1>{content.h1}</h1>
+            {content.dateModified ? (
+              <p className="reviewed-line">
+                {s.rulesUpdated} <time dateTime={content.dateModified}>{content.dateModified}</time>
+              </p>
+            ) : null}
           </div>
           {before.map(renderSection)}
         </div>
         {checker ? (
           <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
-              <h2>{checker.title}</h2>
+              <h2 id="commercial-use">{checker.title}</h2>
               <LicenseChecker strings={strings} preset={PRESET} />
               <div className="prose">
                 <Markdown text={checker.body} />

@@ -62,7 +62,17 @@
     {
       "id": "about-tool",
       "title": "Who is behind it",
-      "body": "Stock License Compliance Explainer Checker is an independent site, run by its owner and not affiliated with Adobe or iStock. Inputs stay in your browser — [what happens to your data](/privacy/) — and [who reviews the rules](/about/) is on the about page."
+      "body": "Stock License Compliance Explainer Checker is an independent site, run by its owner and not affiliated with Adobe or iStock. Inputs stay in your browser — [what happens to your data](/privacy/) — and [who reviews the rules](/about/) is on the about page.",
+      "table": {
+        "caption": "The site at a glance",
+        "columns": ["Question", "Answer"],
+        "rows": [
+          { "cells": ["Who runs it?", "Its owner — an independent site, not affiliated with Adobe or iStock."] },
+          { "cells": ["Where do your inputs go?", "They stay in your browser; [what happens to your data](/privacy/) is on the privacy page."] },
+          { "cells": ["Who reviews the rules?", "[The about page](/about/) names them."] },
+          { "cells": ["What does the check cost?", "Nothing — the check itself stays free, as the questions above answer."] }
+        ]
+      }
     }
   ],
   "faq": [

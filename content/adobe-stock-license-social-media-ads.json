@@ -55,7 +55,16 @@
     {
       "id": "reading-result",
       "title": "How to read the checker's result",
-      "body": "Every result has three parts. The verdict — proceed, replace, or verify — is the action, not a legal guarantee. The citation names the published clause the verdict rests on, so you can open Adobe's license information and read the wording yourself before the campaign goes live. And when the result comes back as verify, it is telling you a fact only you can confirm decides the call — usually the license tier on the invoice or a detail of the placement — and the result names exactly which one. Treat a verify as homework, not as permission."
+      "body": "Every result has three parts:",
+      "table": {
+        "caption": "The three parts of a result",
+        "columns": ["Part", "What it gives you"],
+        "rows": [
+          { "cells": ["The verdict — proceed, replace, or verify", "The action, not a legal guarantee."] },
+          { "cells": ["The citation", "The published clause the verdict rests on, so you can open Adobe's license information and read the wording yourself before the campaign goes live."] },
+          { "cells": ["The named fact when the verdict is verify", "A fact only you can confirm decides the call — usually the license tier on the invoice or a detail of the placement — and the result names exactly which one. Treat a verify as homework, not as permission."] }
+        ]
+      }
     },
     {
       "id": "next-checks",

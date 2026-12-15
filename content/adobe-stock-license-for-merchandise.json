@@ -13,7 +13,17 @@
     {
       "id": "finding-the-license",
       "title": "Find the exact license name on the order",
-      "body": "Open the order or receipt in the Adobe Stock purchase history of the account that bought the image. The line you need names the license level — Standard, Enhanced or Extended — next to the asset ID of the photo you're putting on the mug. If the order shows only a price and a credit count, don't guess the level from it: check the account's license history for that asset ID, or ask Adobe Stock support to confirm which terms the purchase carries. A verdict built on the wrong license level is worse than no verdict."
+      "body": "Open the order or receipt in the Adobe Stock purchase history of the account that bought the image. The line you need names the license level — Standard, Enhanced or Extended — next to the asset ID of the photo you're putting on the mug.",
+      "items": [
+        {
+          "title": "If the order shows only a price and a credit count",
+          "body": "Don't guess the level from it: check the account's license history for that asset ID."
+        },
+        {
+          "title": "If even the history does not settle it",
+          "body": "Ask Adobe Stock support to confirm which terms the purchase carries. A verdict built on the wrong license level is worse than no verdict."
+        }
+      ]
     },
     {
       "id": "main-image-vs-listing",
@@ -31,7 +41,15 @@
     {
       "id": "enhanced-vs-extended",
       "title": "When the image is why the customer buys",
-      "body": "Enhanced and Extended are not two names for the same thing, and the difference decides the mug. The line the official Adobe Stock terms draw is whether the image is the main reason a customer buys the product: when a design on the merchandise is a substantial part of what the buyer is paying for, that resale use calls for the Extended license, while Enhanced raises the usage scope of ordinary licensed uses without opening resale goods. The checker's verdict cites the specific clause and links the official wording, so you can read the distinction in Adobe's own terms rather than take this page's word for it."
+      "body": "Enhanced and Extended are not two names for the same thing, and the difference decides the mug. The line the official Adobe Stock terms draw is whether the image is the main reason a customer buys the product. The checker's verdict cites the specific clause and links the official wording, so you can read the distinction in Adobe's own terms rather than take this page's word for it.",
+      "table": {
+        "caption": "Which level the resale call needs",
+        "columns": ["License level", "What it does"],
+        "rows": [
+          { "cells": ["Extended", "Called for when a design on the merchandise is a substantial part of what the buyer is paying for — that resale use is what it opens."] },
+          { "cells": ["Enhanced", "Raises the usage scope of ordinary licensed uses without opening resale goods."] }
+        ]
+      }
     },
     {
       "id": "editorial-only",
