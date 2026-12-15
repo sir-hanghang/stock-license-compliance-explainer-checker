@@ -17,7 +17,7 @@
       "body": "Stock License Compliance Explainer Checker is an independent reference site for designers, marketers and agency teams who need to know, before a campaign ships, whether a licensed stock image covers a planned use. You pick the provider, the license type, the editorial status, the planned use and any conditions you know; the checker matches that combination against the published terms and returns a proceed, replace or verify result with the clauses it relied on. It is run by its owner as an independent site and is not affiliated with any stock provider."
     },
     {
-      "id": "how-a-result-is-made",
+      "id": "how-made",
       "title": "How a result is made",
       "body": "The tool works from the license terms the providers themselves publish. Adobe Stock's licensing information page defines standard, enhanced and extended licenses and the editorial use rules, and iStock's Content License Agreement defines its standard and extended licenses. The checker compares your stated use against the relevant clauses of those agreements and cites the clause it matched. It does not read your provider account, your invoice or your download receipt, so it cannot see the license history of a specific file you downloaded years ago. For that, keep the invoice and the license agreement you received at purchase; some providers let you retrieve them from your account.",
       "items": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "id": "what-it-does-not-do",
+      "id": "not-do",
       "title": "What this site does not do",
       "body": "It does not sell images, retrieve licenses, or contact a provider on your behalf. When a result says verify, the step is yours: write to the provider's support with the file ID and the planned use. The checker also does not give legal advice. It explains published terms; a lawyer is the right stop for a contract dispute or a claim that has already arrived."
     },

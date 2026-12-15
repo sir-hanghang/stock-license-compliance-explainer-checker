@@ -1083,7 +1083,7 @@ a:hover { color: var(--accent-strong); }
 .doc-body .steps-doc li { display: block; }
 .doc-body .steps-doc li > h3 { margin-bottom: 8px; }
 .method-figure { margin: 0; padding: 20px 20px 16px; background: var(--paper-soft, #eef6f2); border-radius: var(--radius, 12px); }
-.method-figure svg { display: block; width: 100%; height: auto; }
+.method-figure svg, .method-figure img { display: block; width: 100%; height: auto; }
 .method-figure figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft, #4e6b5d); }
 .method-close { margin-top: var(--space-section); padding: 28px; border-radius: var(--radius, 12px); background: var(--paper-soft, #eef6f2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
 .method-close p { margin: 0; max-width: 44ch; line-height: 1.5; color: var(--ink, #233a2e); }

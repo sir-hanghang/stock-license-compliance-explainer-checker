@@ -12,6 +12,29 @@
   ],
   "sections": [
     {
+      "id": "inputs",
+      "title": "The four steps",
+      "body": "A check is only as good as the inputs, so the tool asks for each one the official terms turn on.",
+      "steps": [
+        {
+          "title": "Capture the inputs",
+          "body": "The provider, the license type named on your invoice (standard or extended), whether the image is flagged editorial use only, the planned use, and any condition you already know — audience size, print run, client handoff."
+        },
+        {
+          "title": "Match against published terms",
+          "body": "The checker compares your answers with the provider's current published terms: the [Adobe Stock license information page](https://stock.adobe.com/license-terms) and the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Rules are reviewed when either provider updates its terms."
+        },
+        {
+          "title": "Return a conditional result",
+          "body": "Each result names the clause it rests on, states any condition attached to it, and gives the date the terms were last checked. Proceed means the published terms cover this use; replace means they do not; verify means a fact only you can confirm decides it."
+        },
+        {
+          "title": "Record and re-check",
+          "body": "A check answered is not a project finished: providers amend their terms. Saved records with citations, PDF handoff sheets and reminders when terms change are what the [paid plans](/pricing/) add. The reading of terms itself is described further on [the about page](/about/)."
+        }
+      ]
+    },
+    {
       "id": "sources",
       "title": "Read the clause behind the call",
       "body": "Open the citation in a [license check](/#checker). For an Adobe Stock image it points to [Adobe’s license information](https://stock.adobe.com/license-terms); for iStock, to the [Content License Agreement](https://www.istockphoto.com/legal/license-agreement). Compare the cited condition with the agreement attached to your purchase. The checker does not have access to your receipt."
@@ -20,6 +43,11 @@
       "id": "matching",
       "title": "Match the file to its intended use",
       "body": "The provider and license identify the terms to compare. The editorial marking matters separately: an extended license does not make an editorial image suitable for advertising. The planned use determines which condition to read next. For a client website that can be who holds the license, not how many people visit the site — the [iStock client-website page](/istock-license-client-website/) walks that handoff through with a preset check. Merchandise you intend to resell reads a different condition entirely — the [Adobe Stock merchandise page](/adobe-stock-license-for-merchandise/) answers the mug question with its own preset. Where a fact is missing, verify it before treating the result as permission."
+    },
+    {
+      "id": "conditional",
+      "title": "Why every result is conditional",
+      "body": "The terms behind a result can move: both providers have amended their license agreements before, and an older order may sit under the version in force when it was placed. That is why the checker gives a condition and a check date rather than a verdict, and why a verify result asks for a fact only you can confirm — the exact clause on your invoice, a client's identity, an audience figure."
     },
     {
       "id": "updates",

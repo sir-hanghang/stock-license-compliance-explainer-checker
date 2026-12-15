@@ -6,6 +6,11 @@
   "ctas": [],
   "sections": [
     {
+      "id": "terms",
+      "title": "These terms",
+      "body": "These terms govern your use of Stock License Compliance Explainer Checker, including the checker, the saved records a paid plan keeps, and the contact form. The sections below state what the tool is, what it is not, and the limits that apply."
+    },
+    {
       "id": "informational-purpose",
       "title": "Informational purpose, not legal advice",
       "body": "The checker explains published stock license terms and returns a result with the clauses it relied on. It is an explanation tool, not legal advice, and it does not decide disputes. A paid plan adds saved records and alerts, as [the pricing page](/pricing/) states. A result marked proceed is conditional: it holds only if the details you entered are accurate and complete, and the provider's own license agreement governs in every case. Where a plan names the buyer, the provider's terms are the contract that matters — for example, whether merchandise for resale or an extended license is required is stated by Adobe Stock and iStock in their own agreements, which this site cites but does not replace."
@@ -14,6 +19,16 @@
       "id": "your-responsibility",
       "title": "Your responsibility",
       "body": "You are responsible for the details you enter and for the license you actually purchased. When a result says verify, contact the provider before you publish. Transferring a file to a client — a client transfer of the licensed file itself — is a use the providers' agreements treat specially, so the checker will often route it to verify; the provider's answer is the binding one. The same care applies to work delivered for a client website: the license must cover the client's use, not only yours."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the checker for lawful purposes and enter only information you are entitled to enter. Do not attempt to disrupt or overload the service, and do not use the site in a way that breaks the law or an agreement you are bound by."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "The details you enter about a planned use, and any message you send through the contact form, remain yours. Image files are never uploaded: the checker works from the details you type, so the site stores nothing of your images. You keep every right in your images and your messages."
     },
     {
       "id": "subscriptions",
@@ -29,14 +44,29 @@
       }
     },
     {
-      "id": "no-affiliation",
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can end a paid plan at any time in the [billing portal](/api/pay/portal); [the refunds page](/refund/) states what cancelling changes. The site's owner may suspend or end access for abuse of the service as described under [acceptable use](#acceptable-use)."
+    },
+    {
+      "id": "warranty-boundary",
+      "title": "Provided as is, no warranty",
+      "body": "Results are readings of the license terms each provider publishes, not legal advice and not a compliance guarantee. The site is provided as is: to the extent permitted by law, its owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
+    },
+    {
+      "id": "non-affiliation",
       "title": "Independence and no affiliation",
       "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Adobe, iStock or any other stock provider. Provider and license names are used to identify the terms the checker explains."
     },
     {
-      "id": "liability",
-      "title": "Limitation of liability",
-      "body": "The site is provided as is. To the extent permitted by law, its owner is not liable for losses arising from reliance on a result, including a claim made against your use of an image."
+      "id": "intellectual-property",
+      "title": "Intellectual property",
+      "body": "The site's own text, design and code belong to its operator. Provider and license names are trademarks of their respective owners, used here only to identify whose terms a check matches; the published agreements themselves remain each provider's property."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes to these terms",
+      "body": "These terms change only when this page changes. Continued use of the site after a change means you accept the changed terms. Questions about a change reach the owner through the [contact form](/contact/)."
     }
   ],
   "schema": {
