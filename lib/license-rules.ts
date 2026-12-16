@@ -76,7 +76,7 @@ function uncoveredResult(provider: ProviderInfo, input: CheckInput): CheckResult
  * grants it, so a proceed raises to verify with the permission to fetch. */
 const GENERATIVE_NOTE = /\b(ai|a\.i\.|nft)s?\b/i;
 
-export function checkLicense(input: CheckInput): CheckResult {
+export function checkLicense(input: CheckInput, socialAds = false): CheckResult {
   const provider: ProviderInfo | undefined = PROVIDERS[input.provider];
   if (!provider || !provider.covered) {
     const fallback: ProviderInfo = provider ?? {
@@ -94,7 +94,7 @@ export function checkLicense(input: CheckInput): CheckResult {
     // editorial-only license: neither can back a commercial use, whatever tier.
     result = finish(editorialBranch(input, provider.name, provider.doc, provider.url));
   } else if (input.provider === "adobe-stock") {
-    result = finish(adobeBranch(input));
+    result = finish(adobeBranch(input, socialAds));
   } else if (input.provider === "istock") {
     result = finish(istockBranch(input));
   } else {

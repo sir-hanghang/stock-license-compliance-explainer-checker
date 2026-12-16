@@ -130,11 +130,13 @@ export type CheckerPreset = Partial<Record<SelectField, string>> & { notes?: str
 export default function LicenseChecker({
   strings: s,
   preset,
+  socialAds = false,
 }: {
   strings: UiStrings;
   // A landing variant pre-fills the four answers for its own case; the
   // visitor can still change every field. The home page passes nothing.
   preset?: CheckerPreset;
+  socialAds?: boolean;
 }) {
   const [values, setValues] = useState(() =>
     preset ? { ...DEFAULTS, ...preset, notes: preset.notes ?? "" } : DEFAULTS,
@@ -200,7 +202,7 @@ export default function LicenseChecker({
     if (phase !== "working") return;
     const timer = window.setTimeout(() => {
       try {
-        const checked = checkLicense(valuesRef.current as unknown as CheckInput);
+        const checked = checkLicense(valuesRef.current as unknown as CheckInput, socialAds);
         setResult(checked);
         track("task_complete", { tool: "license-check", verdict: checked.verdict });
       } catch {

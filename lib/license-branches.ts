@@ -63,12 +63,30 @@ export function editorialBranch(input: CheckInput, providerName: string, provide
 }
 
 /** Adobe Stock: standard tier limits, Extended for resale, custom license for marks. */
-export function adobeBranch(input: CheckInput): Branch {
+export function adobeBranch(input: CheckInput, socialAds = false): Branch {
   const out = base();
   const plannedUse = input["planned-use"];
   const standardClause = CLAUSES["adobe-stock"].standard;
   const recordLine =
     "Keep the purchase record with the asset page — it is your proof of a verified license if the use is ever questioned.";
+  if (socialAds && plannedUse === "digital-ads" && (input.license === "standard" || input.license === "enhanced")) {
+    const standard = input.license === "standard";
+    return {
+      ...out,
+      rank: 1,
+      headline: standard ? "Verify the ad placement under Standard before boosting." : "Verify whether your order names Enhanced or Extended before publishing.",
+      conditions: [
+        ...out.conditions,
+        { text: standard
+          ? "Social media website posts have no view limit. For mobile advertising and other audience-limited channels, check that the expected audience does not exceed 500,000 viewers."
+          : "Enhanced and Extended both remove the Standard audience limit. They differ on resale rights. Match the exact license to the asset ID." },
+        { text: "If the placement is unclear, ask Adobe how it classifies the delivery. Boosting alone does not mean you need a different license." },
+        { text: recordLine },
+      ],
+      missing: [standard ? "Placement category and expected audience where applicable" : "Exact license on the order and covered ad placement"],
+      citations: [{ label: "Adobe Stock license terms", clause: standard ? standardClause : "Enhanced and Extended licenses", url: "https://stock.adobe.com/license-terms" }],
+    };
+  }
   if (plannedUse === "logo-use") {
     out.citations.push({ label: `${providerDoc("Adobe Stock")} — restricted uses`, clause: standardClause, url: "https://stock.adobe.com/license-terms" });
     return {

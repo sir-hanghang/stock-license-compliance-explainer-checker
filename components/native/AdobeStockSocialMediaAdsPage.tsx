@@ -1,10 +1,4 @@
-// Tool variant: Adobe Stock license for paid social media ads. The same
-// editorial family as /adobe-stock-license-for-merchandise/ — title band,
-// lede, doc-split sections in the content's array order — with the checker
-// set into the flow where the copy promises it, pre-filled for this page's
-// case (Adobe Stock, standard, paid advertising). The visitor can change
-// every field.
-
+import { Faq } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import LicenseChecker, { type CheckerPreset } from "./LicenseChecker";
 import { Markdown } from "./Markdown";
@@ -24,117 +18,36 @@ export default function AdobeStockSocialMediaAdsPage({ content, config }: Native
   const strings = uiStringsFor(config.language);
   const sections: PageSection[] = content.sections ?? [];
   const checker = sections.find((section) => section.id === "checker");
-  const before = checker ? sections.slice(0, sections.indexOf(checker)) : sections;
-  const after = checker ? sections.slice(sections.indexOf(checker) + 1) : [];
-
-  const renderSection = (section: PageSection) => (
-    <section className="doc-section doc-split" id={section.id} key={section.id}>
-      <h2>{section.title}</h2>
-      <div className="doc-body">
-        {section.body ? (
-          <div className="prose">
-            <Markdown text={section.body} />
-          </div>
-        ) : null}
-        {section.table ? (
-          <SectionTable table={section.table} />
-        ) : section.items && section.items.length > 0 ? (
-          <ol className="steps-doc">
-            {section.items.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <div className="prose">
-                  <Markdown text={item.body} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        ) : null}
-      </div>
-    </section>
-  );
+  const after = sections.filter(section => !["short-answer", "checker"].includes(section.id));
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container">
-          <div className="title-band">
-            <h1>{content.h1}</h1>
-          </div>
-          {content.heroText ? (
-            <div className="tool-follow">
-              <Markdown text={content.heroText} className="lede" />
-            </div>
-          ) : null}
-          {before.map(renderSection)}
-        </div>
-        {checker ? (
+        <header id="short-answer" className="container">
+          <h1>{content.h1}</h1>
+          <div className="lede"><Markdown text={content.heroText ?? ""} /></div>
+        </header>
+        {checker && (
           <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
               <h2>{checker.title}</h2>
-              <LicenseChecker strings={strings} preset={PRESET} />
-              <div className="prose">
-                <Markdown text={checker.body} />
-              </div>
-              <ul className="quiet-list">
-                {(checker.items ?? []).map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <div className="prose-sm">
-                      <Markdown text={item.body} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {checker.body && <Markdown text={checker.body} />}
+              <LicenseChecker strings={strings} preset={PRESET} socialAds />
             </div>
           </section>
-        ) : null}
+        )}
         <div className="container">
-          {after.map(renderSection)}
-          {content.faq?.length ? (
-            <section className="doc-section faq-block" aria-label="Questions about the Adobe Stock paid social ads check">
-              <div className="faq-list">
-                {content.faq.map((entry) => (
-                  <details className="faq-entry" key={entry.question}>
-                    <summary>{entry.question}</summary>
-                    <div className="faq-answer">
-                      <Markdown text={entry.answer} />
-                    </div>
-                  </details>
-                ))}
+          {after.map(section => (
+            <section className="doc-section doc-split" id={section.id} key={section.id}>
+              <h2>{section.title}</h2>
+              <div className="doc-body">
+                {section.body && <div className="prose"><Markdown text={section.body} /></div>}
+                {section.table && <SectionTable table={section.table} />}
               </div>
             </section>
-          ) : null}
-          <section className="doc-section" aria-label="Related pages">
-            <h2>Related pages</h2>
-            <ul className="quiet-list">
-              <li>
-                <h3>
-                  <a href="/istock-license-client-website/">iStock license for a client website</a>
-                </h3>
-                <div className="prose-sm">The same checker preset for the iStock side: a licensed image delivered on a client&apos;s website.</div>
-              </li>
-              <li>
-                <h3>
-                  <a href="/adobe-stock-license-for-merchandise/">Adobe Stock license for merchandise</a>
-                </h3>
-                <div className="prose-sm">When a campaign asset becomes a mug or print for resale, that reads a different Standard condition.</div>
-              </li>
-              <li>
-                <h3>
-                  <a href="/methodology/">How the check works</a>
-                </h3>
-                <div className="prose-sm">The rules the engine reads, in order, and where each clause comes from.</div>
-              </li>
-              <li>
-                <h3>
-                  <a href="/#checker">The full checker</a>
-                </h3>
-                <div className="prose-sm">Any provider, any license, any planned use — start from the tool itself.</div>
-              </li>
-            </ul>
-          </section>
+          ))}
+          {content.faq?.length ? <Faq items={content.faq} /> : null}
         </div>
       </main>
       <SiteFooter config={config} />
