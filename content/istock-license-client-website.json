@@ -3,13 +3,13 @@
   "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
   "dateModified": "2026-12-13",
   "h1": "Whose account licensed the iStock image for your client’s website?",
-  "heroText": "Check the account on the order first. Then use the preset above to check the image and its intended placement before handoff.",
+  "heroText": "Check the account on the order first, then the image and its intended placement, before handoff.",
   "ctas": [],
   "sections": [
     {
       "id": "checker",
       "title": "Check the image before handoff",
-      "body": "The preset is for an iStock image on a company website. Match the license, editorial marking and planned use to your order to see the conditions, source and next step. The checker cannot see the order or verify who bought the image.",
+      "body": "The preset is for an iStock image on a company website; match the license, editorial marking and planned use to your order. The checker cannot see the order or verify who bought the image.",
       "items": []
     },
     {
@@ -20,15 +20,15 @@
         "caption": "Two placements, two different checks",
         "columns": ["Placement", "What to run and read"],
         "rows": [
-          { "cells": ["For the homepage", "Suppose the order shows an iStock Standard license and the photo isn’t marked editorial only. In the checker above, keep iStock, Standard, No for editorial only, and Company website. If your records differ, change the fields to match. Run the check and read the verdict, cited clause and next step for the homepage placement."] },
-          { "cells": ["For the flyer request", "Even a “Proceed” result for the homepage doesn’t clear the original for handoff. Look up the photo’s asset ID on the order. Who holds the license? Do the terms for that purchase let the café receive the file and reuse it in print? If either point is unclear, leave the original out of the delivery and ask iStock to confirm."] }
+          { "cells": ["For the homepage", "Suppose the order shows an iStock Standard license and the photo isn’t marked editorial only — the preset above already matches. Run the check and read the verdict, cited clause and next step; if your records differ, change the fields to match first."] },
+          { "cells": ["For the flyer request", "Even a “Proceed” result for the homepage doesn’t clear the original for handoff: check the asset ID on the order, who holds the license, and whether the terms let the café receive the file and reuse it in print. If either point is unclear, leave the original out and ask iStock to confirm."] }
         ]
       }
     },
     {
       "id": "client-authorization",
       "title": "Did the client buy the image, or did your studio buy it for them?",
-      "body": "If the client bought it, match the image to the order in their account and check that the intended use fits those terms. If your studio bought it on their behalf, keep the order and the written authority to bind the client to the applicable terms. Naming the project on an invoice alone does not establish that authority.",
+      "body": "The image, the order and the client’s written authority decide what you keep at handoff:",
       "table": {
         "caption": "Who bought the image decides what to keep",
         "columns": ["Who bought it", "What to keep"],
@@ -42,7 +42,7 @@
       "id": "purchase-account",
       "anchors": ["transfer"],
       "title": "Displaying the image is not the same as delivering the original",
-      "body": "Embedding an image in the finished site and giving the client a full-resolution file for independent reuse are different uses. Before including an original in the handoff, check who may access it and whether the order permits the proposed transfer and reuse."
+      "body": "Embedding an image in the finished site and giving the client a full-resolution file for independent reuse are different uses — before including an original in the handoff, check who may access it and whether the order permits the transfer and reuse."
     },
     {
       "id": "handoff",
@@ -53,13 +53,13 @@
       "id": "what-standard-covers",
       "anchors": ["standard-vs-extended"],
       "title": "What the standard license allows on a client website",
-      "body": "Using an iStock image to build a client's website is a licensed use under the Content License Agreement — your design work is what the standard license is written for. Three questions decide the rest:",
+      "body": "Building the client's site with an iStock image is a licensed use under the Content License Agreement — design work is what the standard license is written for. Three questions decide the rest:",
       "table": {
         "caption": "What the standard license decides on a client website",
         "columns": ["The question", "What decides it"],
         "rows": [
-          { "cells": ["Is the client's own use covered?", "What your license lets you deliver is not automatically what lets the client keep using, reusing or moving that image after delivery — the terms attached to the order decide that."] },
-          { "cells": ["Does an editorial-only mark change anything?", "Yes: an image licensed for editorial use only cannot take commercial placement anywhere on the client's site, whatever license level it sits on."] }
+          { "cells": ["Is the client's own use covered?", "What lets you deliver the image is not automatically what lets the client keep using, reusing or moving it after delivery — the terms attached to the order decide."] },
+          { "cells": ["Does an editorial-only mark change anything?", "Yes: an editorial-only image cannot take commercial placement anywhere on the client's site, whatever its license level."] }
         ]
       }
     },
@@ -67,22 +67,22 @@
       "id": "extended-triggers",
       "anchors": ["when-extended"],
       "title": "When the standard license is not enough",
-      "body": "Some uses that reach a client website brief are outside the standard license entirely. The site's rules cover these extended-license triggers — if the plan includes one, the standard level will not carry the delivery. A different planned use reads a different clause: if the image is Adobe Stock and the job is a boosted post or a paid Instagram or Facebook ad, check [Adobe Stock images in paid social media ads](/adobe-stock-license-social-media-ads/) first.",
+      "body": "Some uses that reach a client website brief sit outside the standard license entirely. If the image is Adobe Stock and the job is a boosted post or a paid Instagram or Facebook ad, check [Adobe Stock images in paid social media ads](/adobe-stock-license-social-media-ads/) first.",
       "items": [
         {
           "title": "Merchandise for resale",
-          "body": "Physical goods the image appears on that the client or anyone else intends to sell — the standard license does not cover them; the extended level does."
+          "body": "Physical goods the image appears on that anyone intends to sell — the [merchandise page](/adobe-stock-license-for-merchandise/) sets out when the extended level covers them."
         },
         {
           "title": "Other stand-alone file uses",
-          "body": "Deliveries where the image itself is the product, distributed as a stand-alone file rather than inside a design — these also call for the extended license."
+          "body": "Where the image itself is the product, delivered as a stand-alone file rather than inside a design, the extended license applies."
         }
       ]
     },
     {
       "id": "reading-the-result",
       "title": "Reading the result",
-      "body": "Every conclusion names the clause it rests on and the next action, in one of three forms. One caveat applies to all three: the conclusion follows the terms in effect for the original order, not today's public pages — an older download may sit under different wording. The [methodology page](/methodology/) explains how each rule is sourced and dated.",
+      "body": "Every conclusion names the clause it rests on and the next action, in one of three forms. It reads the terms in effect for the original order, not today's public pages — an older download may sit under different wording. The [methodology page](/methodology/) explains how each rule is sourced and dated.",
       "items": [
         {
           "title": "Proceed",
