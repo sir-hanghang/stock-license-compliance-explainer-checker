@@ -7,6 +7,7 @@ import {
   json,
   nowIso,
   randomHex,
+  sha256Hex,
   requireSession,
   monthKey,
   nextResetDate,
@@ -48,19 +49,29 @@ async function limitsFor(env, userSub) {
 // first_paid_use: the first successful use of a real paid entitlement
 // (saving a check record with its citations, generating the PDF export) on a
 // valid completed subscription. It goes through the site's own server-side
-// event channel and is atomically deduplicated per subscription: the key is
-// the completed order's id (the checkout session id), so a retry or a second
-// save cannot count again, and no history is backfilled. Payment itself,
-// page opens, the free copy/summary download, failures and retries never
-// reach here — the free tier is filtered out and each call sits strictly
-// after the entitlement's own success. The props carry only the plan and
-// which entitlement ran; never an identity or an input.
+// event channel and is atomically deduplicated per order AND entitlement:
+// the key is the completed order's id plus the entitlement, so a retry or a
+// second save cannot count again, and no history is backfilled. Payment
+// itself, page opens, the free copy/summary download, failures and retries
+// never reach here — the free tier is filtered out and each call sits
+// strictly after the entitlement's own success. The props carry only the
+// plan and which entitlement ran; never an identity or an input.
 async function firstPaidUse(env, plan, entitlement) {
   const { tier, order } = plan;
   if (!order || tier === "free") return;
   const props = { plan: tier, entitlement };
   if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
-  await recordServerEvent(env, "first_paid_use", String(order.id), "/api/records", props);
+  // The row's sid is a hash of the order id only, so the aggregate can count
+  // distinct orders per plan without storing an order or user identity.
+  const orderHash = await sha256Hex(String(order.id));
+  await recordServerEvent(
+    env,
+    "first_paid_use",
+    `${String(order.id)}:${entitlement}`,
+    "/api/records",
+    props,
+    `oid_${orderHash.slice(0, 24)}`,
+  );
 }
 
 function invalidBody(body) {
