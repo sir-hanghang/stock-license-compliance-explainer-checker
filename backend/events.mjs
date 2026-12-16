@@ -5,7 +5,7 @@
 import { json, nowIso, randomHex, sha256Hex, bumpCounter, hourKey, visitorKey } from "./util.mjs";
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
-const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
 const MAX_PER_HOUR = 240;
 
 // Fresh databases may receive a visit before their first migration runs.

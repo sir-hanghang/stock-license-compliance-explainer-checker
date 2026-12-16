@@ -1,7 +1,7 @@
 // /api/records: saved project records (paid tiers) and their PDF export.
 // Auth comes from the site's shipsite_session cookie. Quotas come from the
-// pricing contract: free saves 0 records and 0 exports; Pro 100/100;
-// Studio 500/500 per calendar month.
+// pricing contract: free saves 0 records and 0 exports; Studio 50/50;
+// Team 200/200; Agency 1,000/1,000; Enterprise 3,000/3,000 per month.
 
 import {
   json,
@@ -14,6 +14,7 @@ import {
   readCounter,
 } from "./util.mjs";
 import { simplePdf } from "./pdf.mjs";
+import { recordServerEvent } from "./events.mjs";
 import { TIERS, currentPlanFor } from "./pay.mjs";
 import { baseTier } from "./auth.mjs";
 
@@ -41,7 +42,25 @@ const PROVIDER_NAMES = {
 async function limitsFor(env, userSub) {
   const order = await currentPlanFor(env, userSub);
   const tier = order ? baseTier(String(order.tier_id)) : "free";
-  return { tier, limits: TIERS[tier]?.limits ?? TIERS.free.limits };
+  return { tier, limits: TIERS[tier]?.limits ?? TIERS.free.limits, order };
+}
+
+// first_paid_use: the first successful use of a real paid entitlement
+// (saving a check record with its citations, generating the PDF export) on a
+// valid completed subscription. It goes through the site's own server-side
+// event channel and is atomically deduplicated per subscription: the key is
+// the completed order's id (the checkout session id), so a retry or a second
+// save cannot count again, and no history is backfilled. Payment itself,
+// page opens, the free copy/summary download, failures and retries never
+// reach here — the free tier is filtered out and each call sits strictly
+// after the entitlement's own success. The props carry only the plan and
+// which entitlement ran; never an identity or an input.
+async function firstPaidUse(env, plan, entitlement) {
+  const { tier, order } = plan;
+  if (!order || tier === "free") return;
+  const props = { plan: tier, entitlement };
+  if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
+  await recordServerEvent(env, "first_paid_use", String(order.id), "/api/records", props);
 }
 
 function invalidBody(body) {
@@ -70,26 +89,26 @@ export async function handleRecords(request, env, segments, method) {
     const badField = invalidBody(body);
     if (badField) return json({ error: "invalid_request", detail: badField }, 400);
 
-    const { tier, limits } = await limitsFor(env, session.user_sub);
+    const { tier, limits, order } = await limitsFor(env, session.user_sub);
     const month = monthKey();
     const savedSoFar = await env.DB
       .prepare("SELECT COUNT(*) AS n FROM check_records WHERE user_sub = ? AND created_month = ?")
       .bind(session.user_sub, month)
       .first();
     const saved = Number(savedSoFar?.n ?? 0);
-    if (limits.saved_checks_per_month === 0) {
+    if (limits.saved_records === 0) {
       return json(
         { error: "quota_exhausted", detail: "tier allows 0 saved checks", plan: tier },
         403,
       );
     }
-    if (saved >= limits.saved_checks_per_month) {
+    if (saved >= limits.saved_records) {
       return json(
         {
           error: "rate_limited",
-          detail: "saved_checks_per_month",
+          detail: "saved_records",
           plan: tier,
-          limit: limits.saved_checks_per_month,
+          limit: limits.saved_records,
           reset_date: nextResetDate(),
         },
         429,
@@ -103,11 +122,12 @@ export async function handleRecords(request, env, segments, method) {
       )
       .bind(id, session.user_sub, JSON.stringify(body), JSON.stringify(body.decision), month, createdAt)
       .run();
+    await firstPaidUse(env, { tier, order }, "save_record");
     return json(
       {
         id,
         created_at: createdAt,
-        remaining_this_month: limits.saved_checks_per_month - saved - 1,
+        remaining_this_month: limits.saved_records - saved - 1,
         reset_date: nextResetDate(),
       },
       201,
@@ -133,37 +153,44 @@ export async function handleRecords(request, env, segments, method) {
         decision: safeParse(row.decision),
         created_at: row.created_at,
       })),
-      remaining_this_month: Math.max(0, limits.saved_checks_per_month - saved),
+      remaining_this_month: Math.max(0, limits.saved_records - saved),
       reset_date: nextResetDate(),
       plan: tier,
     });
   }
 
   if (segments.length === 2 && segments[1] === "export" && method === "GET") {
+    // The tier gate comes first: a plan that allows no exports says so
+    // whatever record id it is asked for, before any record is looked up.
+    const { tier, limits, order } = await limitsFor(env, session.user_sub);
+
+    if (limits.pdf_exports_per_month === 0) {
+      return json({ error: "quota_exhausted", detail: "tier allows 0 exports", plan: tier }, 403);
+    }
     const recordId = first;
     const record = await env.DB
       .prepare("SELECT id, input, decision, created_at FROM check_records WHERE id = ? AND user_sub = ? LIMIT 1")
       .bind(recordId, session.user_sub)
       .first();
     if (!record) return json({ error: "not_found" }, 404);
-    const { tier, limits } = await limitsFor(env, session.user_sub);
-    if (limits.exports_per_month === 0) {
-      return json({ error: "quota_exhausted", detail: "tier allows 0 exports", plan: tier }, 403);
-    }
-    const exported = await bumpCounter(env, `exports:${session.user_sub}`, monthKey());
-    if (exported > limits.exports_per_month) {
+    // A refused export consumes nothing: the limit is checked against the
+    // month's counter before it is bumped, so a 429 never costs a slot.
+    const exported = await readCounter(env, `exports:${session.user_sub}`, monthKey());
+    if (exported >= limits.pdf_exports_per_month) {
       return json(
         {
           error: "rate_limited",
-          detail: "exports_per_month",
+          detail: "pdf_exports_per_month",
           plan: tier,
-          limit: limits.exports_per_month,
+          limit: limits.pdf_exports_per_month,
           reset_date: nextResetDate(),
         },
         429,
       );
     }
+    await bumpCounter(env, `exports:${session.user_sub}`, monthKey());
     const pdf = simplePdf(pdfBlocks(record));
+    await firstPaidUse(env, { tier, order }, "pdf_export");
     return new Response(pdf, {
       status: 200,
       headers: [
