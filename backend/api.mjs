@@ -8,6 +8,7 @@ import { handleRecords } from "./records.mjs";
 import { handleContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { handleResults } from "./results.mjs";
+import { handleAdmin } from "./admin.mjs";
 import { json, isBrowserNav, withApiHeaders } from "./util.mjs";
 
 export async function handleApi(request, env) {
@@ -42,5 +43,6 @@ async function route(request, env, area, rest, method) {
   if (area === "_site" && rest[0] === "contact") return handleContact(request, env, method);
   if (area === "_site" && rest[0] === "events") return handleEvents(request, env, method);
   if (area === "_site" && rest[0] === "results") return handleResults(request, env, method);
+  if (area === "admin") return handleAdmin(request, env, rest, method);
   return json({ error: "not_found" }, 404);
 }

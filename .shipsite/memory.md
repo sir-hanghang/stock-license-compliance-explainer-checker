@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-16 · 每个卖出的付费承诺 = 一项履约条目，写上成本和目标日期，毛利不为负；先核实能交付再上新付费承诺；不编评价/用户数/退款承诺，倒计时真实到期，免费层零成本。 — why: 转化检查第 5 步的底线要求（owner 原话：每个卖出的承诺记成一项履约，写上成本和目标日期，毛利不亏损）。 (from dijiang:turn_09acd6c3574f47659f8e)
 - 2026-12-12 · Section vertical rhythm is one token: --space-section: 56px in app/globals.css, used by .section, .doc-section + .doc-section, .faq-band, .provider-band/.notice-band — never hard-code section paddings or introduce a per- — why: QA found /pricing sat 28px under sections vs 56px on / (finding site-consistency); the token unifies them and fixed A18. (from run_d6fea9ad-aa4)
 - 2026-12-11 · 保留原型的图库选项，但 Adobe Stock 与 iStock 必须能直接选择；只有核实适用条款的分支才能建议继续。 — why: 首页的广告与客户交接案例依赖可识别的图库和许可；选“其他”会丢失匹配依据。 (from run_7294e45f-396-design)
 

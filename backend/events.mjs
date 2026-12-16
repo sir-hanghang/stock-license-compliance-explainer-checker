@@ -3,6 +3,7 @@
 // refused and stored nowhere.
 
 import { json, nowIso, randomHex, sha256Hex, bumpCounter, hourKey, visitorKey } from "./util.mjs";
+import { baseTier } from "./auth.mjs";
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
@@ -67,4 +68,74 @@ export async function handleEvents(request, env, method) {
     await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
   }
   return json({ ok: true }, 200);
+}
+
+// Aggregate read of the first_paid_use channel: counts only, per plan and
+// per entitlement — how many completed orders have used the benefit and how
+// many have not. Completed orders come from shipsite_pay_orders
+// (status = 'complete', grouped by base tier); used counts come from the
+// first_paid_use event rows, whose props already carry only the plan and
+// entitlement words. No identity or input is duplicated into events or into
+// this answer: distinct orders are counted through the row's pseudonymous
+// sid (a hash of the order id), never a stored id.
+export async function firstPaidUseAggregate(env) {
+  const totals = { orders_total: 0, orders_used: 0, orders_unused: 0 };
+  const plans = {};
+  if (!env.DB) return { totals, plans };
+  await eventStore(env.DB);
+
+  const orders = await env.DB
+    .prepare(
+      "SELECT tier_id, COUNT(*) AS n FROM shipsite_pay_orders WHERE status = 'complete' GROUP BY tier_id",
+    )
+    .all();
+  for (const row of orders.results ?? []) {
+    const tier = baseTier(String(row.tier_id ?? ""));
+    if (!tier || tier === "free") continue;
+    const plan = (plans[tier] ??= {
+      orders_total: 0,
+      orders_used: 0,
+      orders_unused: 0,
+      by_entitlement: {},
+    });
+    plan.orders_total += Number(row.n ?? 0);
+  }
+
+  const events = await env.DB
+    .prepare("SELECT sid, props FROM shipsite_events WHERE name = 'first_paid_use' LIMIT 20000")
+    .all();
+  const seenOrders = new Map();
+  for (const row of events.results ?? []) {
+    let props;
+    try {
+      props = JSON.parse(row.props ?? "{}");
+    } catch {
+      continue;
+    }
+    const tier = baseTier(String(props?.plan ?? ""));
+    const entitlement = String(props?.entitlement ?? "");
+    if (!tier || !entitlement || !plans[tier]) continue;
+    const plan = plans[tier];
+    if (row.sid) {
+      const seen = seenOrders.get(tier) ?? new Set();
+      if (!seen.has(row.sid)) {
+        seen.add(row.sid);
+        plan.orders_used += 1;
+      }
+      seenOrders.set(tier, seen);
+    }
+    const entry = (plan.by_entitlement[entitlement] ??= { used: 0 });
+    entry.used += 1;
+  }
+
+  for (const plan of Object.values(plans)) {
+    plan.orders_unused = Math.max(0, plan.orders_total - plan.orders_used);
+    for (const entry of Object.values(plan.by_entitlement)) {
+      entry.unused = Math.max(0, plan.orders_total - entry.used);
+    }
+    totals.orders_total += plan.orders_total;
+    totals.orders_used += plan.orders_used;
+    totals.orders_unused += plan.orders_unused;
+  }
+  return { totals, plans };
 }
