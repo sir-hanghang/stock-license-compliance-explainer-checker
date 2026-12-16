@@ -73,7 +73,7 @@ export function currentPlanFor(env, userSub) {
   return userSub && env.DB
     ? env.DB
         .prepare(
-          "SELECT tier_id FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' ORDER BY updated_at DESC LIMIT 1",
+          "SELECT id, tier_id FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'complete' ORDER BY updated_at DESC LIMIT 1",
         )
         .bind(userSub)
         .first()
