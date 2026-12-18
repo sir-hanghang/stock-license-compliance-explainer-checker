@@ -38,10 +38,8 @@ function round2(value) {
   return Math.round(value * 100) / 100;
 }
 
-// Every entitlement in the ledger is already live: backend/records.mjs
-// enforces each tier's limits on the running site. Delivery is therefore
-// continuous, and the target date is the date by which delivery is next
-// verified — the last day of the current month.
+// A catalogue review deadline is not evidence of delivery. For a sale,
+// use the payment timestamp as the target for immediate access.
 function monthEndDate(now = new Date()) {
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0));
   return end.toISOString().slice(0, 10);
@@ -80,7 +78,17 @@ function buildLedger(now = new Date()) {
       gross_margin_usd: margin,
       gross_margin_pct: Math.round((margin / price_usd) * 1000) / 10,
       target_delivery_date: target,
-      delivered: true,
+      delivered: null,
+      cost_basis: "estimated; settlement fees unverified",
+      commitments: Object.entries(entitlementsFor(tier)).map(([benefit, allowance], index, all) => {
+        // Allocate each cent once across the included benefits.
+        const allocate = usd => Math.floor((Math.round(usd * 100) + index) / all.length) / 100;
+        return {
+          benefit, allowance, target_delivery_date: target,
+          estimated_cost_usd: allocate(totalCost), allocated_price_usd: allocate(price_usd),
+          evidence: "unverified",
+        };
+      }),
     };
   });
 }

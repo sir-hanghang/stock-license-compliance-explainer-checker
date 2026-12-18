@@ -1,3 +1,4 @@
+import { checkoutWeek } from "./events.mjs";
 // GET /api/admin/stats: the fulfilment ledger and the first_paid_use
 // aggregate. Behind the site's own auth pattern — requireSession, then an
 // admin check: the ADMIN_EMAILS var on the Worker (comma-separated emails,
@@ -44,5 +45,5 @@ export async function handleAdmin(request, env, segments, method) {
     viable = false;
   }
   const first_paid_use = await firstPaidUseAggregate(env);
-  return json({ fulfilment: { entries, viable }, first_paid_use });
+  return json({ checkout_7d: await checkoutWeek(env), fulfilment: { entries, viable }, first_paid_use });
 }

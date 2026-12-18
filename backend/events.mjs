@@ -6,7 +6,7 @@ import { json, nowIso, randomHex, sha256Hex, bumpCounter, hourKey, visitorKey } 
 import { baseTier } from "./auth.mjs";
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
-const FORBIDDEN = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "first_paid_use"]);
+const FORBIDDEN = new Set(["purchase", "refund", "checkout_expired", "checkout_started", "checkout_completed", "first_paid_use"]);
 const MAX_PER_HOUR = 240;
 
 // Fresh databases may receive a visit before their first migration runs.
@@ -105,6 +105,7 @@ export async function firstPaidUseAggregate(env) {
     .prepare("SELECT sid, props FROM shipsite_events WHERE name = 'first_paid_use' LIMIT 20000")
     .all();
   const seenOrders = new Map();
+  const usedOnce = new Map();
   for (const row of events.results ?? []) {
     let props;
     try {
@@ -124,8 +125,16 @@ export async function firstPaidUseAggregate(env) {
       }
       seenOrders.set(tier, seen);
     }
+    // One order counts once per entitlement, however many event rows a
+    // replay or a second successful use of the same benefit wrote.
+    const entryKey = `${row.sid ?? ""}:${entitlement}`;
     const entry = (plan.by_entitlement[entitlement] ??= { used: 0 });
-    entry.used += 1;
+    const once = usedOnce.get(tier) ?? new Set();
+    if (!once.has(entryKey)) {
+      once.add(entryKey);
+      usedOnce.set(tier, once);
+      entry.used += 1;
+    }
   }
 
   for (const plan of Object.values(plans)) {
@@ -138,4 +147,54 @@ export async function firstPaidUseAggregate(env) {
     totals.orders_unused += plan.orders_unused;
   }
   return { totals, plans };
+}
+
+// Anchor the cohort on server creation, never on purchase time or a return.
+export async function checkoutWeek(env, until = nowIso()) {
+  const since = new Date(Date.parse(until) - 7 * 86400000).toISOString();
+  await eventStore(env.DB);
+  const { results } = await env.DB.prepare(`SELECT id,name,props FROM shipsite_events
+    WHERE name IN ('checkout_started','purchase','checkout_expired') AND occurred_at >= ? AND occurred_at <= ?`).bind(since, until).all();
+  const events = new Map(results.map(row => [row.id, row]));
+  const starts = new Set(results.filter(row => row.name === 'checkout_started').map(row => row.id));
+  const stats = { since, until, started: starts.size, paid: 0, expired_unpaid: 0, pending: 0, missing: 0,
+    purchases_outside_or_unmatched: results.filter(row => row.name === 'purchase').length };
+  // The cohort is every order the server created inside the window, deduped
+  // by the checkout session id itself (the order's primary key), so a replay
+  // or a second callback of one checkout is counted once.
+  const orders = await env.DB.prepare(`SELECT session_id,status,tier_id,amount_usd FROM shipsite_pay_orders
+    WHERE created_at >= ?`).bind(since).all();
+  for (const order of orders.results) {
+    // A checkout session the server never recorded an id for cannot be paired
+    // with anything: data missing, never silently dropped.
+    if (!order.session_id) { stats.missing++; continue; }
+    const id = async name => 'evs_' + (await sha256Hex(`${name}:${order.session_id}`)).slice(0,16);
+    let props = null;
+    const purchase = events.get(await id('purchase'));
+    if (purchase) {
+      try { props = JSON.parse(purchase.props || '{}'); } catch { props = null; }
+    }
+    if (purchase) {
+      stats.purchases_outside_or_unmatched--;
+      const amount = Number(order.amount_usd);
+      const paid = props && props.plan === order.tier_id && Number(props.amount_usd) > 0 &&
+        Number(props.amount_usd) === amount && order.status === 'complete';
+      if (paid) stats.paid++;
+      else stats.missing++;
+      starts.delete(await id('checkout_started'));
+    } else if (order.status === 'expired' && events.has(await id('checkout_expired'))) {
+      stats.expired_unpaid++;
+      starts.delete(await id('checkout_started'));
+    } else if (order.status === 'pending' && starts.delete(await id('checkout_started'))) {
+      stats.pending++;
+    } else {
+      // Complete with no verifiable purchase event, expired with no expiry
+      // event, or pending whose start event is missing: data missing.
+      stats.missing++;
+    }
+  }
+  // Starts with no order row at all (the order write failed or raced) are
+  // data missing, never counted as paid or abandoned.
+  stats.missing += starts.size;
+  return stats;
 }

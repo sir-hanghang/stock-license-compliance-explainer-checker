@@ -337,6 +337,9 @@ async function startStripeCheckout(request, env, session, planId, url) {
   });
   if (!created.ok) return json({ error: "payments_session_failed" }, 502);
   const checkout = await created.json();
+  if (!checkout?.id || typeof checkout.id !== "string" || !checkout.url) {
+    return json({ error: "payments_session_failed" }, 502);
+  }
   if (env.DB) {
     await env.DB
       .prepare(
@@ -344,7 +347,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
          VALUES (?, ?, ?, 'stripe', ?, 'pending', ?, ?)
          ON CONFLICT(id) DO NOTHING`,
       )
-      .bind(randomHex(12), planId, session.user_sub, checkout.id, nowIso(), nowIso())
+      .bind(checkout.id, planId, session.user_sub, checkout.id, nowIso(), nowIso())
       .run();
   }
   // Money events are the Worker's own rows (never a browser's POST): written
@@ -406,7 +409,11 @@ async function handleStripeWebhook(request, env) {
     if (type === "checkout.session.completed") {
       const tier = String(object?.metadata?.shipsite_tier_id ?? object?.client_reference_id ?? "");
       const userSub = object?.metadata?.user_sub ? String(object.metadata.user_sub) : null;
-      if (TIERS[tier] && tier !== "free") {
+      // Settled payment only: a completed event with payment_status unpaid
+      // (a delayed payment method) leaves the order pending — unverified
+      // money never grants a plan and never counts as a purchase.
+      const settled = object?.payment_status === "paid" || object?.payment_status === "no_payment_required";
+      if (settled && TIERS[tier] && tier !== "free") {
         const now = nowIso();
         await env.DB
           .prepare(
