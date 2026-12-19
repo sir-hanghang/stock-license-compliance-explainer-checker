@@ -99,7 +99,7 @@
       "copyContractRef": "copy:8ddce0943c93e922a521e0451da983a7ca013164bac90ad74ace8926c6ef0d81",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-18"
     },
     {
       "path": "/about/",
@@ -127,7 +127,7 @@
       "copyContractRef": "copy:7853af66221e0f049eb3d39c2ee6172f9cd460744210b4b2c417793868939a75",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/contact/",
