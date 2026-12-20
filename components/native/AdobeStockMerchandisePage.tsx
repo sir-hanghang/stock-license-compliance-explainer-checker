@@ -20,7 +20,7 @@ const PRESET: CheckerPreset = {
   "planned-use": "merchandise",
 };
 
-export default function AdobeStockMerchandisePage({ content, config }: NativeRouteProps) {
+export default function AdobeStockMerchandisePage({ content, config, route }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const sections: PageSection[] = content.sections ?? [];
   const checker = sections.find((section) => section.id === "checker");
@@ -92,6 +92,11 @@ export default function AdobeStockMerchandisePage({ content, config }: NativeRou
         ) : null}
         <div className="container">
           {after.map(renderSection)}
+          {route.lastModified ? (
+            <p className="prose-sm">
+              Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          ) : null}
           {content.faq?.length ? (
             <section className="doc-section faq-block" aria-label="Questions about the Adobe Stock merchandise check">
               <div className="faq-list">

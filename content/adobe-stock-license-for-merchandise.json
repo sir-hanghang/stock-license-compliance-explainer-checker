@@ -70,6 +70,16 @@
           { "cells": ["Run the check", "With the three answers in hand, [run the check](#checker) at the top of the page. The verdict comes back in one of three forms: continue under the conditions shown, swap the image because the license or the editorial mark blocks this mug, or gather the missing evidence the result names before treating the use as covered."] }
         ]
       }
+    },
+    {
+      "id": "mug-or-box",
+      "title": "On the mug or only on the box?",
+      "body": "Imagine the same mountain photo on two orders. On the first, buyers choose the mug for the mountain scene. Check that the license covers resale when the image is the main attraction. On the second, the mug is plain and the scene appears only on its disposable box. Standard can cover product packaging, subject to the applicable reproduction limit. If the photo appears on both, check both uses separately."
+    },
+    {
+      "id": "before-print-run",
+      "title": "What to verify before the print run",
+      "body": "For the box, tally the planned run, reprints and prior copies that count toward the license limit. For the mug design, [run the resale check](#checker) with the license on the order and the photo’s editorial-only status. Read the cited terms and resolve any open questions before sending the files to print. The resale result does not verify your packaging count."
     }
   ],
   "faq": [
