@@ -80,6 +80,8 @@ const en = {
     exampleLabel: "Try a worked example",
     exampleNotes: "Client asked for a 200-unit mug run; no model release on file.",
     exampleCredit: "Worked example: an iStock photo on mugs for resale.",
+    socialAdsExampleNotes: "Same café photo named Standard on the order; it goes into paid social feed placements, so the paid placement is what gets checked — not an organic post.",
+    socialAdsExampleCredit: "Worked example: an Adobe Stock café photo on Standard, running in paid social feed ads.",
     moreOptions: "More options",
     offerTitle: "Keep this check as a dated record",
     offerBullets: [
