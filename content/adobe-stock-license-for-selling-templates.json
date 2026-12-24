@@ -1,0 +1,108 @@
+{
+  "title": "Adobe Stock License for Selling Templates: Invitation Check",
+  "description": "Selling editable invitation templates with Adobe Stock photos? Check your order's license and compare embedded-photo and placeholder-only buyer packages.",
+  "h1": "Can You Sell Templates With Adobe Stock Images?",
+  "heroText": "Yes, if the license on your order permits the photo to travel inside a file buyers can edit and resell. Run the preset check below before you ship either package.",
+  "ctas": [
+    {
+      "label": "Check your template's license",
+      "href": "/adobe-stock-license-for-selling-templates/#checker",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "Can You Sell Templates With Adobe Stock Images?",
+      "body": "Sometimes — it depends on the license attached to your specific order, not on Adobe Stock in general. A photo may go inside the file buyers download only if that license covers redistribution in a template, and an editorial-use-only mark changes the answer entirely. The checker below is already preset for Adobe Stock plus the template-for-resale use, so you can run the check on your own order instead of reading summaries."
+    },
+    {
+      "id": "checker",
+      "title": "Check the license on your order",
+      "body": "The preset asks for two things from your receipt or license history: the license type — Standard, Enhanced or Extended — and whether the image carries an editorial-use-only flag. The result cites the official Adobe Stock terms with a verification date, so you can open the source and confirm nothing has drifted. It never treats today's public summary as the final word on your rights.",
+      "items": [
+        {
+          "title": "Sample result: Standard, non-editorial",
+          "body": "The checker points to the resale-in-a-template condition under the cited terms and flags one open item before you ship an embedded-photo package: verify that the license line on your receipt matches the order you are delivering from."
+        },
+        {
+          "title": "Sample result: editorial-use-only flagged",
+          "body": "The checker returns a stop for commercial template resale and cites the editorial restriction in the official terms. The next step is to swap in a commercially cleared photo or obtain written permission from the copyright holder — not to pick a higher license tier."
+        }
+      ]
+    },
+    {
+      "id": "two-packages",
+      "title": "One invitation, two download files",
+      "body": "Built from a real photo whose license permits redistribution, one editable invitation was exported two ways, both as editable SVG buyer packages. This is what the two delivery options look like when a buyer opens them.",
+      "items": [
+        {
+          "title": "Embedded-photo package",
+          "body": "The photo sits inside the invitation file. The buyer opens the SVG, edits the text and colors around it, and the image ships with the design wherever the file goes."
+        },
+        {
+          "title": "Placeholder-only package",
+          "body": "The photo is removed and an editable placeholder box marks where it belongs. The buyer's download stays clean of the image, and they supply their own picture or ask you to place one."
+        }
+      ]
+    },
+    {
+      "id": "delivery-decision",
+      "title": "Is the photo the reason buyers choose it?",
+      "body": "That question decides which package you ship. If the photo is decorative and swappable — a background texture, a generic florals shot — the placeholder-only package keeps the buyer download clean and sidesteps the redistribution question. If the photo is the selling point — the exact scene buyers picked the invitation for — the embedded package is the honest delivery, and it raises the license question the checker above addresses. The same fork applies beyond templates: if you're putting the photo on physical goods rather than inside an editable file, [check Adobe Stock merchandise rights](/adobe-stock-license-for-merchandise/) before production.",
+      "items": [
+        {
+          "title": "Decorative and swappable",
+          "body": "Ship the placeholder package. The design sells on its layout and typography, so nothing of value is lost by leaving the photo out."
+        },
+        {
+          "title": "The photo is the selling point",
+          "body": "Ship the embedded package only after the checker's conditions are met and your receipt backs them up. If the terms on your order don't cover it, license the photo at the right tier or replace it."
+        }
+      ]
+    },
+    {
+      "id": "buyer-reuse",
+      "title": "Can buyers take the photo out and reuse it?",
+      "body": "The two real packages answer this concretely. In the embedded package, the photo can be located and exported from the SVG to open on its own — once it is inside a buyer's file, you cannot prevent extraction. In the placeholder package, no image object, embedded or linked photo, or attachment remains, so there is nothing to extract. Be equally concrete about the checker: it cannot verify what a buyer does with the file after delivery. Your control ends at the package you ship, which is why the receipt and delivery choice are the record that matters."
+    },
+    {
+      "id": "enhanced-extended",
+      "title": "What Enhanced and Extended actually cover",
+      "body": "Per the published terms, the tiers split on one point: whether the photo may be the main value of what sells. Standard and Enhanced both cover template resale while the photo is not the primary value of the product; Enhanced removes Standard's limits on copies and viewers but does not add resale where the photo is the main value. Extended does permit products for resale where the photo provides the main value — the condition behind an embedded-photo invitation buyers choose for the image itself. No tier lifts an editorial-use-only restriction for commercial use, which is why the flagged sample above stops regardless of tier."
+    },
+    {
+      "id": "checklist",
+      "title": "What to confirm before delivering",
+      "body": "A result is a reading of published terms, not legal advice, and the license on your own order governs what you may deliver. Close out these four items before the buyer download goes out — then check your template's license with the preset above and keep the cited result with your records.",
+      "items": [
+        {
+          "title": "The license line on your order",
+          "body": "Standard, Enhanced or Extended, exactly as it appears on the receipt for the photo inside this template."
+        },
+        {
+          "title": "The editorial-use-only mark",
+          "body": "If the flag is set, commercial template resale stops until the photo is replaced or cleared in writing."
+        },
+        {
+          "title": "Which download package you ship",
+          "body": "Embedded or placeholder-only — decided by whether the photo is the selling point, not by convenience."
+        },
+        {
+          "title": "The receipt or written permission behind the outcome",
+          "body": "Whichever outcome you ship, keep the document that supports it attached to the project."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my image came through a team or enterprise agreement?",
+      "answer": "The checker reads Adobe Stock's published terms. Enterprise or team agreements can carry different conditions, so confirm against the agreement named on your invoice before relying on the result."
+    },
+    {
+      "question": "Does exporting the invitation as SVG change what the license allows?",
+      "answer": "No. The format doesn't change what the license permits — it's the redistribution of the photo inside a buyer file that the terms address, which is why the checker's questions don't mention file type."
+    }
+  ]
+}

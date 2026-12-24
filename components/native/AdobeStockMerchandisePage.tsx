@@ -128,6 +128,12 @@ export default function AdobeStockMerchandisePage({ content, config, route }: Na
               </li>
               <li>
                 <h3>
+                  <a href="/adobe-stock-license-for-selling-templates/">Adobe Stock license for selling templates</a>
+                </h3>
+                <div className="prose-sm">The photo inside an editable buyer file rather than on the goods: the template-resale check, with embedded-photo and placeholder-only delivery compared.</div>
+              </li>
+              <li>
+                <h3>
                   <a href="/methodology/">How the check works</a>
                 </h3>
                 <div className="prose-sm">The rules the engine reads, in order, and where each clause comes from.</div>

@@ -301,6 +301,17 @@
       "navLabel": "Social Media Ads Check",
       "lastModified": "2026-12-15",
       "canonical": "/adobe-stock-license-social-media-ads/"
+    },
+    {
+      "path": "/adobe-stock-license-for-selling-templates/",
+      "contentKey": "adobe-stock-license-for-selling-templates",
+      "role": "tool_variant",
+      "title": "Adobe Stock License for Selling Templates: Invitation Check",
+      "description": "Selling editable invitation templates with Adobe Stock photos? Check your order's license and compare embedded-photo and placeholder-only buyer packages.",
+      "index": true,
+      "navLabel": "Selling templates",
+      "lastModified": "2026-12-24",
+      "canonical": "/adobe-stock-license-for-selling-templates/"
     }
   ],
   "nav": [
@@ -327,6 +338,10 @@
     {
       "label": "Social Media Ads Check",
       "href": "/adobe-stock-license-social-media-ads/"
+    },
+    {
+      "label": "Selling templates",
+      "href": "/adobe-stock-license-for-selling-templates/"
     }
   ],
   "navGroups": [],
