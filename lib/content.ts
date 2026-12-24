@@ -77,6 +77,10 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** The page-ending action back to this page's tool: the plan's `closing`
+   *  block. The label repeats the primary cta's words, so the row renders it
+   *  instead of duplicating the ctas list. */
+  closing?: { title: string; label: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

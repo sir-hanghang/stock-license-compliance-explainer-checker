@@ -82,5 +82,9 @@
     "url": "https://stocklicensecomplianceexplainerchecker.com/adobe-stock-license-for-merchandise/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web browser"
+  },
+  "closing": {
+    "title": "Check your product before printing",
+    "label": "Check merchandise use"
   }
 }

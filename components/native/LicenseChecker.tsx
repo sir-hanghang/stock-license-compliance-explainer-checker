@@ -32,7 +32,7 @@ const LICENSE_OPTIONS = [
   { value: "standard", label: "Standard / royalty-free" },
   { value: "enhanced", label: "Enhanced / extended" },
   { value: "editorial-only", label: "Editorial-only" },
-  { value: "free", label: "Free license (Unsplash/Pexels style)" },
+  { value: "free", label: "Free (Unsplash / Pexels)" },
   { value: "subscription", label: "Subscription (standard)" },
 ];
 const EDITORIAL_OPTIONS = [
@@ -40,12 +40,12 @@ const EDITORIAL_OPTIONS = [
   { value: "yes", label: "Yes" },
 ];
 const USE_OPTIONS = [
-  { value: "blog", label: "Blog / editorial article" },
+  { value: "blog", label: "Blog / editorial" },
   { value: "social-media", label: "Social media post" },
-  { value: "company-website", label: "Company website / marketing" },
-  { value: "digital-ads", label: "Paid advertising (digital)" },
+  { value: "company-website", label: "Website / marketing" },
+  { value: "digital-ads", label: "Paid digital ads" },
   { value: "print-ads", label: "Print advertising" },
-  { value: "merchandise", label: "Merchandise / product for resale" },
+  { value: "merchandise", label: "Merchandise for resale" },
   { value: "logo-use", label: "Logo or trademark use" },
   { value: "template-resale", label: "Template for resale" },
 ];

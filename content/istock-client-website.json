@@ -82,5 +82,9 @@
     "url": "https://stocklicensecomplianceexplainerchecker.com/istock-license-client-website/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web browser"
+  },
+  "closing": {
+    "title": "Check your client project",
+    "label": "Check client website use"
   }
 }

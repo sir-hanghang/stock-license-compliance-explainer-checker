@@ -271,7 +271,7 @@
     },
     {
       "path": "/istock-license-client-website/",
-      "contentKey": "istock-license-client-website",
+      "contentKey": "istock-client-website",
       "role": "landing_variant",
       "title": "iStock License for a Client Website: Check Before Handoff",
       "description": "See which iStock license level covers delivery to a client website, how client authorization works, and run the preset checker before you hand off.",
@@ -282,7 +282,7 @@
     },
     {
       "path": "/adobe-stock-license-for-merchandise/",
-      "contentKey": "adobe-stock-license-for-merchandise",
+      "contentKey": "adobe-stock-merchandise",
       "role": "landing_variant",
       "title": "Adobe Stock License for Merchandise: Mug Resale Check",
       "description": "Selling a mug with an Adobe Stock image? Check whether standard, enhanced or extended covers merchandise for resale, and what an editorial-only mark changes.",
@@ -293,7 +293,7 @@
     },
     {
       "path": "/adobe-stock-license-social-media-ads/",
-      "contentKey": "adobe-stock-license-social-media-ads",
+      "contentKey": "adobe-stock-social-media-ads",
       "role": "tool_variant",
       "title": "Adobe Stock License for Social Media Ads: Check First",
       "description": "Before you boost a post, check whether your Adobe Stock Standard or Enhanced license covers paid social media ads — with cited terms and a clear next step.",
@@ -974,7 +974,7 @@
             },
             {
               "value": "free",
-              "label": "Free license (Unsplash/Pexels style)"
+              "label": "Free (Unsplash / Pexels)"
             },
             {
               "value": "subscription",
@@ -1004,7 +1004,7 @@
           "options": [
             {
               "value": "blog",
-              "label": "Blog / editorial article"
+              "label": "Blog / editorial"
             },
             {
               "value": "social-media",
@@ -1012,11 +1012,11 @@
             },
             {
               "value": "company-website",
-              "label": "Company website / marketing"
+              "label": "Website / marketing"
             },
             {
               "value": "digital-ads",
-              "label": "Paid advertising (digital)"
+              "label": "Paid digital ads"
             },
             {
               "value": "print-ads",
@@ -1024,7 +1024,7 @@
             },
             {
               "value": "merchandise",
-              "label": "Merchandise / product for resale"
+              "label": "Merchandise for resale"
             },
             {
               "value": "logo-use",

@@ -32,7 +32,6 @@ export default function AdobeStockSocialMediaAdsPage({ content, config }: Native
           <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
               <h2>{checker.title}</h2>
-              {checker.body && <Markdown text={checker.body} />}
               <LicenseChecker
                 strings={strings}
                 preset={PRESET}
@@ -43,6 +42,9 @@ export default function AdobeStockSocialMediaAdsPage({ content, config }: Native
                   credit: strings.tool.socialAdsExampleCredit,
                 }}
               />
+              {checker.body ? (
+                <div className="prose"><Markdown text={checker.body} /></div>
+              ) : null}
             </div>
           </section>
         )}
@@ -58,6 +60,16 @@ export default function AdobeStockSocialMediaAdsPage({ content, config }: Native
           ))}
           {content.faq?.length ? <Faq items={content.faq} /> : null}
         </div>
+        {content.ctas?.length ? (
+          <div className="container closing">
+            <a className="cta-button" href={content.ctas[0].href}>{content.ctas[0].label}</a>
+            {content.ctas.slice(1).map((cta) => (
+              <p className="prose-sm" key={cta.href}>
+                <a href={cta.href}>{cta.label}</a>
+              </p>
+            ))}
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
