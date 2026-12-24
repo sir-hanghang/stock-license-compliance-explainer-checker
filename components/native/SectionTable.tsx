@@ -8,7 +8,7 @@ import { Markdown } from "./Markdown";
 export function SectionTable({ table, tableClass }: { table: PageTable; tableClass?: string }) {
   return (
     <figure className="ask-return">
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={table.caption ?? "Comparison table"}>
         <table className={`compare-table${tableClass ? ` ${tableClass}` : ""}`}>
           {table.caption ? <caption>{table.caption}</caption> : null}
           <thead>

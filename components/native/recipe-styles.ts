@@ -4,14 +4,31 @@
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
 //
-// Token system (two grounds, one set of names):
-// - The page ground is dark pine (--background); inks tuned for it are light:
-//   --text / --text-muted / --accent-ink / --secondary-ink. These are the
-//   tokens the layout kit and the Paywall cards pick up.
-// - The pale permit card is its own ground (--permit) with dark inks
-//   --ink / --ink-muted / --permit-accent. app/globals.css re-maps the generic
-//   ink names inside pale-sheet contexts (.tool, .item, .doc-sheet, ...) to
-//   these, so every token keeps one meaning per ground.
-// --surface aliases --permit (not a literal), so sheets that take a card tone
-// follow the card ground wherever they sit.
-export const recipeStyles: string = ":root{--background:#0F231C;--permit:#F4F6F1;--surface:var(--permit);--surface-alt:#FFFFFF;--text:#E9EFE7;--text-on-dark:#E9EFE7;--text-muted:#B7C6BD;--ink:#1C2B24;--ink-muted:#56655C;--permit-accent:#0E6B48;--accent:#33B87E;--on-accent:#06231A;--accent-ink:#7CDCAF;--secondary:#A93528;--secondary-ink:#F2A99C;--amber:#8A6210;--line:#C6CFC2;--radius:16px;--radius-card:16px;--radius-control:10px;} html{background:var(--background);} body{color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3,.ss-hero-head h1{font-family:'Newsreader',Georgia,serif;font-weight:600;color:var(--text);} .ss-header,.ss-footer{color:var(--text-on-dark);} .ss-header a,.ss-footer a{color:var(--text-on-dark);} .ss-tool{background:var(--surface);border-radius:var(--radius-card);box-shadow:0 12px 32px rgba(6,20,15,.35);} .ss-field-control,.ss-field-input,select,textarea,input{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-control);color:var(--ink);} .ss-field-control:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:999px;font-weight:700;min-height:48px;} .ss-primary:hover{background:#2AA66F;} .ss-primary:active{background:#248F5F;} .ss-primary[aria-disabled='true']{opacity:.45;} .ss-secondary{background:transparent;color:var(--ink);text-decoration:underline;min-height:44px;} .verdict{border:3px solid currentColor;border-radius:var(--radius-control);padding:.2em .6em;display:inline-block;} .verdict[data-call='proceed']{color:#0E7A4A;} .verdict[data-call='replace']{color:var(--secondary);} .verdict[data-call='verify']{color:var(--amber);} .citation{font-size:.875rem;color:#3D5147;} a{color:var(--accent);} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}";
+// Proof pink field, white working sheets, deep wine accent: Newsreader carries
+// the titles and the verdict, Public Sans checks the order fields. Kept in
+// step with app/globals.css — the two sheets state one design.
+export const recipeStyles: string = [
+  ":root{--background:#ffbccc;--permit:#ffffff;--surface:#ffffff;--surface-alt:#ffffff;--text:#321321;--text-muted:#67384a;--ink:#321321;--ink-muted:#754655;--permit-accent:#970037;--accent:#970037;--on-accent:#ffffff;--accent-ink:#870031;--accent-strong:#77002c;--accent-deep:#54001e;--accent-soft:#ffe1e9;--secondary:#855763;--secondary-ink:#5f3d4a;--ok-ink:#0A5C38;--warn-ink:#6D4C0A;--bad-ink:#A00026;--line:#bb8998;--line-soft:#edd2da;--field-line:#855763;--radius:16px;--radius-card:16px;--radius-panel:16px;--radius-control:10px;--font-display:'Petrona','Iowan Old Style',Georgia,serif;--font-body:'DM Sans','Segoe UI',system-ui,sans-serif;}",
+  "html{background:var(--background);}",
+  "body{color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;}",
+  "h1,h2,h3,h4,.ss-hero-head h1{font-family:var(--font-display);font-weight:700;color:var(--text);}",
+  ".ss-header,.ss-footer{color:var(--text);}.ss-header a,.ss-footer a{color:var(--text);}",
+  ".ss-tool{background:var(--surface);border-radius:16px;}",
+  ".ss-field-control,.ss-field-input,select,textarea,input{background:#ffffff;border:1.5px solid var(--field-line);border-radius:var(--radius-control);color:var(--ink);font-family:inherit;font-size:16px;}",
+  ".ss-field-control:hover,select:hover,textarea:hover,input:hover{background:var(--accent-soft);}",
+  ".ss-field-control:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}",
+  ".ss-primary{background:var(--accent);color:var(--on-accent);border-radius:999px;font-weight:700;min-height:48px;}",
+  ".ss-primary:hover{background:var(--accent-strong);}",
+  ".ss-primary:active{background:var(--accent-deep);transform:translateY(2px);}",
+  ".ss-primary[aria-disabled='true'],.ss-primary:disabled,button:disabled,select:disabled{background:#a04c6b;color:#ffffff;cursor:not-allowed;}",
+  ".ss-secondary{background:transparent;color:var(--ink);text-decoration:underline;min-height:44px;}",
+  ".verdict{border:3px solid currentColor;border-radius:var(--radius-control);padding:.2em .6em;display:inline-block;}",
+  ".verdict[data-call='proceed']{color:var(--ok-ink);}",
+  ".verdict[data-call='replace']{color:var(--bad-ink);}",
+  ".verdict[data-call='verify']{color:var(--warn-ink);}",
+  ".citation{font-size:.875rem;color:#533745;}",
+  "a{color:var(--accent);}",
+  "a:hover{color:var(--accent-strong);}",
+  "a:focus-visible,:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}",
+  "@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}",
+].join("");

@@ -127,7 +127,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     <tr><th scope="col">The checker asks</th><th scope="col">What you enter</th></tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row">Provider</th><td>Adobe Stock or iStock — the matching terms load for the one you pick</td></tr>
+                    <tr><th scope="row">Provider</th><td>Adobe Stock, iStock, Unsplash or Pexels — the matching terms load for the one you pick; any other provider comes back as not covered</td></tr>
                     <tr><th scope="row">License on the image</th><td>The license name on the download page or receipt</td></tr>
                     <tr><th scope="row">Editorial use only?</th><td>Whether the image is marked editorial</td></tr>
                     <tr><th scope="row">Planned use</th><td>A social media ad, a client website, merchandise for resale, …</td></tr>
@@ -143,6 +143,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     <tr><th scope="row">Proceed</th><td>The license covers this use — the clause behind it is cited</td></tr>
                     <tr><th scope="row">Replace</th><td>This image cannot back the use — swap it or clear it with the provider first</td></tr>
                     <tr><th scope="row">Verify</th><td>A condition decides — the checker lists exactly what to confirm before you publish</td></tr>
+                    <tr><th scope="row">Not covered</th><td>The provider's published terms are not among the documents this site has verified — the checker points to the provider's own terms instead</td></tr>
                   </tbody>
                 </table>
               </div>

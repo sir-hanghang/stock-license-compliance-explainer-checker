@@ -18,16 +18,15 @@ const STRIPE_FIXED_USD = 0.3;
 const INTERNATIONAL_SURCHARGE_PCT = 0.015;
 const INFRA_MARGINAL_USD = 0;
 
-// What each sold commitment charges, from the approved plan (plan
-// pricing.md). The Studio intro offer is a first-time customer's first month
-// at $6 (the FIRST6 coupon) — it is a commitment sold at its own price, so
-// it gets its own entry.
+// What each sold commitment charges, from the approved plan (plan pricing.md)
+// and the owner's two added tiers (Agency $999/yr, Enterprise $2,999/yr —
+// orq_r19pc9yjxd). Monthly prices pair each annual commitment with its
+// monthly twin at the same entitlements.
 const SOLD_PRICES = [
-  { tier: "studio", billing_period: "intro_first_month", price_usd: 6 },
+  { tier: "pro", billing_period: "month", price_usd: 5 },
+  { tier: "pro", billing_period: "year", price_usd: 48 },
   { tier: "studio", billing_period: "month", price_usd: 12 },
-  { tier: "studio", billing_period: "year", price_usd: 120 },
-  { tier: "team", billing_period: "month", price_usd: 24 },
-  { tier: "team", billing_period: "year", price_usd: 240 },
+  { tier: "studio", billing_period: "year", price_usd: 108 },
   { tier: "agency", billing_period: "month", price_usd: 100 },
   { tier: "agency", billing_period: "year", price_usd: 999 },
   { tier: "enterprise", billing_period: "month", price_usd: 300 },

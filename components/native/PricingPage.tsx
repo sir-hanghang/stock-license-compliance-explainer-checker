@@ -1,8 +1,8 @@
-// Pricing: Free / Studio / Team side by side on the permit desk — pale cards
-// on the dark ground, the recommended tier (Studio) marked by the accent band
-// and the only filled button, a monthly/annual billing toggle showing the
-// matching set of prices, and every paid button going straight to its own
-// checkout. The intro section and the billing FAQ follow in the copy's order.
+// Pricing: Free / Pro / Studio / Agency / Enterprise side by side on the page
+// ground — pale cards, the entry tier (Pro) marked as recommended with the
+// only filled lead, a monthly/annual billing toggle showing the matching set
+// of prices, and every paid button going straight to its own checkout. The
+// billing FAQ follows in the copy's order.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Markdown } from "./Markdown";
@@ -13,54 +13,49 @@ import type { UiStrings } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageContent, PageSection } from "../../lib/content";
 
-// content/pricing.json names the yearly products "studio-yearly",
-// "team-yearly", "agency-yearly" and "enterprise-yearly"; the pricing
-// contract's tier ids — the ones the Worker sells and checkout charges —
-// are the -annual twins.
+// content/pricing.json names the yearly products "pro-yearly" and
+// "studio-yearly"; the pricing contract's tier ids — the ones the Worker
+// sells and checkout charges — are the -annual twins.
 const TIER_OF_PRODUCT: Record<string, string> = {
+  pro: "pro",
   studio: "studio",
-  team: "team",
   agency: "agency",
   enterprise: "enterprise",
+  "pro-yearly": "pro-annual",
   "studio-yearly": "studio-annual",
-  "team-yearly": "team-annual",
   "agency-yearly": "agency-annual",
   "enterprise-yearly": "enterprise-annual",
 };
 
-// The contract's price_display: the headline figure is what the buyer pays on
-// the selected billing — the intro price for Studio monthly with the regular
-// price struck beside it, the monthly equivalent for the annual twins.
-type PriceDisplay = { figure: string; period: string; struck?: string; note?: string; saving?: string };
+// The contract's price display: the headline figure is the monthly price;
+// an annual card shows the monthly equivalent with the real yearly charge
+// beside it and the monthly rate struck (monthly × 12 is the comparison).
+type PriceDisplay = { figure: string; period: string; struck?: string; note?: string };
 const DISPLAY: Record<string, PriceDisplay> = {
-  studio: { figure: "$6", period: "first month", struck: "$12", note: "then $12/mo", saving: "Save $6 on your first month." },
-  "studio-annual": { figure: "$10", period: "a month", note: "billed $120 yearly · save 17%", saving: "Monthly for a year costs $144 — this is one $120 payment." },
-  team: { figure: "$24", period: "a month", saving: "Annual saves $48 a year." },
-  "team-annual": { figure: "$20", period: "a month", note: "billed $240 yearly · save 17%", saving: "Save $48 a year compared to monthly." },
-  agency: { figure: "$100", period: "a month", saving: "Annual saves $201 a year." },
-  "agency-annual": { figure: "$83.25", period: "a month", note: "billed $999 yearly · save 17%", saving: "Monthly for a year costs $1,200 — this is one $999 payment." },
-  enterprise: { figure: "$300", period: "a month", saving: "Annual saves $601 a year." },
-  "enterprise-annual": { figure: "$249.92", period: "a month", note: "billed $2,999 yearly · save 17%", saving: "Save $601 a year compared to monthly." },
+  pro: { figure: "$5", period: "a month" },
+  "pro-annual": { figure: "$4", period: "a month", struck: "$5", note: "$48 billed yearly · save 20%" },
+  studio: { figure: "$12", period: "a month" },
+  "studio-annual": { figure: "$9", period: "a month", struck: "$12", note: "$108 billed yearly · save 25%" },
+  agency: { figure: "$100", period: "a month" },
+  "agency-annual": { figure: "$83.25", period: "a month", struck: "$100", note: "$999 billed yearly · save 17%" },
+  enterprise: { figure: "$300", period: "a month" },
+  "enterprise-annual": { figure: "$249.92", period: "a month", struck: "$300", note: "$2,999 billed yearly · save 17%" },
 };
 
 type PlanItem = { title: string; body: string };
 type Cta = { label?: string; product?: string };
 
-function checkoutHref(tier: string, moment: string, offer?: string): string {
-  const params = new URLSearchParams({ plan: tier, moment });
-  if (offer) params.set("offer_id", offer);
-  return `/api/pay/checkout?${params.toString()}`;
+function checkoutHref(tier: string, moment: string): string {
+  return `/api/pay/checkout?plan=${tier}&moment=${moment}`;
 }
 
 function PlanCard({
-  item, display, ctaLabel, tier, moment, offer, filled, recommended, freeCta, strings,
+  item, display, ctaLabel, tier, filled, recommended, freeCta, strings,
 }: {
   item: PlanItem;
   display?: PriceDisplay;
   ctaLabel?: string;
   tier?: string;
-  moment?: string;
-  offer?: string;
   filled?: boolean;
   recommended?: boolean;
   freeCta?: string;
@@ -84,7 +79,7 @@ function PlanCard({
       {tier && ctaLabel ? (
         <a
           className={`plan-cta${filled ? " plan-cta--filled" : " plan-cta--outline"}`}
-          href={checkoutHref(tier, moment ?? "pricing-card", offer)}
+          href={checkoutHref(tier, "pricing-card")}
           data-shipsite-checkout
           data-product={tier}
         >
@@ -95,7 +90,6 @@ function PlanCard({
           {freeCta ?? strings.pricing.freeCta}
         </a>
       )}
-      {display?.saving ? <p className="plan-saving">{display.saving}</p> : null}
     </article>
   );
 }
@@ -124,10 +118,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const ctas = (content.ctas ?? []) as Cta[];
   const ctaByProduct = new Map(ctas.map((cta) => [cta.product ?? "", cta.label ?? ""]));
   const free = byTitle.get("Free");
+  const pro = byTitle.get("Pro");
+  const proAnnual = byTitle.get("Pro annual");
   const studio = byTitle.get("Studio");
   const studioAnnual = byTitle.get("Studio annual");
-  const team = byTitle.get("Team");
-  const teamAnnual = byTitle.get("Team annual");
   const agency = byTitle.get("Agency");
   const agencyAnnual = byTitle.get("Agency annual");
   const enterprise = byTitle.get("Enterprise");
@@ -148,9 +142,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             {lead ? (
               <a
                 className="cta-button"
-                href={checkoutHref(TIER_OF_PRODUCT[lead.product ?? ""] ?? "studio", "pricing-lead", "studio-intro")}
+                href={checkoutHref(TIER_OF_PRODUCT[lead.product ?? ""] ?? "pro", "pricing-lead")}
                 data-shipsite-checkout
-                data-product={TIER_OF_PRODUCT[lead.product ?? ""] ?? "studio"}
+                data-product={TIER_OF_PRODUCT[lead.product ?? ""] ?? "pro"}
               >
                 {lead.label}
               </a>
@@ -158,9 +152,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             {secondary ? (
               <a
                 className="cta-ghost"
-                href={checkoutHref(TIER_OF_PRODUCT[secondary.product ?? ""] ?? "team", "pricing-lead")}
+                href={checkoutHref(TIER_OF_PRODUCT[secondary.product ?? ""] ?? "studio", "pricing-lead")}
                 data-shipsite-checkout
-                data-product={TIER_OF_PRODUCT[secondary.product ?? ""] ?? "team"}
+                data-product={TIER_OF_PRODUCT[secondary.product ?? ""] ?? "studio"}
               >
                 {secondary.label}
               </a>
@@ -172,7 +166,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <time dateTime={pageContent.dateModified}>{pageContent.dateModified}</time>
             </p>
           ) : null}
-          {free && studio && studioAnnual && team && teamAnnual ? (
+          {free && pro && proAnnual && studio && studioAnnual && agency && agencyAnnual && enterprise && enterpriseAnnual ? (
             <section id="plans" className="doc-section pricing-board">
               <div className="section-head">
                 <h2>{plans?.title}</h2>
@@ -201,13 +195,33 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <div className="plan-column plan-column--studio">
                     <div className="plan-set plan-set--monthly">
                       <PlanCard
+                        item={pro}
+                        display={DISPLAY.pro}
+                        ctaLabel={ctaByProduct.get("pro")}
+                        tier="pro"
+                        filled
+                        recommended
+                        strings={strings}
+                      />
+                    </div>
+                    <div className="plan-set plan-set--annual">
+                      <PlanCard
+                        item={proAnnual}
+                        display={DISPLAY["pro-annual"]}
+                        ctaLabel={ctaByProduct.get("pro-yearly")}
+                        tier="pro-annual"
+                        filled
+                        strings={strings}
+                      />
+                    </div>
+                  </div>
+                  <div className="plan-column plan-column--plain">
+                    <div className="plan-set plan-set--monthly">
+                      <PlanCard
                         item={studio}
                         display={DISPLAY.studio}
                         ctaLabel={ctaByProduct.get("studio")}
                         tier="studio"
-                        offer="studio-intro"
-                        filled
-                        recommended
                         strings={strings}
                       />
                     </div>
@@ -217,75 +231,50 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         display={DISPLAY["studio-annual"]}
                         ctaLabel={ctaByProduct.get("studio-yearly")}
                         tier="studio-annual"
-                        filled
                         strings={strings}
                       />
                     </div>
                   </div>
-                  <div className="plan-column plan-column--team">
+                  <div className="plan-column plan-column--plain">
                     <div className="plan-set plan-set--monthly">
                       <PlanCard
-                        item={team}
-                        display={DISPLAY.team}
-                        ctaLabel={ctaByProduct.get("team")}
-                        tier="team"
+                        item={agency}
+                        display={DISPLAY.agency}
+                        ctaLabel={ctaByProduct.get("agency")}
+                        tier="agency"
                         strings={strings}
                       />
                     </div>
                     <div className="plan-set plan-set--annual">
                       <PlanCard
-                        item={teamAnnual}
-                        display={DISPLAY["team-annual"]}
-                        ctaLabel={ctaByProduct.get("team-yearly")}
-                        tier="team-annual"
+                        item={agencyAnnual}
+                        display={DISPLAY["agency-annual"]}
+                        ctaLabel={ctaByProduct.get("agency-yearly")}
+                        tier="agency-annual"
                         strings={strings}
                       />
                     </div>
                   </div>
-                  {agency && agencyAnnual ? (
-                    <div className="plan-column plan-column--agency">
-                      <div className="plan-set plan-set--monthly">
-                        <PlanCard
-                          item={agency}
-                          display={DISPLAY.agency}
-                          ctaLabel={ctaByProduct.get("agency") ?? `Start ${agency.title}`}
-                          tier="agency"
-                          strings={strings}
-                        />
-                      </div>
-                      <div className="plan-set plan-set--annual">
-                        <PlanCard
-                          item={agencyAnnual}
-                          display={DISPLAY["agency-annual"]}
-                          ctaLabel={ctaByProduct.get("agency-yearly") ?? `Choose ${agencyAnnual.title}`}
-                          tier="agency-annual"
-                          strings={strings}
-                        />
-                      </div>
+                  <div className="plan-column plan-column--plain">
+                    <div className="plan-set plan-set--monthly">
+                      <PlanCard
+                        item={enterprise}
+                        display={DISPLAY.enterprise}
+                        ctaLabel={ctaByProduct.get("enterprise")}
+                        tier="enterprise"
+                        strings={strings}
+                      />
                     </div>
-                  ) : null}
-                  {enterprise && enterpriseAnnual ? (
-                    <div className="plan-column plan-column--enterprise">
-                      <div className="plan-set plan-set--monthly">
-                        <PlanCard
-                          item={enterprise}
-                          display={DISPLAY.enterprise}
-                          ctaLabel={ctaByProduct.get("enterprise") ?? `Start ${enterprise.title}`}
-                          tier="enterprise"
-                          strings={strings}
-                        />
-                      </div>
-                      <div className="plan-set plan-set--annual">
-                        <PlanCard
-                          item={enterpriseAnnual}
-                          display={DISPLAY["enterprise-annual"]}
-                          ctaLabel={ctaByProduct.get("enterprise-yearly") ?? `Choose ${enterpriseAnnual.title}`}
-                          tier="enterprise-annual"
-                          strings={strings}
-                        />
-                      </div>
+                    <div className="plan-set plan-set--annual">
+                      <PlanCard
+                        item={enterpriseAnnual}
+                        display={DISPLAY["enterprise-annual"]}
+                        ctaLabel={ctaByProduct.get("enterprise-yearly")}
+                        tier="enterprise-annual"
+                        strings={strings}
+                      />
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               </div>
               {plans?.table ? (

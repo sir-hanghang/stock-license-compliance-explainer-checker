@@ -2,9 +2,9 @@
 
 // Real proof beside the pricing offer: the number of checks completed in the
 // last 7 days, counted from this site's own event store (task_complete rows;
-// QA probe rows are excluded server-side). The real count is shown as it is,
-// zero included — nothing is invented here, and the page renders nothing
-// while the count is unknown.
+// QA probe rows are excluded server-side). The real count is shown as it is —
+// nothing is invented here — and the page renders nothing while the count is
+// unknown or still zero: a zero count is not proof of anything.
 
 import { useEffect, useState } from "react";
 
@@ -24,7 +24,7 @@ export function ResultsCount() {
     };
   }, []);
 
-  if (count === null) return null;
+  if (count === null || count <= 0) return null;
   return (
     <p className="results-count" data-results-count={count}>
       {count === 1 ? "1 check" : `${count} checks`} completed in the last 7 days

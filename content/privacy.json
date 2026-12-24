@@ -7,8 +7,8 @@
   "sections": [
     {
       "id": "your-files",
-      "title": "Your image files",
-      "body": "No image file is uploaded: the checker works from the details you type, not from your files. The details you enter — provider, license, editorial status, planned use and conditions — are used to produce your result. No account is needed to run a check, and the inputs stay in your browser and are kept only for the request unless you save the check as a record."
+      "title": "Your Files",
+      "body": "Processing runs in your browser without uploading an image. Usage counts record anonymous outcomes, not filenames or image contents. The details you enter — provider, license, editorial status, planned use and conditions — are used to produce your result. No account is needed to run a check, and the inputs stay in your browser and are kept only for the request unless you save the check as a record."
     },
     {
       "id": "data-categories",

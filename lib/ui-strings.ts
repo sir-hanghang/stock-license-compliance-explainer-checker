@@ -3,6 +3,8 @@
 // as props; a client component never imports lib/site-config.
 
 const en = {
+  chunkError: "Part of this page couldn’t load. Check your connection, then retry. Your entries are still here.",
+  retry: "Retry",
   chrome: {
     skip: "Skip to content",
     skipTarget: "Main content",
@@ -14,6 +16,7 @@ const en = {
     navAbout: "About",
     navContact: "Contact",
     navPrimary: "Main",
+    guides: "Guides",
     cta: "Run a license check",
     footerTitle: "Stock License Compliance Explainer Checker",
     footerNote: "An independent reference for stock-photo license questions. Not legal advice; not affiliated with any stock provider.",
@@ -89,9 +92,9 @@ const en = {
       "PDF credentials you can hand to the client",
       "An alert when the terms behind a saved check change",
     ],
-    offerButton: "Get Studio — $6 for the first month",
-    offerTerms: "$6 for the first month, then $12 a month. Cancel any time.",
-    offerSecondary: "The verdict stays free; Studio is what saves it for the client handoff.",
+    offerButton: "Save records with Pro — $5/mo",
+    offerTerms: "$5 a month. Cancel any time.",
+    offerSecondary: "The verdict stays free; Pro is what saves it for the client handoff.",
   },
   home: {
     faqHeading: "Questions people ask first",

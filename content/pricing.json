@@ -1,58 +1,32 @@
 {
   "title": "Pricing — Stock License Compliance Explainer Checker",
-  "description": "Plans for Stock License Compliance Explainer Checker: a free checker, saved records, team seats, and Agency and Enterprise tiers. Monthly or annual billing.",
+  "description": "Plans for Stock License Compliance Explainer Checker: a free checker, cloud-saved records and PDF audit packs on Pro, a shared team library on Studio, and 20- to 60-seat Agency and Enterprise plans. Monthly or annual billing.",
   "h1": "Pricing",
-  "dateModified": "2026-12-14",
-  "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: freelancers on Studio, studios and agencies on Team, larger teams on Agency and Enterprise.",
+  "dateModified": "2026-12-24",
+  "heroText": "The plans are for anyone who checks licenses often enough that saving the record and rechecking it matters: self-sellers on Pro, delivery teams and shop reviewers on Studio, and 20- to 60-seat agencies on Agency and Enterprise. The checker itself stays free.",
   "ctas": [
     {
-      "label": "Try Studio",
+      "label": "Try Pro — $5/mo",
       "href": "/pricing/",
       "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Studio — $12/mo",
+      "href": "/pricing/",
+      "primary": false,
       "action": "checkout",
       "product": "studio",
       "provider": "stripe"
     },
-    {
-      "label": "Start Team",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team",
-      "provider": "stripe"
-    },
-    {
-      "label": "Studio annual — $120",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Team annual — $240",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Agency — $100/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "agency",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Enterprise — $300/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "enterprise",
-      "provider": "stripe"
-    }
+    { "label": "Choose Pro annual", "href": "/pricing/", "primary": false, "action": "checkout", "product": "pro-yearly", "provider": "stripe" },
+    { "label": "Choose Studio annual", "href": "/pricing/", "primary": false, "action": "checkout", "product": "studio-yearly", "provider": "stripe" },
+    { "label": "Choose Agency", "href": "/pricing/", "primary": false, "action": "checkout", "product": "agency", "provider": "stripe" },
+    { "label": "Choose Agency annual", "href": "/pricing/", "primary": false, "action": "checkout", "product": "agency-yearly", "provider": "stripe" },
+    { "label": "Choose Enterprise", "href": "/pricing/", "primary": false, "action": "checkout", "product": "enterprise", "provider": "stripe" },
+    { "label": "Choose Enterprise annual", "href": "/pricing/", "primary": false, "action": "checkout", "product": "enterprise-yearly", "provider": "stripe" }
   ],
   "sections": [
     {
@@ -60,70 +34,72 @@
       "title": "Plans",
       "table": {
         "caption": "Plan allowances side by side",
-        "columns": ["", "Free", "Studio", "Team", "Agency", "Enterprise"],
+        "columns": ["", "Free", "Pro", "Studio", "Agency", "Enterprise"],
         "rows": [
-          { "cells": ["Saved license records", "None", "50", "200", "1,000", "3,000"] },
-          { "cells": ["PDF exports a month", "—", "50", "200", "1,000", "3,000"] },
-          { "cells": ["Member seats", "—", "—", "5", "20", "60"] },
-          { "cells": ["Recheck alerts", "—", "Included", "Included", "Included", "Included"] },
-          { "cells": ["Monthly price", "$0", "$12", "$24", "$100", "$300"] },
-          { "cells": ["Annual billing", "—", "$120 a year ($10/mo)", "$240 a year ($20/mo)", "$999 a year ($83.25/mo)", "$2,999 a year ($249.92/mo)"] }
+          { "cells": ["Saved license records", "3 on this device", "20 a month, in the cloud", "50 a month, shared library", "1,000 a month, shared library", "3,000 a month, shared library"] },
+          { "cells": ["PDF audit pack export", "Two sample downloads", "20 a month", "50 a month", "1,000 a month", "3,000 a month"] },
+          { "cells": ["Recheck reminders", "—", "Email before expiry", "Email before expiry", "Email before expiry", "Email before expiry"] },
+          { "cells": ["Member seats", "1", "1", "5", "20", "60"] },
+          { "cells": ["Custom check-list templates", "—", "—", "Included", "Included", "Included"] },
+          { "cells": ["Excel batch recheck export", "—", "—", "Included", "Included", "Included"] },
+          { "cells": ["Monthly price", "$0", "$5", "$12", "$100", "$300"] },
+          { "cells": ["Annual billing", "—", "$48 a year ($4/mo)", "$108 a year ($9/mo)", "$999 a year ($83.25/mo)", "$2,999 a year ($249.92/mo)"] }
         ]
       },
       "body": "",
       "items": [
         {
           "title": "Free",
-          "body": "Use the full checker on the home page. No account, no saved records."
+          "body": "Run the full checker on the home page — no account, no sign-in. Up to 3 records stay on this device, and two sample downloads show what a delivered audit pack looks like."
+        },
+        {
+          "title": "Pro",
+          "body": "For a seller delivering a few orders a month: records saved in the cloud for the life of the plan, the PDF audit pack export with clause citations, and a recheck reminder by email before each license expires. $5 a month."
+        },
+        {
+          "title": "Pro annual",
+          "body": "The same records, exports and reminders on one yearly charge: $48 a year — $4 a month, save 20% versus monthly."
         },
         {
           "title": "Studio",
-          "body": "For a freelancer keeping one client list tidy: 50 saved license records, recheck alerts, 50 PDF exports a month. $12 a month."
+          "body": "For delivery teams and shop reviewers: everything in Pro plus a shared record library for 5 seats, custom check-list templates, and the Excel batch recheck export. $12 a month."
         },
         {
           "title": "Studio annual",
-          "body": "One charge covers the year: the next falls on the same date twelve months on, so nothing renews mid-project. $120 a year — $10 a month, save 17%."
-        },
-        {
-          "title": "Team",
-          "body": "Share one studio library across 5 member seats. Save up to 200 license records, get recheck alerts and export up to 200 PDFs a month. $24 a month."
-        },
-        {
-          "title": "Team annual",
-          "body": "One invoice covers the whole studio for the year — a single receipt for every seat, filed once instead of twelve times. $240 a year — $20 a month, save 17%."
+          "body": "The whole team on one yearly invoice: $108 a year — $9 a month, save 25% versus monthly."
         },
         {
           "title": "Agency",
-          "body": "For client handoffs, export up to 1,000 PDFs a month. Agency includes 20 member seats and recheck alerts for up to 1,000 saved license records. $100 a month."
+          "body": "For a 20-seat agency delivering client work: everything in Studio at twenty times the allowances — 1,000 saved records, 1,000 PDF audit packs and Excel batch exports a month, the shared record library and custom check-list templates. $100 a month."
         },
         {
           "title": "Agency annual",
-          "body": "The whole year on one invoice: the monthly plan's full allowances — records, seats, exports — billed once. $999 a year — $83.25 a month, save 17%."
+          "body": "The same 20-seat entitlements on one yearly invoice: $999 a year — $83.25 a month, save 17% versus monthly."
         },
         {
           "title": "Enterprise",
-          "body": "Track up to 3,000 license records across departments with recheck alerts. Your company gets 60 member seats and 3,000 PDF exports a month. $300 a month."
+          "body": "For a 60-seat team or franchise network: everything in Studio at sixty times the allowances — 3,000 saved records, 3,000 PDF audit packs and Excel batch exports a month, the shared library and templates included. $300 a month."
         },
         {
           "title": "Enterprise annual",
-          "body": "The same limits as the monthly plan: switching to annual billing changes nothing about your records, seats or exports. $2,999 a year — $249.92 a month, save 17%."
+          "body": "The same 60-seat entitlements on one yearly invoice: $2,999 a year — $249.92 a month, save 17% versus monthly."
         }
       ]
     },
     {
       "id": "studio-intro",
-      "title": "First month offer",
-      "body": "New customers get the first-month offer on the Studio plan: the intro price covers the first month, and the regular monthly price starts with the second. It applies once, to the first subscription only."
+      "title": "What the paid plans add",
+      "body": "The free checker answers the same question the paid plans answer — what a delivered image may be used for. Pro keeps the answer: records saved in the cloud instead of on one device, a PDF audit pack you can hand to a client, and an email before a license you rely on expires. Studio adds the people around the answer: a shared library for five seats, your own check-list templates, and the batch export that turns a quarter of rechecks into one spreadsheet."
     }
   ],
   "faq": [
     {
       "question": "Can I cancel any time?",
-      "answer": "Yes. Open the [billing portal](/api/pay/portal) — the Manage subscription link on this page and in the site footer — to cancel, and cancelling stops the next renewal and keeps your plan to the end of the period already paid for. The first-month offer is charged once and does not recur at that price."
+      "answer": "Yes. Open the [billing portal](/api/pay/portal) — the Manage subscription link on this page and in the site footer — to cancel, and cancelling stops the next renewal and keeps your plan to the end of the period already paid for."
     },
     {
       "question": "What happens to my saved records when I cancel?",
-      "answer": "They stay readable until the paid period ends. After that, the plan returns to the free checker, which does not store records."
+      "answer": "They stay readable until the paid period ends. After that, the plan returns to the free checker, which keeps up to 3 records on your device and stores nothing in the cloud."
     },
     {
       "question": "Do you offer refunds?",

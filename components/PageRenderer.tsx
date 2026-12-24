@@ -11,8 +11,30 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+import { uiStringsFor } from "../lib/ui-strings";
+const recovery = uiStringsFor("en");
+const CHUNK_RELOAD_SCRIPT = `(function(){
+ var key='shipsite-chunk-reload:'+location.pathname, touched=false, failed;
+ ['pointerdown','click','keydown','submit','input','change','paste','drop'].forEach(function(name){
+   addEventListener(name,function(){touched=true},true);
+ });
+ function recover(asset){
+   if(!touched){try{if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');location.reload();return}}catch(e){}}
+   if(asset)failed=asset;
+   if(!document.body){document.addEventListener('DOMContentLoaded',function(){recover(asset)},{once:true});return}
+   if(document.getElementById('chunk-notice'))return;
+   var msg=document.createElement('p'),retry=document.createElement('button');
+   msg.id='chunk-notice';msg.setAttribute('role','alert');msg.textContent=${JSON.stringify(recovery.chunkError)};
+   retry.type='button';retry.className='quiet-action';retry.textContent=${JSON.stringify(recovery.retry)};
+   retry.onclick=function(){
+     msg.remove();if(failed){var next=failed.cloneNode(true);failed.replaceWith(next);failed=null}
+     else {var action=document.querySelector('[data-jtbd-action]');if(action)action.focus()}
+   };
+   msg.append(' ',retry);(document.querySelector('[data-capability]')||document.body).prepend(msg);
+ }
+ addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='SCRIPT'||t.tagName==='LINK')&&String(t.src||t.href||'').includes('/_next/static/'))recover(t)},true);
+ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&(r.name==='ChunkLoadError'||/ChunkLoadError|Loading chunk .+ failed/.test(String(r.message||r))))recover()});
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

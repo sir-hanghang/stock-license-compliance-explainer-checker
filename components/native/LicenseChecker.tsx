@@ -184,11 +184,11 @@ export default function LicenseChecker({
 
   const offer: PaywallOffer | null = payReady
     ? {
-        id: "result-studio-record",
-        tierId: "studio",
+        id: "result-pro-record",
+        tierId: "pro",
         button: s.tool.offerButton,
         terms: s.tool.offerTerms,
-        href: "/api/pay/checkout?plan=studio",
+        href: "/api/pay/checkout?plan=pro",
       }
     : null;
 
@@ -335,13 +335,13 @@ export default function LicenseChecker({
           <p className="reset-line">
             <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
           </p>
-          <p className="example-line">
-            <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
-              {s.tool.exampleLabel}
-            </button>
-          </p>
-          <p className="example-credit" data-shipsite-example-credit>{example.credit}</p>
         </details>
+        <p className="example-line">
+          <button type="button" className="quiet-action" data-shipsite-example data-shipsite-sample="true" onClick={loadExample}>
+            {s.tool.exampleLabel}
+          </button>
+        </p>
+        <p className="example-credit" data-shipsite-example-credit>{example.credit}</p>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
       <div className="permit-result" aria-live="polite">

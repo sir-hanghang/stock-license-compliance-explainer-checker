@@ -99,6 +99,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <div className="container">
+          <article>
           <div className="title-band">
             <h1>{content.h1}</h1>
           </div>
@@ -139,6 +140,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               </section>
             ),
           )}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

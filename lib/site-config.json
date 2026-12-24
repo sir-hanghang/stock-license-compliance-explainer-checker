@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Stock License Compliance Explainer Checker",
-      "description": "Plans for Stock License Compliance Explainer Checker: a free checker, saved license records with Studio, and team seats with Team. Monthly or annual billing.",
+      "description": "Plans for Stock License Compliance Explainer Checker: a free checker, cloud-saved records and PDF audit packs on Pro, and a shared team library on Studio. Monthly or annual billing.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -350,22 +350,22 @@
   ],
   "navMore": [],
   "design": {
-    "background": "#0f231c",
-    "surface": "#f4f6f1",
-    "text": "#1c2b24",
-    "accent": "#33b87e",
+    "background": "#ffbccc",
+    "surface": "#ffffff",
+    "text": "#321321",
+    "accent": "#970037",
     "font": "DM Sans, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "Permit desk: a dark committed ground; each page's working ob",
+    "layoutArchetype": "White license sheet centred on a pink field",
     "navigationModel": "One header row: brand left, four links grouped centre-left,",
     "heroComposition": "One compact serif title line, then the pale permit-card tool",
     "radiusFamily": "Permit-card rounding: cards 16px, fields and inner controls",
     "buttonGeometry": "One filled pill (accent) as the only solid button; secondary",
-    "surfaceTreatment": "One pale card tone on the dark ground; depth only on the too",
-    "backgroundTexture": "None: the dark pine field is flat; the ground's character co",
+    "surfaceTreatment": "Flat white receipt on pink",
+    "backgroundTexture": "Flat pink field",
     "dataDisplay": "Verdict word first, set in its verdict colour with a 3px sta",
-    "iconLanguage": "One motif only: the stamp ring, used in the logo, the monogr",
+    "iconLanguage": "Crop corners isolate the clause, as in the brand mark",
     "sectionSequence": [
       "tool-title",
       "tool-card",
@@ -388,27 +388,22 @@
     "contentMeasure": 80,
     "maxWidth": 1120,
     "colors": {
-      "background": "#0f231c",
-      "surface": "#f4f6f1",
-      "text": "#1c2b24",
-      "accent": "#33b87e",
-      "secondary": "#a93528",
-      "gradient": {
-        "angle": 150,
-        "from": "#133528",
-        "to": "#1a5039"
-      },
-      "font": "'Public Sans',system-ui,sans-serif",
-      "headingFont": "'Newsreader',Georgia,serif"
+      "background": "#ffbccc",
+      "surface": "#ffffff",
+      "text": "#321321",
+      "accent": "#970037",
+      "secondary": "#855763",
+      "font": "'DM Sans',system-ui,sans-serif",
+      "headingFont": "'Petrona',Georgia,serif"
     },
     "variantDefaults": {
       "hero": "one compact serif line, tool's title only",
       "cards": "pale surface cards, verdict or heading first, no icon tiles",
       "faq": "collapsed questions on the pale ground",
-      "input": "White fill, 1.5px #C6CFC2 edge, 10px radius, 17px text; focu",
-      "primary": "Solid pill in #33B87E, dark #06231A label, min-height 48px;",
-      "secondary": "Underlined text link in #1C2B24, min 24px tap target, no fil",
-      "select": "Same family as the input: white fill, 1.5px #C6CFC2 edge, ap",
+      "input": "White fill, 1.5px #bb8998 edge, 10px radius, 17px text; focu",
+      "primary": "Solid pill in #970037, dark #ffffff label, min-height 48px;",
+      "secondary": "Underlined text link in #321321, min 24px tap target, no fil",
+      "select": "Same family as the input: white fill, 1.5px #bb8998 edge, ap",
       "slider": "No slider in this tool; if one is ever added: 6px track in #",
       "upload": "No file input in this tool; if one is ever added: bordered d"
     },
@@ -1200,7 +1195,7 @@
   },
   "demandSelectionHash": "821488d6841b6d51724989c026df7f4e0b9738fd46f3dc296d30b9e5775ed045",
   "assetPlan": [],
-  "recipeCss": ":root{--background:#0F231C;--surface:#F4F6F1;--surface-alt:#E6EBE2;--text:#1C2B24;--text-on-dark:#E9EFE7;--accent:#33B87E;--on-accent:#06231A;--secondary:#A93528;--amber:#8A6210;--line:#C6CFC2;--radius:10px;--radius-card:16px;} html{background:var(--background);} body{color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3,.ss-hero-head h1{font-family:'Newsreader',Georgia,serif;font-weight:600;color:var(--text);} .ss-header,.ss-footer{color:var(--text-on-dark);} .ss-header a,.ss-footer a{color:var(--text-on-dark);} .ss-tool{background:var(--surface);border-radius:var(--radius-card);box-shadow:0 12px 32px rgba(6,20,15,.35);} .ss-field-control,.ss-field-input,select,textarea,input{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);color:var(--text);} .ss-field-control:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:999px;font-weight:700;min-height:48px;} .ss-primary:hover{background:#2AA66F;} .ss-primary:active{background:#248F5F;} .ss-primary[aria-disabled='true']{opacity:.45;} .ss-secondary{background:transparent;color:var(--text);text-decoration:underline;min-height:44px;} .verdict{border:3px solid currentColor;border-radius:var(--radius);padding:.2em .6em;display:inline-block;} .verdict[data-call='proceed']{color:#0E7A4A;} .verdict[data-call='replace']{color:var(--secondary);} .verdict[data-call='verify']{color:var(--amber);} .citation{font-size:.875rem;color:#3D5147;} a{color:#0E6B48;} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
+  "recipeCss": ":root{--background:#ffbccc;--surface:#ffffff;--surface-alt:#E6EBE2;--text:#321321;--text-on-dark:#321321;--accent:#970037;--on-accent:#ffffff;--secondary:#855763;--amber:#8A6210;--line:#bb8998;--radius:10px;--radius-card:16px;} html{background:var(--background);} body{color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3,.ss-hero-head h1{font-family:'Petrona',Georgia,serif;font-weight:600;color:var(--text);} .ss-header,.ss-footer{color:var(--text-on-dark);} .ss-header a,.ss-footer a{color:var(--text-on-dark);} .ss-tool{background:var(--surface);border-radius:var(--radius-card);} .ss-field-control,.ss-field-input,select,textarea,input{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);color:var(--text);} .ss-field-control:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:999px;font-weight:700;min-height:48px;} .ss-primary:hover{background:#77002c;} .ss-primary:active{background:#54001e;} .ss-primary[aria-disabled='true']{opacity:.45;} .ss-secondary{background:transparent;color:var(--text);text-decoration:underline;min-height:44px;} .verdict{border:3px solid currentColor;border-radius:var(--radius);padding:.2em .6em;display:inline-block;} .verdict[data-call='proceed']{color:#0E7A4A;} .verdict[data-call='replace']{color:var(--secondary);} .verdict[data-call='verify']{color:var(--amber);} .citation{font-size:.875rem;color:#533745;} a{color:#970037;} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -1211,8 +1206,8 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Petrona:wght@400;500;600;700&display=swap"
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",

@@ -36,6 +36,23 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
   const strings = uiStringsFor(config.language);
   const account = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [guidesOpen, setGuidesOpen] = useState(false);
+
+  // The Guides menu closes on any outside press or Escape; the button's own
+  // press stops propagation so it can still toggle.
+  useEffect(() => {
+    if (!guidesOpen) return;
+    const close = () => setGuidesOpen(false);
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGuidesOpen(false);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", key);
+    };
+  }, [guidesOpen]);
 
   return (
     <header className="site-header">
@@ -51,11 +68,39 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
           <span className="brand-name">{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={strings.chrome.navPrimary}>
-          {config.nav.map((link) => (
+          {config.nav.slice(0, 3).map((link) => (
             <a key={link.href} href={link.href} aria-current={isCurrent(path, link.href) ? "page" : undefined}>
               {link.label}
             </a>
           ))}
+          {config.nav.length > 3 ? (
+            <div className={guidesOpen ? "nav-guides open" : "nav-guides"}>
+              <button
+                type="button"
+                className="nav-guides-button"
+                aria-expanded={guidesOpen}
+                aria-haspopup="true"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setGuidesOpen((open) => !open);
+                }}
+              >
+                {strings.chrome.guides}
+              </button>
+              <div className="nav-guides-panel" hidden={!guidesOpen}>
+                {config.nav.slice(3).map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isCurrent(path, link.href) ? "page" : undefined}
+                    onClick={() => setGuidesOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </nav>
         <div className="desktop-account"><AccountArea /></div>
         <button
