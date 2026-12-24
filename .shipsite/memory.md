@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-24 · 模板转售的“Proceed”不能解释为允许买家提取照片；结论旁要核对扩展许可收据与适用条款。 — why: 合并选项不能区分增强许可和扩展许可，检查器也看不到买家文件图层。 (from run_aabba235-5da-design)
 
 ## Product decisions
 - 2026-12-16 · 每个卖出的付费承诺 = 一项履约条目，写上成本和目标日期，毛利不为负；先核实能交付再上新付费承诺；不编评价/用户数/退款承诺，倒计时真实到期，免费层零成本。 — why: 转化检查第 5 步的底线要求（owner 原话：每个卖出的承诺记成一项履约，写上成本和目标日期，毛利不亏损）。 (from dijiang:turn_09acd6c3574f47659f8e)
