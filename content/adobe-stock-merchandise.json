@@ -1,0 +1,86 @@
+{
+  "title": "Adobe Stock License for Merchandise",
+  "description": "Check an Adobe Stock license for merchandise. See when a product needs an extended license and what to confirm before production.",
+  "h1": "Adobe Stock license for merchandise",
+  "heroText": "Check your Adobe Stock license for merchandise online, free and without an account. If the image is what makes customers buy the product, verify that your order grants the relevant resale rights before sending it to production.",
+  "ctas": [
+    {
+      "label": "Check merchandise use",
+      "href": "/adobe-stock-license-for-merchandise/#checker",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "product-value",
+      "title": "What buyers pay for",
+      "body": "[Adobe Stock's license comparison](https://stock.adobe.com/license-terms) distinguishes how many copies you make from whether the asset supplies the primary value of a product for resale or distribution.",
+      "items": [
+        {
+          "title": "Image as the main draw",
+          "body": "A mug sold for the illustration printed on it is Adobe's kind of primary-value example. A small print run does not make that use permissible under a standard license."
+        },
+        {
+          "title": "Image as supporting material",
+          "body": "A photo illustrating one passage in a textbook can be different: Adobe lists uses like this under Standard when the asset is not the primary value and reproduction stays within the stated limit."
+        }
+      ]
+    },
+    {
+      "id": "check-order",
+      "title": "Read the actual order",
+      "body": "An enhanced license raises the reproduction allowance but keeps the primary-value resale restriction. An extended license adds the relevant resale right, subject to the [Adobe Stock terms](https://stock.adobe.com/license-terms).",
+      "steps": [
+        {
+          "title": "Describe the product",
+          "body": "For example, enter a non-editorial photo that will be the main design on a shirt for sale. Use the license named on the receipt, rather than the name of your subscription."
+        },
+        {
+          "title": "Resolve an uncertain tier",
+          "body": "If your result groups Enhanced and Extended, check which one the receipt actually names before printing. A conditional proceed result does not settle that distinction. See [how the checker works](/methodology/)."
+        }
+      ]
+    },
+    {
+      "id": "digital-delivery",
+      "title": "Check buyer access separately",
+      "body": "The [Adobe Stock terms](https://stock.adobe.com/license-terms) prohibit stand-alone distribution even under Extended. A right to print merchandise does not by itself grant a right to pass the source image to buyers.",
+      "items": [
+        {
+          "title": "Editable invitations",
+          "body": "For template resale, use a photo placeholder if you cannot confirm that the buyer may receive the extractable image. If you want to include it, seek written permission covering that delivery."
+        },
+        {
+          "title": "Inspect the delivery file",
+          "body": "Open the exported package as a buyer. Check whether the image is separately selectable or bundled as a separate file. The checker reads your inputs; it does not inspect layers."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Adobe Express always give me the same rights as an Adobe Stock order?",
+      "answer": "No. Some assets in Adobe Express have a Limited License with its own restrictions for merchandise and template files. Check the asset's license under [Adobe's Express terms summary](https://stock.adobe.com/license-terms)."
+    },
+    {
+      "question": "Can I sell shirts with an Adobe Stock editorial photo?",
+      "answer": "No. Adobe's [editorial-use rules](https://stock.adobe.com/license-terms) exclude merchandise. Choose a non-editorial asset and check its license for the proposed product."
+    },
+    {
+      "question": "Does this result also cover the ads for my product?",
+      "answer": "Check the ads separately. The artwork printed on the product and the image in a paid placement are different uses. Use the [social media ad license check](/adobe-stock-license-social-media-ads/) for that placement."
+    },
+    {
+      "question": "Where can I check a different stock provider?",
+      "answer": "Start with the [free license checker](/) and use the license for the provider that supplied the asset. A similarly named Adobe tier does not tell you what another provider grants."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stock License Compliance Explainer Checker",
+    "url": "https://stocklicensecomplianceexplainerchecker.com/adobe-stock-license-for-merchandise/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser"
+  }
+}

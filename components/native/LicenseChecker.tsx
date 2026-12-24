@@ -127,15 +127,26 @@ function Field({ id, value, label, options, onChange }: {
 
 export type CheckerPreset = Partial<Record<SelectField, string>> & { notes?: string };
 
+// A landing variant can carry its own worked example: the values the example
+// button loads and the words it shows. The default stays the home page's
+// iStock merchandise scenario.
+export type CheckerExample = {
+  values: Pick<Record<SelectField, string>, "provider" | "license" | "editorial" | "planned-use">;
+  notes: string;
+  credit: string;
+};
+
 export default function LicenseChecker({
   strings: s,
   preset,
   socialAds = false,
+  example: passedExample,
 }: {
   strings: UiStrings;
   // A landing variant pre-fills the four answers for its own case; the
   // visitor can still change every field. The home page passes nothing.
   preset?: CheckerPreset;
+  example?: CheckerExample;
   socialAds?: boolean;
 }) {
   const [values, setValues] = useState(() =>
@@ -228,17 +239,20 @@ export default function LicenseChecker({
   }
 
   // The example check: one control that fills every input with a real, common
-  // scenario (an iStock standard-license image printed on merchandise) and
-  // runs it, so a first-time visitor sees a verdict land before composing
-  // their own case.
+  // scenario and runs it, so a first-time visitor sees a verdict land before
+  // composing their own case. A landing variant passes its own scenario; the
+  // default stays the home page's iStock merchandise example.
+  const example: CheckerExample = passedExample ?? {
+    values: { provider: "istock", license: "standard", editorial: "no", "planned-use": "merchandise" },
+    notes: s.tool.exampleNotes,
+    credit: s.tool.exampleCredit,
+  };
+
   function loadExample() {
     if (working) return;
     setValues({
-      provider: "istock",
-      license: "standard",
-      editorial: "no",
-      "planned-use": "merchandise",
-      notes: s.tool.exampleNotes,
+      ...example.values,
+      notes: example.notes,
     });
     track("task_start", { tool: "license-check", example: true });
     setPhase("working");
@@ -326,7 +340,7 @@ export default function LicenseChecker({
               {s.tool.exampleLabel}
             </button>
           </p>
-          <p className="example-credit" data-shipsite-example-credit>{s.tool.exampleCredit}</p>
+          <p className="example-credit" data-shipsite-example-credit>{example.credit}</p>
         </details>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>

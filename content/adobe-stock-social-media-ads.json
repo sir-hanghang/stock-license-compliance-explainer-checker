@@ -1,0 +1,132 @@
+{
+  "title": "Adobe Stock License for Social Media Ads | Free Check",
+  "description": "Check your Adobe Stock license for social media ads. See what to verify for your placement, asset and campaign before you publish.",
+  "h1": "Adobe Stock License for Social Media Ads",
+  "heroText": "An Adobe Stock license for social media ads can cover commercial use of stock photos, but the asset and placement matter. Check your planned use for free, without signing up.",
+  "ctas": [
+    {
+      "label": "Check my ad use",
+      "href": "/adobe-stock-license-social-media-ads/#checker",
+      "primary": true
+    },
+    {
+      "label": "Read how checks work",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "checker",
+      "title": "Try a campaign example",
+      "body": "Say a bakery wants to boost a finished spring-sale graphic with an embedded photo. The photo is not marked editorial, but the designer only has the exported graphic and cannot confirm the license.",
+      "steps": [
+        {
+          "title": "Describe the use",
+          "body": "Use Adobe Stock and social media advertising for the example. Leave the license unknown rather than treating the export as proof of purchase."
+        },
+        {
+          "title": "Follow the verify result",
+          "body": "Find the asset ID in the project notes and match it against [Adobe Stock License History](https://stock.adobe.com/Dashboard/LicenseHistory) in the purchasing account. If the buyer was a contractor, ask for the record before approving the creative."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "Check each placement",
+      "body": "Adobe distinguishes ordinary social posting from mobile advertising in its [license summary](https://stock.adobe.com/license-terms) (read December 24, 2026). Check the distribution plan, not just the channel name.",
+      "items": [
+        {
+          "title": "Ordinary social post",
+          "body": "Adobe lists no view limit for posting a standard license asset on a social media site."
+        },
+        {
+          "title": "Mobile advertising",
+          "body": "Adobe lists mobile advertising under Standard when expected viewers number fewer than 500,000. At 500,000 or more, check the terms before launch; Enhanced removes the Standard copy and viewer restriction."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Hand off client work",
+      "body": "For an agency delivering a campaign, [Adobe's Standard license summary](https://stock.adobe.com/license-terms#standardLicenses) allows transfer to a client, but not to multiple clients without separate licenses. Record who holds the license before reusing the same creative for a second client.",
+      "items": [
+        {
+          "title": "Deliver the finished ad",
+          "body": "Keep the stand-alone stock file out of the delivery folder. Hand over the finished creative separately from your source library."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Check your campaign",
+      "body": "[Check my campaign](/adobe-stock-license-social-media-ads/#checker)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use an editorial photo if I credit Adobe Stock?",
+      "answer": "No. A credit does not authorize an ad using an asset marked editorial use only. Adobe requires prior written consent from the copyright owner and any additional permissions needed for that commercial use."
+    },
+    {
+      "question": "Does this guidance cover assets licensed through an enterprise agreement?",
+      "answer": "Not necessarily. Adobe directs enterprise agreement customers to its [enterprise licensing terms](https://www.adobe.com/legal/terms/enterprise-licensing.html). Have the account administrator check the agreement tied to the asset."
+    },
+    {
+      "question": "What if the ad also includes a stock music track?",
+      "answer": "Check the track separately. Adobe lists audio under its own license terms; the result for a photo does not apply to the soundtrack."
+    },
+    {
+      "question": "Who runs the checker?",
+      "answer": "[About the site](/about/): it is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stock License Compliance Explainer Checker",
+        "url": "https://stocklicensecomplianceexplainerchecker.com/adobe-stock-license-social-media-ads/",
+        "applicationCategory": "BusinessApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use an editorial photo if I credit Adobe Stock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A credit does not authorize an ad using an asset marked editorial use only. Adobe requires prior written consent from the copyright owner and any additional permissions needed for that commercial use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this guidance cover assets licensed through an enterprise agreement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. Adobe directs enterprise agreement customers to its enterprise licensing terms. Have the account administrator check the agreement tied to the asset."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the ad also includes a stock music track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the track separately. Adobe lists audio under its own license terms; the result for a photo does not apply to the soundtrack."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs the checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About the site: it is an independent site run by its owner."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

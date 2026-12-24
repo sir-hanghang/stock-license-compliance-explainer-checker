@@ -1,0 +1,86 @@
+{
+  "title": "iStock License for Client Website Use",
+  "description": "Check an iStock license for client website use. Review who can publish the image, what changes at handoff and when to verify the receipt.",
+  "h1": "iStock license for client websites",
+  "heroText": "Checking an iStock license for client website use is free and needs no account. Start with the image terms and the planned handoff to get a conditional result with the relevant clause and next step.",
+  "ctas": [
+    {
+      "label": "Check client website use",
+      "href": "/istock-license-client-website/#checker",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "purchase-for-client",
+      "title": "Who can use it?",
+      "body": "Under section 4 of the [iStock Content License Agreement](https://www.istockphoto.com/legal/license-agreement), a client can use content you buy on its behalf if you have full legal authority to bind it to the agreement.",
+      "items": [
+        {
+          "title": "Freelancer buying for a client",
+          "body": "Record whose project the purchase covers and retain the order with the asset ID. A line on your invoice for photography is not a substitute for the provider's purchase record."
+        },
+        {
+          "title": "Client buying directly",
+          "body": "Have the client keep its order confirmation and document who will handle the image in production. The party paying your design invoice need not be the party who licensed the image."
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Plan the file handoff",
+      "body": "Separate what goes live from what you leave in the project folder. Section 5 of the [iStock agreement](https://www.istockphoto.com/legal/license-agreement) applies seat restrictions to the raw file rather than the finished project.",
+      "steps": [
+        {
+          "title": "List the files",
+          "body": "Write down what the site publishes and what the client receives privately. Include the media library, source design and shared drive if they contain the original asset."
+        },
+        {
+          "title": "Check access after launch",
+          "body": "Identify who can open and reuse the raw file, including a maintenance agency. Check the purchase type: a multi-seat extended license for credit purchases and a multi-user subscription are separate arrangements."
+        }
+      ]
+    },
+    {
+      "id": "worked-check",
+      "title": "Example: inherited homepage image",
+      "body": "Suppose a client asks you to reuse a non-editorial image from an older site's media library. You know it came from iStock but don't have the purchase record.",
+      "items": [
+        {
+          "title": "What to check next",
+          "body": "Treat the license as unknown and verify the order before publishing. Matching a filename or photo ID to a listing identifies the image, not the rights acquired by the client."
+        },
+        {
+          "title": "If the result is unclear",
+          "body": "See [how the checker handles missing details](/methodology/). To ask about a clause that appears to be matched incorrectly, use the [correction form](/contact/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use an editorial iStock image on a sales page if I add a credit?",
+      "answer": "No. A credit does not convert an editorial image into a promotional asset. Check the [iStock agreement's restricted uses and attribution provisions](https://www.istockphoto.com/legal/license-agreement) and choose a different image for a sales page."
+    },
+    {
+      "question": "Does the client own the image after launch?",
+      "answer": "No. A right to use licensed content is not ownership of it. Section 7 of the [iStock agreement](https://www.istockphoto.com/legal/license-agreement) reserves ownership to iStock or its suppliers."
+    },
+    {
+      "question": "Can a printer reuse the file for a different project?",
+      "answer": "No. Section 4 of the [iStock agreement](https://www.istockphoto.com/legal/license-agreement) limits subcontractor use to production or distribution for the project or end use in question."
+    },
+    {
+      "question": "What if iStock withdraws the image?",
+      "answer": "Read the withdrawal notice before replacing or keeping any copies. Section 8 of the [iStock agreement](https://www.istockphoto.com/legal/license-agreement) describes when iStock may require you and your client to stop using and delete the asset."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stock License Compliance Explainer Checker",
+    "url": "https://stocklicensecomplianceexplainerchecker.com/istock-license-client-website/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser"
+  }
+}
