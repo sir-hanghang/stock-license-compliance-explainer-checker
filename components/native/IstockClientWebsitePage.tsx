@@ -12,12 +12,12 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
 
-const PRESET: CheckerPreset = {
+const PRESET = {
   provider: "istock",
   license: "standard",
   editorial: "no",
   "planned-use": "company-website",
-};
+} satisfies CheckerPreset;
 
 export default function IstocClientWebsitePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
@@ -72,7 +72,15 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
           <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
               <h2 id="commercial-use">{checker.title}</h2>
-              <LicenseChecker strings={strings} preset={PRESET} />
+              <LicenseChecker
+                strings={strings}
+                preset={PRESET}
+                example={{
+                  values: PRESET,
+                  notes: "Use an iStock photo as the banner on my café client’s homepage.",
+                  credit: "Example: an iStock photo for a café client’s homepage.",
+                }}
+              />
               <div className="prose">
                 <Markdown text={checker.body} />
               </div>

@@ -33,7 +33,16 @@ export default function AdobeStockSocialMediaAdsPage({ content, config }: Native
             <div className="container">
               <h2>{checker.title}</h2>
               {checker.body && <Markdown text={checker.body} />}
-              <LicenseChecker strings={strings} preset={PRESET} socialAds />
+              <LicenseChecker
+                strings={strings}
+                preset={PRESET}
+                socialAds
+                example={{
+                  values: { provider: "adobe-stock", license: "standard", editorial: "no", "planned-use": "digital-ads" },
+                  notes: strings.tool.socialAdsExampleNotes,
+                  credit: strings.tool.socialAdsExampleCredit,
+                }}
+              />
             </div>
           </section>
         )}
