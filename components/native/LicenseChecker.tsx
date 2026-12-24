@@ -32,7 +32,7 @@ const LICENSE_OPTIONS = [
   { value: "standard", label: "Standard / royalty-free" },
   { value: "enhanced", label: "Enhanced / extended" },
   { value: "editorial-only", label: "Editorial-only" },
-  { value: "free", label: "Free (Unsplash / Pexels)" },
+  { value: "free", label: "Free license (Unsplash/Pexels style)" },
   { value: "subscription", label: "Subscription (standard)" },
 ];
 const EDITORIAL_OPTIONS = [
@@ -40,12 +40,12 @@ const EDITORIAL_OPTIONS = [
   { value: "yes", label: "Yes" },
 ];
 const USE_OPTIONS = [
-  { value: "blog", label: "Blog / editorial" },
+  { value: "blog", label: "Blog / editorial article" },
   { value: "social-media", label: "Social media post" },
-  { value: "company-website", label: "Website / marketing" },
-  { value: "digital-ads", label: "Paid digital ads" },
+  { value: "company-website", label: "Company website / marketing" },
+  { value: "digital-ads", label: "Paid advertising (digital)" },
   { value: "print-ads", label: "Print advertising" },
-  { value: "merchandise", label: "Merchandise for resale" },
+  { value: "merchandise", label: "Merchandise / product for resale" },
   { value: "logo-use", label: "Logo or trademark use" },
   { value: "template-resale", label: "Template for resale" },
 ];
@@ -184,11 +184,11 @@ export default function LicenseChecker({
 
   const offer: PaywallOffer | null = payReady
     ? {
-        id: "result-pro-record",
-        tierId: "pro",
+        id: "result-studio-record",
+        tierId: "studio",
         button: s.tool.offerButton,
         terms: s.tool.offerTerms,
-        href: "/api/pay/checkout?plan=pro",
+        href: "/api/pay/checkout?plan=studio",
       }
     : null;
 
@@ -321,6 +321,12 @@ export default function LicenseChecker({
           {working ? s.tool.primaryWorking : ready ? s.tool.primaryReady : s.tool.primaryNotReady}
         </button>
         <p className="free-line">{s.tool.freeLine}</p>
+        <p className="example-line">
+          <button type="button" className="quiet-action" data-shipsite-example onClick={loadExample}>
+            {s.tool.exampleLabel}
+          </button>
+        </p>
+        <p className="example-credit" data-shipsite-example-credit>{example.credit}</p>
         <details className="notes-fold more-options">
           <summary>{s.tool.moreOptions}</summary>
           <label className="notes-label" htmlFor="check-notes">{s.tool.notesToggle}</label>
@@ -336,12 +342,6 @@ export default function LicenseChecker({
             <button type="button" className="quiet-action" onClick={reset}>{s.tool.reset}</button>
           </p>
         </details>
-        <p className="example-line">
-          <button type="button" className="quiet-action" data-shipsite-example data-shipsite-sample="true" onClick={loadExample}>
-            {s.tool.exampleLabel}
-          </button>
-        </p>
-        <p className="example-credit" data-shipsite-example-credit>{example.credit}</p>
         {phase === "failed" ? <p role="alert">{s.tool.errorGeneric}</p> : null}
       </form>
       <div className="permit-result" aria-live="polite">

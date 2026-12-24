@@ -191,9 +191,8 @@ export async function handleAuth(request, env, segments, method) {
 
 export function baseTier(tierId) {
   if (tierId === "studio-annual") return "studio";
+  if (tierId === "team-annual") return "team";
   if (tierId === "pro-annual") return "pro";
-  if (tierId === "agency-annual") return "agency";
-  if (tierId === "enterprise-annual") return "enterprise";
   return tierId;
 }
 

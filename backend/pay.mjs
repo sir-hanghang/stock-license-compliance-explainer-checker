@@ -24,23 +24,21 @@ import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
   // The pricing contract (plan pricing.md): Free runs the full check with no
-  // account and no records; Pro keeps 20 records with recheck alerts and 20
-  // PDF exports a month; Studio keeps 50 of each and a shared library across
-  // 5 member seats. The annual twins carry the same entitlements for one
-  // yearly payment.
+  // account and no records; Studio keeps 50 records with recheck alerts and 50
+  // PDF exports a month; Team keeps 200 records across 5 member seats. The
+  // annual twins carry the same entitlements for one yearly payment.
   free: { limits: { saved_records: 0, pdf_exports_per_month: 0 } },
-  pro: { limits: { saved_records: 20, recheck_alerts: true, pdf_exports_per_month: 20, seats: 1 } },
-  "pro-annual": { limits: { saved_records: 20, recheck_alerts: true, pdf_exports_per_month: 20, seats: 1 } },
-  studio: { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 5, check_list_templates: true, excel_batch_export: true } },
-  "studio-annual": { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 5, check_list_templates: true, excel_batch_export: true } },
-  // The owner's two added tiers (orq_r19pc9yjxd, priced beyond the written
-  // contract): Agency for a 20-seat agency at $100/mo or $999/yr, Enterprise
-  // for 60 seats at $300/mo or $2,999/yr. Same entitlements on the annual
-  // twins; no intro offer.
-  agency: { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20, check_list_templates: true, excel_batch_export: true } },
-  "agency-annual": { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20, check_list_templates: true, excel_batch_export: true } },
-  enterprise: { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60, check_list_templates: true, excel_batch_export: true } },
-  "enterprise-annual": { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60, check_list_templates: true, excel_batch_export: true } },
+  studio: { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
+  "studio-annual": { limits: { saved_records: 50, recheck_alerts: true, pdf_exports_per_month: 50, seats: 1 } },
+  team: { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
+  "team-annual": { limits: { saved_records: 200, recheck_alerts: true, pdf_exports_per_month: 200, seats: 5 } },
+  // The contract's two bigger tiers (pricing.md): Agency for a 20-seat
+  // agency at $100/mo or $999/yr, Enterprise for 60 seats at $300/mo or
+  // $2,999/yr. Same entitlements on the annual twins; no intro offer.
+  agency: { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20 } },
+  "agency-annual": { limits: { saved_records: 1000, recheck_alerts: true, pdf_exports_per_month: 1000, seats: 20 } },
+  enterprise: { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60 } },
+  "enterprise-annual": { limits: { saved_records: 3000, recheck_alerts: true, pdf_exports_per_month: 3000, seats: 60 } },
 };
 
 const FREE_LIMITS = TIERS.free.limits;
@@ -165,15 +163,8 @@ export async function handlePay(request, env, segments, method) {
       return json({ error: "payments_not_connected" }, 503);
     }
     const planId = url.searchParams.get("plan") ?? "";
-    if (!TIERS[planId] || planId === "free") {
-      // A visitor who opens or is sent a bad checkout link lands on the plans
-      // page, not on a raw error; API callers still get the JSON error.
-      if (isBrowserNav(request)) return redirect("/pricing/", 302);
-      return json(
-        { error: TIERS[planId] ? "tier_not_purchasable" : "invalid_plan", plan: planId || null },
-        400,
-      );
-    }
+    if (!TIERS[planId]) return json({ error: "invalid_plan", plan: planId || null }, 400);
+    if (planId === "free") return json({ error: "tier_not_purchasable", plan: planId }, 400);
     const session = await requireSession(request, env);
     if (!session) {
       if (isBrowserNav(request)) {
@@ -248,20 +239,15 @@ async function startStripeCheckout(request, env, session, planId, url) {
   // reaching Stripe's hosted page (QA: commerce:site-payment-redirect).
   const search = new URLSearchParams({
     query: `metadata['shipsite_tier_id']:'${planId}' AND metadata['shipsite_project_id']:'${String(env.SHIPSITE_PROJECT_ID ?? "")}' AND active:'true'`,
-    limit: "3",
+    limit: "1",
   });
   const found = await fetch(`https://api.stripe.com/v1/prices/search?${search}`, {
     headers: { Authorization: `Bearer ${secret}` },
   });
   if (!found.ok) return json({ error: "payments_lookup_failed" }, 502);
   const prices = await found.json();
-  // Newest first. A price whose product was archived is refused by Stripe at
-  // session create ("its product is not active") even though the search still
-  // finds it, so every active match is a candidate and the create falls
-  // through to the next one (QA: commerce:site-payment-redirect — pro's
-  // product had been archived while its price still looked up fine).
-  const candidates = (prices?.data ?? []).filter((p) => p?.id && p.active !== false);
-  if (!candidates.length) return json({ error: "products_not_configured", plan: planId }, 503);
+  const price = prices?.data?.[0];
+  if (!price) return json({ error: "products_not_configured", plan: planId }, 503);
   // The funnel keys the checkout was opened with: read from the query, kept
   // plain, passed into the provider's metadata, and recorded with
   // checkout_started once the provider's checkout actually exists.
@@ -286,6 +272,7 @@ async function startStripeCheckout(request, env, session, planId, url) {
   }
   const body = new URLSearchParams({
     mode: "subscription",
+    "line_items[0][price]": price.id,
     "line_items[0][quantity]": "1",
     client_reference_id: session.user_sub,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -340,27 +327,15 @@ async function startStripeCheckout(request, env, session, planId, url) {
       }
     }
   }
-  // The candidates come newest first; a price on an archived product fails
-  // the session create, and the next matching price may still be live.
-  let created = null;
-  for (const candidate of candidates.slice(0, 3)) {
-    body.set("line_items[0][price]", candidate.id);
-    const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${secret}`,
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: body.toString(),
-    });
-    if (res.ok) {
-      created = res;
-      break;
-    }
-    const detail = await res.text();
-    if (!/not active|no longer available|does not exist/i.test(detail)) break;
-  }
-  if (!created) return json({ error: "payments_session_failed" }, 502);
+  const created = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: body.toString(),
+  });
+  if (!created.ok) return json({ error: "payments_session_failed" }, 502);
   const checkout = await created.json();
   if (!checkout?.id || typeof checkout.id !== "string" || !checkout.url) {
     return json({ error: "payments_session_failed" }, 502);
@@ -406,121 +381,6 @@ async function startStripePortal(request, env, session) {
   return redirect(portal.url, 303);
 }
 
-// The checkout's authoritative state, read from the provider with this
-// environment's own credentials: the return path and the bounded plan
-// refresh verify the exact session server-side instead of trusting the
-// success URL. The preview has no webhook, so this is how a paid checkout
-// is fulfilled there at all.
-async function retrieveCheckoutSession(env, sessionId) {
-  const secret = stripeSecret(env);
-  if (!secret || !sessionId || !/^[a-zA-Z0-9_-]{6,255}$/.test(sessionId)) return null;
-  let res;
-  try {
-    res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-      headers: { Authorization: `Bearer ${secret}` },
-    });
-  } catch {
-    return null;
-  }
-  if (!res.ok) return null;
-  try {
-    const checkout = await res.json();
-    return checkout?.id ? checkout : null;
-  } catch {
-    return null;
-  }
-}
-
-// The one grant path, shared by the signed webhook, the buyer's return from
-// the provider's hosted page and the bounded plan refresh: it grants only a
-// settled payment whose project metadata matches this site, and it is
-// idempotent on the checkout session id (a webhook retry after a return
-// grant changes nothing).
-async function grantSettledCheckout(env, object, via, sid) {
-  if (!env.DB) return false;
-  const settled =
-    object?.payment_status === "paid" || object?.payment_status === "no_payment_required";
-  const tier = String(object?.metadata?.shipsite_tier_id ?? object?.client_reference_id ?? "");
-  // Settled payment only: a completed event with payment_status unpaid
-  // (a delayed payment method) leaves the order pending — unverified
-  // money never grants a plan and never counts as a purchase. Conflicting
-  // project metadata is another site's money: rejected without side effects.
-  const project = String(object?.metadata?.shipsite_project_id ?? "");
-  if (
-    !settled ||
-    !TIERS[tier] ||
-    tier === "free" ||
-    project !== String(env.SHIPSITE_PROJECT_ID ?? "")
-  ) {
-    return false;
-  }
-  const now = nowIso();
-  await env.DB
-    .prepare(
-      `INSERT INTO shipsite_pay_orders
-       (id, tier_id, user_sub, customer_email, provider, provider_customer_id, session_id, status, amount_usd, created_at, updated_at)
-       VALUES (?, ?, ?, ?, 'stripe', ?, ?, 'complete', ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET status = 'complete', updated_at = excluded.updated_at,
-         provider_customer_id = excluded.provider_customer_id, amount_usd = excluded.amount_usd`,
-    )
-    .bind(
-      String(object?.id ?? randomHex(12)),
-      tier,
-      object?.metadata?.user_sub ? String(object.metadata.user_sub) : null,
-      object?.customer_details?.email ? String(object.customer_details.email) : null,
-      object?.customer ? String(object.customer) : null,
-      String(object?.id ?? ""),
-      typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
-      now,
-      now,
-    )
-    .run();
-  // Payment confirmed: purchase, once per order (the id is derived from
-  // the checkout session's id), with the funnel keys back from the
-  // metadata and test:true while the Worker runs in test mode.
-  const props = {
-    plan: tier,
-    amount_usd: typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
-  };
-  for (const key of ["offer_id", "variant", "moment", "ref"]) {
-    const value = object?.metadata?.[`shipsite_${key}`];
-    if (value) props[key] = String(value);
-  }
-  if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
-  await recordServerEvent(env, "purchase", String(object?.id ?? ""), via, props, sid);
-  return true;
-}
-
-// A buyer whose newest order is still pending (the return never landed, or
-// the webhook lags): the exact checkout is retrieved and granted through the
-// shared path — at most once every 90 seconds, and only for the last 48
-// hours of orders.
-async function refreshPendingOrder(env, session) {
-  const pending = await env.DB
-    .prepare(
-      "SELECT session_id FROM shipsite_pay_orders WHERE user_sub = ? AND status = 'pending' AND updated_at < ? AND created_at > ? ORDER BY updated_at DESC LIMIT 1",
-    )
-    .bind(
-      session.user_sub,
-      new Date(Date.now() - 90_000).toISOString(),
-      new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
-    )
-    .first();
-  if (!pending?.session_id) return;
-  const checkout = await retrieveCheckoutSession(env, String(pending.session_id));
-  if (!checkout) return;
-  const metaBuyer = checkout?.metadata?.user_sub
-    ? String(checkout.metadata.user_sub)
-    : String(checkout?.client_reference_id ?? "");
-  if (metaBuyer && metaBuyer !== session.user_sub) return;
-  await grantSettledCheckout(
-    env,
-    checkout,
-    "/api/pay/plan",
-    checkout?.metadata?.shipsite_sid ? String(checkout.metadata.shipsite_sid) : null,
-  );
-}
-
 async function handleStripeWebhook(request, env) {
   const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || null;
   const raw = await request.text();
@@ -547,14 +407,49 @@ async function handleStripeWebhook(request, env) {
   const object = event?.data?.object ?? {};
   if (env.DB) {
     if (type === "checkout.session.completed") {
-      // The same shared grant the return path and the bounded plan refresh
-      // use: one verified, idempotent path per checkout session.
-      await grantSettledCheckout(
-        env,
-        object,
-        "/api/pay/webhook",
-        object?.metadata?.shipsite_sid ? String(object.metadata.shipsite_sid) : null,
-      );
+      const tier = String(object?.metadata?.shipsite_tier_id ?? object?.client_reference_id ?? "");
+      const userSub = object?.metadata?.user_sub ? String(object.metadata.user_sub) : null;
+      // Settled payment only: a completed event with payment_status unpaid
+      // (a delayed payment method) leaves the order pending — unverified
+      // money never grants a plan and never counts as a purchase.
+      const settled = object?.payment_status === "paid" || object?.payment_status === "no_payment_required";
+      if (settled && TIERS[tier] && tier !== "free") {
+        const now = nowIso();
+        await env.DB
+          .prepare(
+            `INSERT INTO shipsite_pay_orders
+             (id, tier_id, user_sub, customer_email, provider, provider_customer_id, session_id, status, amount_usd, created_at, updated_at)
+             VALUES (?, ?, ?, ?, 'stripe', ?, ?, 'complete', ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET status = 'complete', updated_at = excluded.updated_at,
+               provider_customer_id = excluded.provider_customer_id, amount_usd = excluded.amount_usd`,
+          )
+          .bind(
+            String(object?.id ?? randomHex(12)),
+            tier,
+            userSub,
+            object?.customer_details?.email ? String(object.customer_details.email) : null,
+            object?.customer ? String(object.customer) : null,
+            String(object?.id ?? ""),
+            typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
+            now,
+            now,
+          )
+          .run();
+        // Payment confirmed: purchase, once per order (the id is derived from
+        // the checkout session's id), with the funnel keys back from the
+        // metadata and test:true while the Worker runs in test mode.
+        const props = {
+          plan: tier,
+          amount_usd: typeof object?.amount_total === "number" ? object.amount_total / 100 : null,
+        };
+        for (const key of ["offer_id", "variant", "moment", "ref"]) {
+          const value = object?.metadata?.[`shipsite_${key}`];
+          if (value) props[key] = String(value);
+        }
+        if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
+        await recordServerEvent(env, "purchase", String(object?.id ?? ""), "/api/pay/webhook", props,
+          object?.metadata?.shipsite_sid ? String(object.metadata.shipsite_sid) : null);
+      }
     } else if (type === "customer.subscription.deleted") {
       const sessionId = object?.metadata?.checkout_session ? String(object.metadata.checkout_session) : null;
       await env.DB

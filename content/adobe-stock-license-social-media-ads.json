@@ -1,0 +1,167 @@
+{
+  "title": "Adobe Stock License for Social Media Ads: Check First",
+  "description": "Before you boost a post, check whether your Adobe Stock Standard or Enhanced license covers paid social media ads — with cited terms and a clear next step.",
+  "h1": "Can You Use Adobe Stock Images in Paid Social Media Ads?",
+  "heroText": "Yes, if the image isn’t editorial-only and the license on your order covers the ad placement.",
+  "ctas": [
+    {
+      "label": "Check your ad image",
+      "href": "/adobe-stock-license-social-media-ads/#checker",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "Can You Use Adobe Stock Images in Paid Social Media Ads?",
+      "body": "Yes, if the image isn’t editorial-only and the license on your order covers the ad placement."
+    },
+    {
+      "id": "checker",
+      "title": "Check your Adobe Stock license for social media ads",
+      "body": "Match the license and editorial flag to your image, then check the terms for a verdict and any details still to confirm."
+    },
+    {
+      "id": "which-license",
+      "title": "Match the asset ID to your order",
+      "body": "Copy the asset ID from the image page. Find that exact ID in your Adobe Stock license history and check the license name against the receipt. A subscription name alone doesn’t identify the rights you purchased.",
+      "table": {
+        "columns": [
+          "Order",
+          "What the license covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Standard",
+              "Social posts and many ads. Check the delivery channel below before relying on Standard."
+            ]
+          },
+          {
+            "cells": [
+              "Enhanced",
+              "Standard uses without the copy or viewer limit. This does not grant resale rights when the image is the main value of the product."
+            ]
+          },
+          {
+            "cells": [
+              "Extended",
+              "Also removes the copy or viewer limit and allows products for resale where the image provides the main value."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading-result",
+      "title": "Read the result against the receipt",
+      "body": "The checker groups Enhanced and Extended under “Enhanced / extended” for advertising. Their resale rights differ. Keep the exact name in your records. If the asset ID or license is missing, confirm it with Adobe before relying on the result."
+    },
+    {
+      "id": "standard-conditions",
+      "title": "Which audience rule applies?",
+      "body": "The [Adobe Stock license terms](https://stock.adobe.com/license-terms) distinguish posting from certain advertising channels. Under Standard, the placement determines whether you need an audience forecast.",
+      "table": {
+        "columns": [
+          "Placement",
+          "Standard license rule"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Website or social media post",
+              "No limit on views. A popular post doesn’t lose coverage just because it goes viral."
+            ]
+          },
+          {
+            "cells": [
+              "Mobile advertising, email marketing, broadcast or digital program",
+              "Adobe specifies fewer than 500,000 expected viewers. Check the forecast before launch, not the final view count."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Same café photo, different delivery",
+      "body": "A café licenses a non-editorial photo of a latte under Standard. The image and caption stay the same when the campaign changes hands.",
+      "table": {
+        "columns": [
+          "Who publishes",
+          "What to check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Social manager",
+              "Posts the photo to the café’s own social feed. The posting rule has no view limit."
+            ]
+          },
+          {
+            "cells": [
+              "Media buyer",
+              "Boosts the post and enables mobile placements. Review where the ad will run. If Adobe classifies a placement as mobile advertising, compare its expected audience with the Standard threshold."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upgrade",
+      "title": "Does boosting require a different license?",
+      "body": "Not automatically. For Adobe Stock, boosted posts don’t all have the same audience limit. If the ad platform’s label is unclear, send Adobe the asset ID, license, placement list and forecast. Ask which clause applies to each placement and keep the reply before launch."
+    },
+    {
+      "id": "editorial",
+      "title": "Stop at “Editorial Use Only”",
+      "body": "Don’t run an editorial-only image in a commercial ad, even with Extended. Replace it with a commercially cleared image or obtain prior written consent from the copyright owner and any other necessary permissions."
+    },
+    {
+      "id": "handoff",
+      "title": "What to send the client",
+      "body": "Keep a record with the campaign brief so the next person can tell what’s cleared and what’s still open.",
+      "table": {
+        "columns": [
+          "Agency handoff",
+          "Record"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Client",
+              "Client name, campaign, license holder and who will publish the ad."
+            ]
+          },
+          {
+            "cells": [
+              "Purchase",
+              "Asset ID, receipt, purchase date, exact license and editorial marking."
+            ]
+          },
+          {
+            "cells": [
+              "Pending placements",
+              "List each unconfirmed placement, its forecast and the question sent to Adobe. Attach the dated answer when it arrives."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "next-checks",
+      "title": "Related checks",
+      "body": "Use the [full license checker](/#checker) for another use or provider. Selling prints or mugs with the same image? [Check Adobe Stock merchandise rights](/adobe-stock-license-for-merchandise/) before production."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the checker read my Adobe invoice or connect to my account?",
+      "answer": "No. You supply the order details. The checker compares your selections with published terms without accessing your Adobe account."
+    },
+    {
+      "question": "Is a proceed verdict a legal guarantee that the ad is compliant?",
+      "answer": "No. This independent checker is not an Adobe service or legal advice. Open the cited terms and resolve any outstanding questions before publishing."
+    }
+  ]
+}

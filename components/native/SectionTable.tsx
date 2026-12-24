@@ -5,10 +5,10 @@
 import type { PageTable } from "../../lib/content";
 import { Markdown } from "./Markdown";
 
-export function SectionTable({ table, tableClass, reviewedLabel }: { table: PageTable; tableClass?: string; reviewedLabel?: string }) {
+export function SectionTable({ table, tableClass }: { table: PageTable; tableClass?: string }) {
   return (
     <figure className="ask-return">
-      <div className="table-scroll" tabIndex={0} role="region" aria-label={table.caption ?? "Comparison table"}>
+      <div className="table-scroll">
         <table className={`compare-table${tableClass ? ` ${tableClass}` : ""}`}>
           {table.caption ? <caption>{table.caption}</caption> : null}
           <thead>
@@ -33,11 +33,6 @@ export function SectionTable({ table, tableClass, reviewedLabel }: { table: Page
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt && reviewedLabel ? (
-        <figcaption className="table-note">
-          {reviewedLabel} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-        </figcaption>
-      ) : null}
     </figure>
   );
 }

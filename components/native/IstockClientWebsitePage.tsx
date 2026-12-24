@@ -23,7 +23,8 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
   const strings = uiStringsFor(config.language);
   const sections: PageSection[] = content.sections ?? [];
   const checker = sections.find((section) => section.id === "checker");
-  const after = checker ? sections.filter((section) => section.id !== "checker") : sections;
+  const before = checker ? sections.slice(0, sections.indexOf(checker)) : sections;
+  const after = checker ? sections.slice(sections.indexOf(checker) + 1) : [];
 
   const renderSection = (section: PageSection) => (
     <section className="doc-section doc-split" id={section.id} key={section.id}>
@@ -65,10 +66,12 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
               </p>
             ) : null}
           </div>
+          {before.map(renderSection)}
         </div>
-        <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
+        {checker ? (
+          <section className="tool-section" id="checker" aria-label={strings.tool.regionLabel}>
             <div className="container">
-              {checker ? <h2 id="commercial-use">{checker.title}</h2> : null}
+              <h2 id="commercial-use">{checker.title}</h2>
               <LicenseChecker
                 strings={strings}
                 preset={PRESET}
@@ -78,25 +81,22 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
                   credit: "Example: an iStock photo for a café client’s homepage.",
                 }}
               />
-              {checker?.body ? (
-                <div className="prose">
-                  <Markdown text={checker.body} />
-                </div>
-              ) : null}
-              {checker?.items?.length ? (
-                <ul className="quiet-list">
-                  {(checker.items ?? []).map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      <div className="prose-sm">
-                        <Markdown text={item.body} />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              <div className="prose">
+                <Markdown text={checker.body} />
+              </div>
+              <ul className="quiet-list">
+                {(checker.items ?? []).map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <div className="prose-sm">
+                      <Markdown text={item.body} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-        </section>
+          </section>
+        ) : null}
         {content.heroText ? (
           <div className="container tool-follow">
             <Markdown text={content.heroText} className="lede" />
@@ -104,6 +104,20 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
         ) : null}
         <div className="container">
           {after.map(renderSection)}
+          {content.faq?.length ? (
+            <section className="doc-section faq-block" aria-label="Questions about the iStock client-website check">
+              <div className="faq-list">
+                {content.faq.map((entry) => (
+                  <details className="faq-entry" key={entry.question}>
+                    <summary>{entry.question}</summary>
+                    <div className="faq-answer">
+                      <Markdown text={entry.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <section className="doc-section" aria-label="Related pages">
             <h2>Related pages</h2>
             <ul className="quiet-list">
@@ -119,30 +133,14 @@ export default function IstocClientWebsitePage({ content, config }: NativeRouteP
                 </h3>
                 <div className="prose-sm">Boosting a post or running paid Instagram and Facebook ads reads a different Standard condition — check it before you spend.</div>
               </li>
+              <li>
+                <h3>
+                  <a href="/#checker">The full checker</a>
+                </h3>
+                <div className="prose-sm">Any provider, any license, any planned use — start from the tool itself.</div>
+              </li>
             </ul>
           </section>
-          {content.faq?.length ? (
-            <section className="doc-section faq-block" aria-label="Questions about the iStock client-website check">
-              <div className="faq-list">
-                {content.faq.map((entry) => (
-                  <details className="faq-entry" key={entry.question}>
-                    <summary>{entry.question}</summary>
-                    <div className="faq-answer">
-                      <Markdown text={entry.answer} />
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ) : null}
-          {content.closing ? (
-            <section className="doc-section">
-              <div className="closing">
-                <h2>{content.closing.title}</h2>
-                <a className="cta-button" href="#checker">{content.closing.label}</a>
-              </div>
-            </section>
-          ) : null}
         </div>
       </main>
       <SiteFooter config={config} />
